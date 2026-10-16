@@ -83,7 +83,16 @@ def cluster_unique_matches(sessions):
             dur_diff = abs(item['dur'] - m['dur'])
             if time_diff < 90 and dur_diff < 8:
                 m['players'].append(item['role'])
-                m['events'].extend(item['events'])
+                # Aynı maçta birden fazla oyuncunun kaydettiği ortak olayları (Downed, Rescue) tekilleştir
+                for new_ev in item['events']:
+                    ev_name = new_ev.get('eventName')
+                    ev_t = new_ev.get('t', 0)
+                    is_dup = any(
+                        ex.get('eventName') == ev_name and abs(ex.get('t', 0) - ev_t) < 1.5
+                        for ex in m['events']
+                    )
+                    if not is_dup:
+                        m['events'].append(new_ev)
                 found = True
                 break
         if not found:

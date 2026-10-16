@@ -8,7 +8,6 @@ def turkish_lower(text):
     return text.lower()
 
 # Oyun Terimleri ve Doğal Dil Kök Eşleme Kuralları (Stemmer / Normalizer)
-# Türkçe eklemeli (agglutinative) bir dil olduğu için çekim eklerini köke indirgiyoruz.
 STEM_RULES = [
     # Roller ve Karakterler
     (r'^(avcı|avci|canavar|katil|yaratık|yaratik|boss).*', 'avcı'),
@@ -23,6 +22,17 @@ STEM_RULES = [
     (r'^(sür|sure|süre|dakika|dk|zaman|vakit|uzun|kısa|kisa|hızlı|hizli|çabuk|cabuk|dayan).*', 'süre'),
     (r'^(denge|dengesiz|nerf|buff|güçlü|guclu|güçsüz|gucsuz|bozuk|adalet|tavsiye|öneri|oneri|meta|düzelt|duzelt|ayarla|kıs|kis|artır|artir|zayıflat|zayiflat|op).*', 'denge'),
     
+    # Oyun Mekanikleri & Tasarım Sohbeti
+    (r'^(mekanik|dinamik|oynanış|oynanis).*', 'mekanik'),
+    (r'^(sunak|altar|minigame).*', 'sunak'),
+    (r'^(ses|eko|ekolokasyon|gürültü|gurultu|adım|adim).*', 'ses'),
+    (r'^(pounce|atılma|atilma|saldırı|saldiri).*', 'pounce'),
+    (r'^(sis|tuzak|taş|tas|bomba|kalkan|item|eşya|esya|eklenti).*', 'fikir_esya'),
+    (r'^(fikir|düşünce|dusunce|akıl|akil|sence).*', 'fikir'),
+    (r'^(korku|korkunç|korkunc|gerilim|atmosfer|stres|panik).*', 'atmosfer'),
+    (r'^(eğlenceli|eglenceli|zevkli|güzel|guzel|sarar|tutar|potansiyel|başarılı|basarili).*', 'gorus'),
+    (r'^(proje|hoca|sunum|rapor|geliştirme|gelistirme|steam).*', 'proje'),
+    
     # Haritalar & Lokasyonlar
     (r'^(construction).*', 'construction'),
     (r'^(harita|map|arena|bölge|bolge).*', 'harita'),
@@ -31,7 +41,6 @@ STEM_RULES = [
 def normalize_token(word):
     """
     Kelimedeki ekleri soyup temel köke / kavrama indirger.
-    Örn: 'avcıların' -> 'avcı', 'nerfleyelim' -> 'denge', 'kurtarabiliyorlar' -> 'kurtar'
     """
     w = turkish_lower(word).strip()
     # Harf ve rakam dışı karakterleri temizle

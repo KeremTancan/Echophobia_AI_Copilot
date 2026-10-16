@@ -366,7 +366,83 @@ RAW_DATA = [
     ("harita istatistiği göster", "query_map"),
     ("hangi haritalar var verilerde", "query_map"),
     ("harita bazlı sonuçlar neler", "query_map"),
-    ("haritaların durumu nasıl", "query_map")
+    ("haritaların durumu nasıl", "query_map"),
+
+    # 9. GAME_MECHANICS_CHAT (Oyun Mekanikleri & Oynanış Sohbeti)
+    ("sunak mekaniği sence nasıl çalışıyor", "game_mechanics_chat"),
+    ("sunaklar sence kolay mı zor mu", "game_mechanics_chat"),
+    ("avcının pounce yeteneği sence nasıl", "game_mechanics_chat"),
+    ("pounce mekaniğini beğendin mi", "game_mechanics_chat"),
+    ("oyunun ses mekaniğini nasıl buluyorsun", "game_mechanics_chat"),
+    ("ekolokasyon mekaniği sence nasıl", "game_mechanics_chat"),
+    ("oyunda ses çıkarmak çok mu riskli", "game_mechanics_chat"),
+    ("oyunun temel dinamikleri nasıl sence", "game_mechanics_chat"),
+    ("minigameler hakkında ne düşünüyorsun", "game_mechanics_chat"),
+    ("avcının yetenekleri sence eğlenceli mi", "game_mechanics_chat"),
+    ("kaçanların mekanikleri nasıl olmuş", "game_mechanics_chat"),
+    ("mekanikler genel olarak oturmuş mu", "game_mechanics_chat"),
+    ("ses dalgası sistemi sence iyi çalışıyor mu", "game_mechanics_chat"),
+    ("avcı sesleri iyi takip edebiliyor mu", "game_mechanics_chat"),
+    ("sunakları tamamlamak çok mu zor", "game_mechanics_chat"),
+    ("oyunun oynanış mekaniği nasıl sence", "game_mechanics_chat"),
+    ("pounce ile avlamak sence çok mu kolay", "game_mechanics_chat"),
+    ("sunak minigamesi eğlenceli mi sence", "game_mechanics_chat"),
+    ("ses mekaniği korku hissini artırmış mı", "game_mechanics_chat"),
+
+    # 10. DESIGN_IDEAS_CHAT (Tasarım Fikirleri & Beyin Fırtınası)
+    ("kaçanlara sis bombası versek nasıl olur", "design_ideas_chat"),
+    ("avcının hızını düşürsem nasıl olur", "design_ideas_chat"),
+    ("kaçanlara taş atma mekaniği eklesek mi", "design_ideas_chat"),
+    ("haritaya yeni bir kaçış yolu eklemeyi düşünüyorum", "design_ideas_chat"),
+    ("kaçanların canını artırsak sence nasıl olur", "design_ideas_chat"),
+    ("avcıya yeni bir yetenek eklesek ne önerirsin", "design_ideas_chat"),
+    ("sunak sayısını azaltsak mı sence", "design_ideas_chat"),
+    ("kaçanlara geçici bir kalkan versek nasıl olur", "design_ideas_chat"),
+    ("haritayı biraz daha aydınlatsam mı sence", "design_ideas_chat"),
+    ("kaçanların koşu hızını artırmayı düşünüyorum", "design_ideas_chat"),
+    ("avcıya tuzak kurma mekaniği eklesek mi", "design_ideas_chat"),
+    ("oyuna yeni bir eşya eklemek istiyorum ne dersin", "design_ideas_chat"),
+    ("kaçanlara flaş bombası koysak nasıl olur", "design_ideas_chat"),
+    ("avcının görüşünü biraz kısıtlasak mı", "design_ideas_chat"),
+    ("oyuna gizlenme dolapları eklesek nasıl olur", "design_ideas_chat"),
+    ("haritaya kestirme tüneller koysak mı sence", "design_ideas_chat"),
+    ("yeni bir yetenek fikri var aklımda ne dersin", "design_ideas_chat"),
+    ("kaçanlara iz kaybetme eşyası verelim mi", "design_ideas_chat"),
+
+    # 11. GAME_DEV_CHITCHAT (Geliştirici Sohbeti, Proje & Genel His)
+    ("sence bu oyun tutar mı", "game_dev_chitchat"),
+    ("oyun sence korkutucu mu", "game_dev_chitchat"),
+    ("oyun çok mu zor oldu ya", "game_dev_chitchat"),
+    ("sence en zevkli rol hangisi", "game_dev_chitchat"),
+    ("oyunu yaparken çok uğraştım sence nasıl", "game_dev_chitchat"),
+    ("oyuncular sence eğleniyor mudur", "game_dev_chitchat"),
+    ("bu projeyi hocaya nasıl sunacağız", "game_dev_chitchat"),
+    ("proje sence nasıl gidiyor", "game_dev_chitchat"),
+    ("oyunun atmosferi sence nasıl olmuş", "game_dev_chitchat"),
+    ("sence oyun potansiyel taşıyor mu", "game_dev_chitchat"),
+    ("bu asimetrik korku oyunu sence sarar mı", "game_dev_chitchat"),
+    ("oyunu steamde yayınlasak ilgi görür mü", "game_dev_chitchat"),
+    ("oyunu geliştirirken çok yoruldum ne diyosun", "game_dev_chitchat"),
+    ("sence ortaya güzel bir iş çıktı mı", "game_dev_chitchat"),
+    ("oyun hakkında ne düşünüyorsun genel olarak", "game_dev_chitchat"),
+    ("projenin gidişatı sence nasıl", "game_dev_chitchat"),
+    ("bu oyun sence başarılı olur mu", "game_dev_chitchat"),
+    ("sence doğru yolda mıyız", "game_dev_chitchat"),
+
+    # 12. PLAYER_BEHAVIOR_CHAT (Oyuncu Tavırları & Deneyimi)
+    ("bence kaçanlar çok panik yapıyor", "player_behavior_chat"),
+    ("avcı oynayanlar çok acımasız", "player_behavior_chat"),
+    ("oyuncular birbirine hiç yardım etmiyor sence neden", "player_behavior_chat"),
+    ("kaçanlar sunakları bırakıp kaçıyor", "player_behavior_chat"),
+    ("bence insanlar avcı oynamayı daha çok seviyor", "player_behavior_chat"),
+    ("kaçan tarafında oynamak çok stresli", "player_behavior_chat"),
+    ("oyuncular oyunu çözebilmiş mi sence", "player_behavior_chat"),
+    ("kaçanlar neden bu kadar çabuk ölüyor", "player_behavior_chat"),
+    ("avcıyı durdurmanın bir yolu yok mu", "player_behavior_chat"),
+    ("oyuncular taktik yapabiliyor mu sence", "player_behavior_chat"),
+    ("millet oyunu anlamış mı sence", "player_behavior_chat"),
+    ("kaçanlar neden hemen yere seriliyor", "player_behavior_chat"),
+    ("avcıdan kaçmak imkansız gibi oynuyorlar", "player_behavior_chat")
 ]
 
 ROLE_TOKENS = {"avcı", "hunter", "kaçan", "runner"}
@@ -384,7 +460,20 @@ def assign_slots(tokens):
     return slots
 
 def build_and_save():
-    intents = sorted(list(set(intent for _, intent in RAW_DATA)))
+    intents = [
+        "query_winrate",
+        "query_duration",
+        "query_downed",
+        "query_rescue",
+        "balance_advice",
+        "query_map",
+        "greeting",
+        "farewell",
+        "game_mechanics_chat",
+        "design_ideas_chat",
+        "game_dev_chitchat",
+        "player_behavior_chat"
+    ]
     slots = ["O", "B-ROLE", "I-ROLE", "B-MAP", "I-MAP"]
     
     examples = []
@@ -410,16 +499,7 @@ def build_and_save():
         })
         
     dataset = {
-        "intents": [
-            "query_winrate",
-            "query_duration",
-            "query_downed",
-            "query_rescue",
-            "balance_advice",
-            "query_map",
-            "greeting",
-            "farewell"
-        ],
+        "intents": intents,
         "slots": slots,
         "examples": examples
     }

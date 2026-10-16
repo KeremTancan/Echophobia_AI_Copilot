@@ -7,7 +7,11 @@
     "balance_advice",
     "query_map",
     "greeting",
-    "farewell"
+    "farewell",
+    "game_mechanics_chat",
+    "design_ideas_chat",
+    "game_dev_chitchat",
+    "player_behavior_chat"
   ],
   "slots": [
     "O",
@@ -3198,6 +3202,788 @@
       "text": "haritaların durumu nasıl",
       "intent": "query_map",
       "slots": [
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunak mekaniği sence nasıl çalışıyor",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunaklar sence kolay mı zor mu",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcının pounce yeteneği sence nasıl",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "pounce mekaniğini beğendin mi",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunun ses mekaniğini nasıl buluyorsun",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ekolokasyon mekaniği sence nasıl",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunda ses çıkarmak çok mu riskli",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunun temel dinamikleri nasıl sence",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "minigameler hakkında ne düşünüyorsun",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcının yetenekleri sence eğlenceli mi",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanların mekanikleri nasıl olmuş",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "mekanikler genel olarak oturmuş mu",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ses dalgası sistemi sence iyi çalışıyor mu",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcı sesleri iyi takip edebiliyor mu",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunakları tamamlamak çok mu zor",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunun oynanış mekaniği nasıl sence",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "pounce ile avlamak sence çok mu kolay",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunak minigamesi eğlenceli mi sence",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ses mekaniği korku hissini artırmış mı",
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlara sis bombası versek nasıl olur",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcının hızını düşürsem nasıl olur",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlara taş atma mekaniği eklesek mi",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "haritaya yeni bir kaçış yolu eklemeyi düşünüyorum",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanların canını artırsak sence nasıl olur",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcıya yeni bir yetenek eklesek ne önerirsin",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunak sayısını azaltsak mı sence",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlara geçici bir kalkan versek nasıl olur",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "haritayı biraz daha aydınlatsam mı sence",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanların koşu hızını artırmayı düşünüyorum",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcıya tuzak kurma mekaniği eklesek mi",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuna yeni bir eşya eklemek istiyorum ne dersin",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlara flaş bombası koysak nasıl olur",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcının görüşünü biraz kısıtlasak mı",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuna gizlenme dolapları eklesek nasıl olur",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "haritaya kestirme tüneller koysak mı sence",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "yeni bir yetenek fikri var aklımda ne dersin",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlara iz kaybetme eşyası verelim mi",
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sence bu oyun tutar mı",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyun sence korkutucu mu",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyun çok mu zor oldu ya",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sence en zevkli rol hangisi",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunu yaparken çok uğraştım sence nasıl",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular sence eğleniyor mudur",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "bu projeyi hocaya nasıl sunacağız",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "proje sence nasıl gidiyor",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunun atmosferi sence nasıl olmuş",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sence oyun potansiyel taşıyor mu",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "bu asimetrik korku oyunu sence sarar mı",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunu steamde yayınlasak ilgi görür mü",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyunu geliştirirken çok yoruldum ne diyosun",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sence ortaya güzel bir iş çıktı mı",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyun hakkında ne düşünüyorsun genel olarak",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "projenin gidişatı sence nasıl",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "bu oyun sence başarılı olur mu",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sence doğru yolda mıyız",
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "bence kaçanlar çok panik yapıyor",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcı oynayanlar çok acımasız",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular birbirine hiç yardım etmiyor sence neden",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlar sunakları bırakıp kaçıyor",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "bence insanlar avcı oynamayı daha çok seviyor",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "O",
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçan tarafında oynamak çok stresli",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular oyunu çözebilmiş mi sence",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlar neden bu kadar çabuk ölüyor",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcıyı durdurmanın bir yolu yok mu",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular taktik yapabiliyor mu sence",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "millet oyunu anlamış mı sence",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlar neden hemen yere seriliyor",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcıdan kaçmak imkansız gibi oynuyorlar",
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
         "O",
         "O",
         "O"
