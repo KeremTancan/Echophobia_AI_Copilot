@@ -1,15 +1,16 @@
 import os
 import json
 import torch
-from model import JointIntentAndSlotModel
+from model import SlotGatedJointModel
 from cloud_data_loader import get_telemetry_stats
+from nlp_utils import preprocess_text
 
 class EchophobiaChatbot:
     def __init__(self, checkpoint_path=None):
         if checkpoint_path is None:
             checkpoint_path = os.path.join(os.path.dirname(__file__), "checkpoint.pt")
             
-        print("[Yükleniyor] PyTorch modeli ve ağırlıkları yükleniyor...")
+        print("[Yükleniyor] PyTorch Slot-Gated NLU modeli yükleniyor...")
         ckpt = torch.load(checkpoint_path, map_location=torch.device("cpu"))
         
         self.word2idx = ckpt["word2idx"]
@@ -17,7 +18,7 @@ class EchophobiaChatbot:
         self.idx2slot = ckpt["idx2slot"]
         config = ckpt["config"]
         
-        self.model = JointIntentAndSlotModel(
+        self.model = SlotGatedJointModel(
             vocab_size=config["vocab_size"],
             embedding_dim=config["embedding_dim"],
             hidden_dim=config["hidden_dim"],
@@ -28,22 +29,54 @@ class EchophobiaChatbot:
         self.model.load_state_dict(ckpt["model_state_dict"])
         self.model.eval()
         
-        # Telemetri Motoru
-        print("[Telemetri] Canlı oyun istatistikleri hazırlanıyor...")
-        self.stats = get_telemetry_stats()
+        # Telemetri Motoru (Canlı Bulut Senkronizasyonu)
+        print("[Telemetri] Google Drive bulut senkronizasyonu yapılıyor...")
+        self.stats = get_telemetry_stats(auto_sync=True)
         
         # Diyalog Durumu ve Bağlam Hafızası (Dialogue State Tracking)
         self.context = {
             "last_role": None,
             "last_map": None
         }
-        print("[Hazır] Echophobia AI Balance Copilot aktif!\n")
-        
+        if self.stats:
+            print(f"[Hazır] Echophobia AI Copilot aktif! (Canlı Veri: {self.stats['total_matches']} benzersiz maç / {self.stats['total_raw_files']} dosya)\n")
+        else:
+            print("[Hazır] Echophobia AI Copilot aktif!\n")
+            
+    def sync_live_data(self):
+        """Kullanıcı sohbet esnasında '/guncelle' yazdığında Drive'ı anlık tarar."""
+        print("[Senkronizasyon] Google Drive'daki yeni maçlar taranıyor...")
+        self.stats = get_telemetry_stats(auto_sync=True)
+        if self.stats:
+            return (f"Bulut verisi güncellendi! Sistem şu an {self.stats['total_matches']} benzersiz karşılaşma "
+                    f"({self.stats['total_raw_files']} ham dosya) üzerinden analiz yapıyor.")
+        return "Güncelleme sırasında bir hata oluştu."
+
     def predict(self, text):
-        words = text.strip().lower().split()
+        words = preprocess_text(text)
         if not words:
             return "greeting", 1.0, {}
             
+        # Alan (Domain) ve İletişim Anahtar Kelimeleri (Out-of-Domain filtrelemesi)
+        DOMAIN_ANCHORS = {
+            # Roller & Karakterler
+            "avcı", "hunter", "kaçan", "runner", "survivor", "canavar", "katil", "karakter", "oyuncu", "taraf", "rol", "eleman", "çocuk",
+            # Eylemler & Metrikler
+            "kazan", "galip", "galibiyet", "win", "zafer", "skor", "oran", "yüzde", "maç", "oyun",
+            "süre", "dakika", "dk", "zaman", "vakit", "çabuk", "hızlı", "kısa", "uzun", "dayan", "tur",
+            "düşür", "down", "nakavt", "seril", "avla", "biç", "öldür", "ölüm",
+            "kurtar", "revive", "kaldır", "yardım", "rez", "takım",
+            "denge", "nerf", "buff", "güçlü", "güçsüz", "bozuk", "adalet", "tavsiye", "öneri", "meta", "rapor", "ezil", "tek", "düzelt",
+            "construction", "harita", "map", "arena",
+            # Selamlama & Kapanış
+            "merhaba", "selam", "naber", "nasılsın", "günaydın", "akşamlar", "asistan", "bot", "hazır", "burada", "kolay", "bak",
+            "görüşürüz", "eyvallah", "sağol", "sağolasın", "teşekkür", "bay", "hoşça", "kapat", "çıkış", "sağ"
+        }
+        
+        has_anchor = any(w in DOMAIN_ANCHORS for w in words)
+        if not has_anchor:
+            return "unknown", 0.0, {}
+
         input_ids = [self.word2idx.get(w, self.word2idx.get("<UNK>", 1)) for w in words]
         input_tensor = torch.tensor([input_ids], dtype=torch.long)
         
@@ -64,14 +97,34 @@ class EchophobiaChatbot:
         return intent, confidence, detected_slots
 
     def respond(self, user_query):
+        # Özel komut kontrolü
+        if user_query.strip().lower() in ["/guncelle", "/sync", "güncelle", "senkronize et"]:
+            return self.sync_live_data()
+
         intent, conf, slots = self.predict(user_query)
         
+        # Düşük Güven Eşiği (Fallback & Yönlendirme)
+        if conf < 0.40:
+            return (
+                "Cümlenizi tam anlayamadım; aşağıdaki başlıklardan birini serbest ve doğal bir dille sorabilirsiniz:\n"
+                "• Kazanma Oranları (Örn: 'avcılar ne alemde?', 'kaçanlar kazanabiliyor mu?')\n"
+                "• Maç Süreleri (Örn: 'oyunlar kaç dakika sürüyor?', 'maçlar hızlı mı bitiyor?')\n"
+                "• Düşürme ve Kurtarma (Örn: 'kaç kişi yere serildi?', 'arkadaşını kurtaran var mı?')\n"
+                "• Dengeleme Tavsiyesi (Örn: 'avcıya nerf şart mı?', 'bizim elemanlar çok mu eziliyor?')"
+            )
+
         # Bağlam Güncelleme ve Hafıza Takibi
         role = slots.get("B-ROLE")
+        # Eğer kullanıcı "kim", "hangi taraf", "genel" gibi genel bir soru sormuşsa hafızadaki rolü sıfırla
+        q_lower = user_query.lower()
+        is_general_query = any(w in q_lower for w in ["kim", "hangi", "genel", "taraflar", "her iki", "skor", "dağılım"])
+        
         if role:
             self.context["last_role"] = role
-        elif self.context["last_role"]:
+        elif not is_general_query and self.context["last_role"]:
             role = self.context["last_role"]
+        else:
+            role = None
             
         map_name = slots.get("B-MAP")
         if map_name:
@@ -84,21 +137,23 @@ class EchophobiaChatbot:
         
         # 1. Kazanma Oranı Sorgusu
         if intent == "query_winrate":
-            if role and ("runner" in role or "kaçan" in role):
-                return (f"Son {st['total_matches']} benzersiz karşılaşmanın verilerine göre Runner kazanma oranı "
-                        f"%{st['runner_win_rate']} ({st['runner_wins']} galibiyet).")
-            elif role and ("hunter" in role or "avcı" in role):
-                return (f"Son {st['total_matches']} benzersiz karşılaşmanın verilerine göre Hunter kazanma oranı "
-                        f"%{st['hunter_win_rate']} ({st['hunter_wins']} galibiyet).")
-            else:
+            # İki tarafı birden kıyaslıyorsa veya rol belirtilmediyse
+            both_mentioned = ("avcı" in q_lower or "hunter" in q_lower) and ("runner" in q_lower or "kaçan" in q_lower)
+            if both_mentioned or not role:
                 return (f"İncelenen {st['total_matches']} benzersiz maçta genel galibiyet dağılımı:\n"
                         f"• Hunter: %{st['hunter_win_rate']} ({st['hunter_wins']} maç)\n"
                         f"• Runner: %{st['runner_win_rate']} ({st['runner_wins']} maç)")
+            elif "runner" in role or "kaçan" in role:
+                return (f"Son {st['total_matches']} benzersiz karşılaşmanın verilerine göre Runner kazanma oranı "
+                        f"%{st['runner_win_rate']} ({st['runner_wins']} galibiyet).")
+            elif "hunter" in role or "avcı" in role:
+                return (f"Son {st['total_matches']} benzersiz karşılaşmanın verilerine göre Hunter kazanma oranı "
+                        f"%{st['hunter_win_rate']} ({st['hunter_wins']} galibiyet).")
 
         # 2. Maç Süresi Sorgusu
         elif intent == "query_duration":
             return (f"Maçlar ortalama {st['avg_duration_min']} dakika sürüyor. "
-                    f"Toplam {st['total_matches']} maç üzerinden hesaplanmıştır.")
+                    f"Toplam {st['total_matches']} benzersiz maç üzerinden hesaplanmıştır.")
 
         # 3. Düşürülme (Downed) Sorgusu
         elif intent == "query_downed":
@@ -150,7 +205,7 @@ def run_cli():
     print("     ECHOPHOBIA AI BALANCE COPILOT - CANLI SOHBET")
     print("="*60)
     bot = EchophobiaChatbot()
-    print("İpucu: 'çıkış' yazarak oturumu sonlandırabilirsiniz.\n")
+    print("İpucu: Canlı verileri yeniden çekmek için '/guncelle', çıkmak için 'çıkış' yazabilirsiniz.\n")
     
     while True:
         try:

@@ -7,28 +7,48 @@ import requests
 CLOUD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzCu4S1_VfJIl_gG_BTHFHCZUWioUZZj6Y-8yhZnEW1kcLAAtwMm9W6oWRyfAgl0aoo/exec"
 CACHE_FILE = os.path.join(os.path.dirname(__file__), "cloud_cache.json")
 
-def fetch_telemetry_from_cloud(force_refresh=False):
-    if os.path.exists(CACHE_FILE) and not force_refresh:
-        with open(CACHE_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-            
-    print("[Bulut] Google Drive'dan güncel maç oturumları çekiliyor...")
+def check_and_sync_cloud():
+    """
+    Google Drive'ı canlı sorgular. Eğer Drive'da yeni maçlar varsa 
+    yerel önbelleği otomatik olarak günceller ve kaç yeni dosya geldiğini döner.
+    """
+    cached_count = 0
+    if os.path.exists(CACHE_FILE):
+        try:
+            with open(CACHE_FILE, "r", encoding="utf-8") as f:
+                cached_data = json.load(f)
+                cached_count = len(cached_data.get("data", []))
+        except Exception:
+            cached_count = 0
+
+    print("[Bulut Senkronizasyonu] Google Drive kontrol ediliyor...")
     try:
-        response = requests.get(CLOUD_WEBHOOK_URL, timeout=300)
+        response = requests.get(CLOUD_WEBHOOK_URL, timeout=60)
         response.raise_for_status()
         match = re.search(r'\{.*\}', response.text, re.DOTALL)
         if match:
-            data = json.loads(match.group(0), strict=False)
-            with open(CACHE_FILE, "w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
-            print(f"[Başarılı] Google Drive'dan {data.get('totalSessions', 0)} dosya çekildi!")
-            return data
+            new_data = json.loads(match.group(0), strict=False)
+            live_count = len(new_data.get("data", []))
+            
+            # Yeni veri geldi mi veya önbellek yok mu?
+            if live_count != cached_count or not os.path.exists(CACHE_FILE):
+                with open(CACHE_FILE, "w", encoding="utf-8") as f:
+                    json.dump(new_data, f, ensure_ascii=False, indent=2)
+                diff = live_count - cached_count
+                if diff > 0:
+                    print(f"[Canlı Güncelleme] Drive'dan {diff} YENİ maç oturumu tespit edildi ve sisteme eklendi! (Toplam: {live_count})")
+                else:
+                    print(f"[Canlı Güncelleme] Önbellek senkronize edildi. (Toplam: {live_count} dosya)")
+                return new_data, diff
+            else:
+                print(f"[Güncel] Yeni dosya yok. Sistem en son Drive verisiyle çalışıyor. ({live_count} dosya)")
+                return new_data, 0
     except Exception as e:
-        print(f"[Hata] Drive erişim hatası: {e}")
+        print(f"[Uyarı] Drive'a anlık erişilemedi, mevcut önbellek kullanılacak: {e}")
         if os.path.exists(CACHE_FILE):
             with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
-    return None
+                return json.load(f), 0
+    return None, 0
 
 def cluster_unique_matches(sessions):
     """
@@ -40,7 +60,7 @@ def cluster_unique_matches(sessions):
         fn = s.get('fileName', '')
         dur = round(float(s.get('totalDuration', 0)), 1)
         res = s.get('matchResult', '')
-        map_name = s.get('mapName', 'Bilinmiyor')
+        map_name = s.get('mapName', 'Construction')
         m = re.search(r'session_(\d{8}_\d{6})', fn)
         dt = datetime.strptime(m.group(1), '%Y%m%d_%H%M%S') if m else datetime.min
         parsed.append({
@@ -61,7 +81,6 @@ def cluster_unique_matches(sessions):
         for m in matches:
             time_diff = abs((item['dt'] - m['dt']).total_seconds())
             dur_diff = abs(item['dur'] - m['dur'])
-            # 90 saniye aralıkta ve süreleri 8 saniyeden yakın olanları aynı maç say
             if time_diff < 90 and dur_diff < 8:
                 m['players'].append(item['role'])
                 m['events'].extend(item['events'])
@@ -78,11 +97,16 @@ def cluster_unique_matches(sessions):
             })
     return matches
 
-def get_telemetry_stats():
+def get_telemetry_stats(auto_sync=True):
     """
-    Chatbot motoru için hazır istatistik sözlüğü üretir.
+    Chatbot motoru için canlı telemetri istatistiklerini hesaplar.
     """
-    data = fetch_telemetry_from_cloud()
+    if auto_sync or not os.path.exists(CACHE_FILE):
+        data, _ = check_and_sync_cloud()
+    else:
+        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
     if not data or "data" not in data:
         return None
         
@@ -95,8 +119,6 @@ def get_telemetry_stats():
     total_duration = 0
     downed_events = 0
     rescues = 0
-    
-    # Harita bazlı istatistikler
     maps_data = {}
     
     for m in unique_matches:
@@ -141,10 +163,10 @@ def get_telemetry_stats():
     }
 
 if __name__ == "__main__":
-    stats = get_telemetry_stats()
+    stats = get_telemetry_stats(auto_sync=True)
     if stats:
         print("\n" + "="*50)
-        print("      ECHOPHOBIA BENZERSİZ MAÇ ANALİZİ        ")
+        print("      ECHOPHOBIA CANLI TELEMETRİ ANALİZİ        ")
         print("="*50)
         print(f"Toplam Ham Dosya Sayısı     : {stats['total_raw_files']}")
         print(f"Tekilleştirilmiş Maç Sayısı : {stats['total_matches']}")

@@ -4,7 +4,8 @@ import random
 import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
-from model import JointIntentAndSlotModel
+from model import SlotGatedJointModel
+from nlp_utils import preprocess_text
 
 SEED = 42
 random.seed(SEED)
@@ -14,20 +15,24 @@ class NLUDataset(Dataset):
     def __init__(self, examples, word2idx, intent2idx, slot2idx, max_len=15):
         self.data = []
         for ex in examples:
-            words = ex["text"].strip().lower().split()
+            words = preprocess_text(ex["text"])
             input_ids = [word2idx.get(w, word2idx["<UNK>"]) for w in words]
-            slot_ids = [slot2idx[s] for s in ex["slots"]]
+            slot_ids = [slot2idx.get(s, 0) for s in ex["slots"]]
             intent_id = intent2idx[ex["intent"]]
             
-            # Truncate if longer than max_len
             input_ids = input_ids[:max_len]
             slot_ids = slot_ids[:max_len]
             
-            # Padding
-            pad_len = max_len - len(input_ids)
+            pad_len = max(0, max_len - len(input_ids))
             mask = [1] * len(input_ids) + [0] * pad_len
             input_ids += [word2idx["<PAD>"]] * pad_len
-            slot_ids += [-100] * pad_len  # PyTorch CrossEntropy ignore_index
+            
+            pad_slot = max(0, max_len - len(slot_ids))
+            slot_ids += [-100] * pad_slot
+            
+            input_ids = input_ids[:max_len]
+            mask = mask[:max_len]
+            slot_ids = slot_ids[:max_len]
             
             self.data.append((
                 torch.tensor(input_ids, dtype=torch.long),
@@ -56,18 +61,16 @@ def train():
     slot2idx = {sl: i for i, sl in enumerate(slots)}
     idx2slot = {i: sl for i, sl in enumerate(slots)}
     
-    # Kelime Dağarcığı (Vocabulary) Oluşturma
     word2idx = {"<PAD>": 0, "<UNK>": 1}
     for ex in examples:
-        for w in ex["text"].strip().lower().split():
+        for w in preprocess_text(ex["text"]):
             if w not in word2idx:
                 word2idx[w] = len(word2idx)
                 
-    print(f"[Veri] Toplam Örnek: {len(examples)}")
+    print(f"[Veri] Toplam Soru Varyasyonu: {len(examples)}")
     print(f"[Veri] Kelime Sayısı (Vocab): {len(word2idx)}")
     print(f"[Veri] Niyet Sayısı: {len(intents)} | Slot Sayısı: {len(slots)}")
     
-    # Train / Val Split
     random.shuffle(examples)
     split_idx = int(len(examples) * 0.8)
     train_exs = examples[:split_idx]
@@ -79,28 +82,30 @@ def train():
     train_loader = DataLoader(train_dataset, batch_size=8, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=8, shuffle=False)
     
-    # Model Hiperparametreleri
     embed_dim = 64
     hidden_dim = 64
     epochs = 40
     lr = 0.003
     
-    model = JointIntentAndSlotModel(
+    # NAACL 2018 Slot-Gated Modeli
+    model = SlotGatedJointModel(
         vocab_size=len(word2idx),
         embedding_dim=embed_dim,
         hidden_dim=hidden_dim,
         num_intents=len(intents),
         num_slots=len(slots),
-        dropout_p=0.3
+        dropout_p=0.25
     )
     
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     criterion_intent = nn.CrossEntropyLoss()
     criterion_slot = nn.CrossEntropyLoss(ignore_index=-100)
     
-    print("\n[Eğitim] PyTorch Çift Başlı Model Eğitimi Başlıyor...")
+    print("\n[Eğitim] NAACL 2018 Slot-Gated Attention Modeli Eğitiliyor...")
     
     best_val_acc = 0.0
+    best_model_weights = None
+
     for epoch in range(1, epochs + 1):
         model.train()
         total_loss = 0.0
@@ -139,12 +144,15 @@ def train():
                 
         val_acc = val_correct / val_total if val_total > 0 else 0.0
         
+        if val_acc >= best_val_acc:
+            best_val_acc = val_acc
+            best_model_weights = model.state_dict().copy()
+
         if epoch % 5 == 0 or epoch == epochs:
-            print(f"Epoch {epoch:02d}/{epochs:02d} | Kayıp (Loss): {total_loss/len(train_loader):.4f} | Eğitim Doğruluğu: %{train_acc*100:.1f} | Doğrulama Doğruluğu: %{val_acc*100:.1f}")
+            print(f"Epoch {epoch:02d}/{epochs:02d} | Kayıp (Loss): {total_loss/len(train_loader):.4f} | Eğitim Doğruluğu: %{train_acc*100:.1f} | Doğrulama Doğruluğu: %{val_acc*100:.1f} (En İyi: %{best_val_acc*100:.1f})")
             
-    # Checkpoint Kaydetme
     checkpoint = {
-        "model_state_dict": model.state_dict(),
+        "model_state_dict": best_model_weights if best_model_weights is not None else model.state_dict(),
         "word2idx": word2idx,
         "intent2idx": intent2idx,
         "idx2intent": idx2intent,
@@ -155,12 +163,13 @@ def train():
             "embedding_dim": embed_dim,
             "hidden_dim": hidden_dim,
             "num_intents": len(intents),
-            "num_slots": len(slots)
+            "num_slots": len(slots),
+            "architecture": "SlotGatedJointModel_NAACL18"
         }
     }
     ckpt_path = os.path.join(os.path.dirname(__file__), "checkpoint.pt")
     torch.save(checkpoint, ckpt_path)
-    print(f"\n[Başarılı] Eğitilen model başarıyla kaydedildi: {ckpt_path}")
+    print(f"\n[Başarılı] En iyi model (Doğrulama Doğruluğu: %{best_val_acc*100:.1f}) kaydedildi: {ckpt_path}")
 
 if __name__ == "__main__":
     train()
