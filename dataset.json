@@ -1,0 +1,82 @@
+{
+  "intents": [
+    "query_winrate",
+    "query_duration",
+    "query_downed",
+    "query_rescue",
+    "balance_advice",
+    "query_map",
+    "greeting",
+    "farewell"
+  ],
+  "slots": [
+    "O",
+    "B-ROLE",
+    "I-ROLE",
+    "B-MAP",
+    "I-MAP"
+  ],
+  "examples": [
+    {"text": "merhaba", "intent": "greeting", "slots": ["O"]},
+    {"text": "selam asistan", "intent": "greeting", "slots": ["O", "O"]},
+    {"text": "kolay gelsin", "intent": "greeting", "slots": ["O", "O"]},
+    {"text": "günaydın", "intent": "greeting", "slots": ["O"]},
+    {"text": "iyi akşamlar", "intent": "greeting", "slots": ["O", "O"]},
+    {"text": "görüşürüz", "intent": "farewell", "slots": ["O"]},
+    {"text": "teşekkürler kapat", "intent": "farewell", "slots": ["O", "O"]},
+    {"text": "iyi günler", "intent": "farewell", "slots": ["O", "O"]},
+
+    {"text": "hunter kazanma oranı nasıl", "intent": "query_winrate", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "avcı kazanma oranı kaç", "intent": "query_winrate", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "runner kazanma oranı nedir", "intent": "query_winrate", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "kaçanların galibiyet yüzdesi kaç", "intent": "query_winrate", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "en çok hangi rol kazanmış", "intent": "query_winrate", "slots": ["O", "O", "O", "O", "O"]},
+    {"text": "kazanma oranlarını göster", "intent": "query_winrate", "slots": ["O", "O", "O"]},
+    {"text": "hunter kaç maç kazandı", "intent": "query_winrate", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "runner kaç maç kazanmış", "intent": "query_winrate", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "galibiyet oranları ne durumda", "intent": "query_winrate", "slots": ["O", "O", "O", "O"]},
+    {"text": "avcı mı çok kazanıyor runner mı", "intent": "query_winrate", "slots": ["B-ROLE", "O", "O", "O", "B-ROLE", "O"]},
+    {"text": "son maçlarda kim galip geldi", "intent": "query_winrate", "slots": ["O", "O", "O", "O", "O"]},
+    {"text": "kim daha çok kazanmış", "intent": "query_winrate", "slots": ["O", "O", "O", "O"]},
+
+    {"text": "maçlar ortalama kaç dakika sürüyor", "intent": "query_duration", "slots": ["O", "O", "O", "O", "O"]},
+    {"text": "ortalama maç süresi nedir", "intent": "query_duration", "slots": ["O", "O", "O", "O"]},
+    {"text": "oyunlar ne kadar sürüyor", "intent": "query_duration", "slots": ["O", "O", "O", "O"]},
+    {"text": "maç süresi ortalaması kaç", "intent": "query_duration", "slots": ["O", "O", "O", "O"]},
+    {"text": "oyunlar hızlı mı bitiyor", "intent": "query_duration", "slots": ["O", "O", "O", "O"]},
+    {"text": "bir maç ortalama kaç dakika", "intent": "query_duration", "slots": ["O", "O", "O", "O", "O"]},
+    {"text": "maç süreleri dengeli mi", "intent": "query_duration", "slots": ["O", "O", "O", "O"]},
+
+    {"text": "toplam kaç kişi yere düştü", "intent": "query_downed", "slots": ["O", "O", "O", "O", "O"]},
+    {"text": "kaç runner düşürüldü", "intent": "query_downed", "slots": ["O", "B-ROLE", "O"]},
+    {"text": "toplam downed sayısı kaç", "intent": "query_downed", "slots": ["O", "O", "O", "O"]},
+    {"text": "avcı kaç kişiyi avladı", "intent": "query_downed", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "kaçanlar kaç kere yere serildi", "intent": "query_downed", "slots": ["B-ROLE", "O", "O", "O", "O"]},
+    {"text": "downed istatistiklerini söyle", "intent": "query_downed", "slots": ["O", "O", "O"]},
+    {"text": "hunter kaç oyuncu düşürmüş", "intent": "query_downed", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "düşürülme sayıları ne kadar", "intent": "query_downed", "slots": ["O", "O", "O", "O"]},
+
+    {"text": "kaç kurtarma yapıldı", "intent": "query_rescue", "slots": ["O", "O", "O"]},
+    {"text": "toplam kurtarma sayısı nedir", "intent": "query_rescue", "slots": ["O", "O", "O", "O"]},
+    {"text": "arkadaşlarını kurtarıyorlar mı", "intent": "query_rescue", "slots": ["O", "O", "O"]},
+    {"text": "rescue sayısı kaç", "intent": "query_rescue", "slots": ["O", "O", "O"]},
+    {"text": "runnerlar birbirini kurtarmış mı", "intent": "query_rescue", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "kurtarma istatistikleri nasıl", "intent": "query_rescue", "slots": ["O", "O", "O"]},
+
+    {"text": "oyun dengeli mi", "intent": "balance_advice", "slots": ["O", "O", "O"]},
+    {"text": "dengeleme tavsiyesi ver", "intent": "balance_advice", "slots": ["O", "O", "O"]},
+    {"text": "avcı çok mu güçlü", "intent": "balance_advice", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "hunter çok mu güçlü nerflemeli miyiz", "intent": "balance_advice", "slots": ["B-ROLE", "O", "O", "O", "O", "O"]},
+    {"text": "runnerları güçlendirmeli miyiz", "intent": "balance_advice", "slots": ["B-ROLE", "O", "O"]},
+    {"text": "oyunda dengesizlik var mı", "intent": "balance_advice", "slots": ["O", "O", "O", "O"]},
+    {"text": "denge açısından ne önerirsin", "intent": "balance_advice", "slots": ["O", "O", "O", "O"]},
+    {"text": "kimi zayıflatmalıyız kimi güçlendirmeliyiz", "intent": "balance_advice", "slots": ["O", "O", "O", "O"]},
+    {"text": "avcıyı nerflememiz lazım mı", "intent": "balance_advice", "slots": ["B-ROLE", "O", "O", "O"]},
+    {"text": "kaçanlar çok mu güçsüz", "intent": "balance_advice", "slots": ["B-ROLE", "O", "O", "O"]},
+
+    {"text": "construction haritasında durum nasıl", "intent": "query_map", "slots": ["B-MAP", "O", "O", "O"]},
+    {"text": "hangi haritalarda oynanmış", "intent": "query_map", "slots": ["O", "O", "O"]},
+    {"text": "construction map verileri nedir", "intent": "query_map", "slots": ["B-MAP", "O", "O", "O"]},
+    {"text": "harita istatistiklerini getir", "intent": "query_map", "slots": ["O", "O", "O"]}
+  ]
+}
