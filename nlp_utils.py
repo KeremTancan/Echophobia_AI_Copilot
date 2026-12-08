@@ -7,64 +7,105 @@ def turkish_lower(text):
     text = text.replace('İ', 'i').replace('I', 'ı')
     return text.lower()
 
-# Oyun Terimleri ve Doğal Dil Kök Eşleme Kuralları (Stemmer / Normalizer)
+
+# Alan terimlerini koruyarak Türkçe çekim eklerini sadeleştiren normalizer.
+# NOT: Slot (Varlık) ayrımını bozmamak için yetenek, eşya, hedef ve metrik
+# kavramları kendi özgün köklerine indirgenir (birbirine karıştırılmaz).
 STEM_RULES = [
-    # Roller ve Karakterler
-    (r'^(avcı|avci|canavar|katil|yaratık|yaratik|boss).*', 'avcı'),
+    # 1. Roller (ROLE)
+    (r'^(avcı|avci).*', 'avcı'),
+    (r'^(canavar).*', 'canavar'),
+    (r'^(katil).*', 'katil'),
+    (r'^(yaratık|yaratik).*', 'yaratık'),
     (r'^(hunter).*', 'hunter'),
-    (r'^(kaçan|kacan|survivor|kurban|kaçış|kacis).*', 'kaçan'),
+    (r'^(kaçan|kacan).*', 'kaçan'),
     (r'^(runner).*', 'runner'),
-    
-    # Eylemler & İstatistikler
-    (r'^(kurtar|kurtarıl|kurtarma|revive|kaldır|kaldir|yardım|yardim|rez).*', 'kurtar'),
-    (r'^(düşür|düsür|düşen|dusen|düştü|dustu|down|nakavt|öl|ölüm|öldür|oldur|seril|indir|biç|bic|avla).*', 'düşür'),
-    (r'^(kazan|galip|galibiyet|win|zafer|yendi|yenil|yenme|üstün|ustun|ezdi|ezil|skor|oran).*', 'kazan'),
-    (r'^(sür|sure|süre|dakika|dk|zaman|vakit|uzun|kısa|kisa|hızlı|hizli|çabuk|cabuk|dayan).*', 'süre'),
-    (r'^(denge|dengesiz|nerf|buff|güçlü|guclu|güçsüz|gucsuz|bozuk|adalet|tavsiye|öneri|oneri|meta|düzelt|duzelt|ayarla|kıs|kis|artır|artir|zayıflat|zayiflat|op).*', 'denge'),
-    
-    # Oyun Mekanikleri & Tasarım Sohbeti
-    (r'^(mekanik|dinamik|oynanış|oynanis).*', 'mekanik'),
-    (r'^(sunak|altar|minigame).*', 'sunak'),
-    (r'^(ses|eko|ekolokasyon|gürültü|gurultu|adım|adim).*', 'ses'),
-    (r'^(pounce|atılma|atilma|saldırı|saldiri).*', 'pounce'),
-    (r'^(sis|tuzak|taş|tas|bomba|kalkan|item|eşya|esya|eklenti).*', 'fikir_esya'),
-    (r'^(fikir|düşünce|dusunce|akıl|akil|sence).*', 'fikir'),
-    (r'^(korku|korkunç|korkunc|gerilim|atmosfer|stres|panik).*', 'atmosfer'),
-    (r'^(eğlenceli|eglenceli|zevkli|güzel|guzel|sarar|tutar|potansiyel|başarılı|basarili).*', 'gorus'),
-    (r'^(proje|hoca|sunum|rapor|geliştirme|gelistirme|steam).*', 'proje'),
-    
-    # Haritalar & Lokasyonlar
+    (r'^(survivor).*', 'survivor'),
+    (r'^(kurban).*', 'kurban'),
+
+    # 2. Harita (MAP)
     (r'^(construction).*', 'construction'),
-    (r'^(harita|map|arena|bölge|bolge).*', 'harita'),
+    (r'^(şantiye|santiye).*', 'şantiye'),
+
+    # 3. Yetenekler (ABILITY)
+    (r'^(pounce).*', 'pounce'),
+    (r'^(atılma|atilma).*', 'atılma'),
+    (r'^(sonic).*', 'sonic'),
+    (r'^(scream).*', 'scream'),
+    (r'^(çığlık|ciglik).*', 'çığlık'),
+    (r'^(ekolokasyon|echolocation).*', 'ekolokasyon'),
+    (r'^(heartbeat).*', 'heartbeat'),
+    (r'^(kalp).*', 'kalp'),
+    (r'^(atış|atis).*', 'atışı'),
+    (r'^(stamina|dayanıklılık|dayaniklilik).*', 'stamina'),
+
+    # 4. Eşyalar (ITEM)
+    (r'^(decoy).*', 'decoy'),
+    (r'^(batarya|pil).*', 'batarya'),
+    (r'^(sis).*', 'sis'),
+    (r'^(flaş|flas).*', 'flaş'),
+    (r'^(bomba).*', 'bombası'),
+    (r'^(tuzak).*', 'tuzak'),
+    (r'^(kalkan).*', 'kalkan'),
+
+    # 5. Hedefler (OBJECTIVE)
+    (r'^(sunak).*', 'sunak'),
+    (r'^(altar).*', 'altar'),
+    (r'^(ritüel|rituel).*', 'ritüel'),
+    (r'^(minigame).*', 'minigame'),
+    (r'^(vinç|vinc).*', 'vinç'),
+    (r'^(crane).*', 'crane'),
+    (r'^(asansör|asansor).*', 'asansör'),
+    (r'^(kapı|kapi).*', 'kapısı'),
+    (r'^(gate).*', 'gate'),
+    (r'^(çıkış|cikis).*', 'çıkış'),
+
+    # 6. Metrikler & Eylemler (METRIC / ACTION)
+    (r'^(kurtar|kurtarıl|kurtarma).*', 'kurtarma'),
+    (r'^(revive|rez).*', 'revive'),
+    (r'^(düşür|düsür|düşen|dusen|düştü|dustu|düşme|dusme).*', 'düşürülme'),
+    (r'^(down|downed).*', 'downed'),
+    (r'^(nakavt).*', 'nakavt'),
+    (r'^(kazan).*', 'kazanma'),
+    (r'^(galibiyet|galip).*', 'galibiyet'),
+    (r'^(winrate|win).*', 'winrate'),
+    (r'^(süre|sure|sür).*', 'süre'),
+    (r'^(dakika|dk).*', 'dakika'),
+    (r'^(hotspot).*', 'hotspot'),
+    (r'^(ısı|isi).*', 'ısı'),
+    (r'^(harita).*', 'harita'),
+    (r'^(denge|dengesiz).*', 'denge'),
+    (r'^(nerf).*', 'nerf'),
+    (r'^(buff).*', 'buff'),
+    (r'^(vault|atla|tırman|tirman).*', 'vault'),
 ]
 
+
+def clean_words(text):
+    """Ham cümleyi Türkçe duyarlı şekilde temizleyip kelime listesi döner (kök kesmeden)."""
+    clean_text = turkish_lower(text)
+    clean_text = re.sub(r'[^\w\s]', ' ', clean_text)
+    words = []
+    for w in clean_text.split():
+        w = re.sub(r'[^a-zçğıöşü0-9]', '', w)
+        if w:
+            words.append(w)
+    return words
+
+
 def normalize_token(word):
-    """
-    Kelimedeki ekleri soyup temel köke / kavrama indirger.
-    """
+    """Kelimedeki çekim eklerini alan köküne indirger."""
     w = turkish_lower(word).strip()
-    # Harf ve rakam dışı karakterleri temizle
     w = re.sub(r'[^a-zçğıöşü0-9]', '', w)
     if not w:
         return ""
-        
     for pattern, stem in STEM_RULES:
         if re.match(pattern, w):
             return stem
     return w
 
+
 def preprocess_text(text):
-    """
-    Cümleyi tokenize edip her kelimeyi kök düzeyinde normalize eder.
-    """
-    clean_text = turkish_lower(text)
-    # Noktalama işaretlerini ayıkla
-    clean_text = re.sub(r'[^\w\s]', ' ', clean_text)
-    words = clean_text.split()
-    
-    tokens = []
-    for w in words:
-        norm = normalize_token(w)
-        if norm:
-            tokens.append(norm)
-    return tokens
+    """Cümleyi tokenize edip her kelimeyi alan köküne normalize eder (Bi-LSTM baseline için)."""
+    words = clean_words(text)
+    return [normalize_token(w) for w in words if normalize_token(w)]

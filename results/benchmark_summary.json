@@ -1,0 +1,59 @@
+{
+  "dataset_info": {
+    "train_size": 372,
+    "val_size": 94,
+    "unseen_stress_size": 24,
+    "num_intents": 14,
+    "num_slots": 13,
+    "bpe_vocab_size": 480,
+    "word_vocab_size": 520
+  },
+  "bilstm_naacl18": {
+    "params": 226651,
+    "latency_ms": 0.281,
+    "val": {
+      "intent_acc": 85.11,
+      "intent_macro_f1": 83.85,
+      "slot_entity_f1": 94.12,
+      "joint_frame_acc": 78.72
+    },
+    "unseen": {
+      "intent_acc": 66.67,
+      "intent_macro_f1": 60.54,
+      "slot_entity_f1": 89.47,
+      "joint_frame_acc": 54.17
+    }
+  },
+  "transformer_bpe": {
+    "params": 379675,
+    "latency_ms": 0.815,
+    "val": {
+      "intent_acc": 84.04,
+      "intent_macro_f1": 81.58,
+      "slot_entity_f1": 89.16,
+      "joint_frame_acc": 70.21
+    },
+    "unseen": {
+      "intent_acc": 83.33,
+      "intent_macro_f1": 82.86,
+      "slot_entity_f1": 86.08,
+      "joint_frame_acc": 54.17
+    }
+  },
+  "representation_emb": {
+    "params": "Linear+SVD (Dense 128d)",
+    "latency_ms": 34.23,
+    "val": {
+      "intent_acc": 85.11,
+      "intent_macro_f1": 83.05,
+      "slot_entity_f1": 93.9,
+      "joint_frame_acc": 77.66
+    },
+    "unseen": {
+      "intent_acc": 100.0,
+      "intent_macro_f1": 100.0,
+      "slot_entity_f1": 89.47,
+      "joint_frame_acc": 70.83
+    }
+  }
+}

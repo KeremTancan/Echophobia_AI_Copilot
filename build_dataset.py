@@ -1,11 +1,147 @@
+"""
+Echophobia AI Copilot — Genişletilmiş NLU Veri Seti Üreticisi (v2)
+------------------------------------------------------------------
+14 Niyet (Intent) ve 6 Anlamsal Varlık Kategorisi (13 BIO Slot Etiketi):
+  - ROLE      : avcı, hunter, canavar, katil, kaçan, runner, survivor, kurban
+  - MAP       : construction, şantiye
+  - ABILITY   : pounce, atılma, sonic scream, çığlık, ses dalgası, ekolokasyon, heartbeat, kalp atışı, stamina
+  - ITEM      : decoy, sahte ses, batarya, sis bombası, flaş bombası, tuzak, kalkan, taş
+  - OBJECTIVE : sunak, altar, ritüel, minigame, vinç kapısı, crane gate, asansör, çıkış kapısı
+  - METRIC    : kazanma oranı, galibiyet oranı, winrate, maç süresi, düşürülme, downed, kurtarma,
+                revive, ısı haritası, ölüm bölgesi, hotspot, denge
+
+Ayrıca eğitimde HİÇ GÖRÜLMEYEN doğal/günlük Türkçe cümlelerden oluşan
+bağımsız bir 'unseen_test.json' (Genelleme Stres Testi) oluşturur.
+"""
+
 import json
 import os
-import re
-from nlp_utils import preprocess_text
+from collections import Counter
+from nlp_utils import clean_words, normalize_token
 
-# Raw phrase definitions with intent
+
+INTENTS = [
+    "query_winrate",
+    "query_duration",
+    "query_downed",
+    "query_rescue",
+    "balance_advice",
+    "query_map",
+    "query_hotspots",
+    "query_items_objectives",
+    "game_mechanics_chat",
+    "design_ideas_chat",
+    "game_dev_chitchat",
+    "player_behavior_chat",
+    "greeting",
+    "farewell",
+]
+
+SLOTS = [
+    "O",
+    "B-ROLE", "I-ROLE",
+    "B-MAP", "I-MAP",
+    "B-ABILITY", "I-ABILITY",
+    "B-ITEM", "I-ITEM",
+    "B-OBJECTIVE", "I-OBJECTIVE",
+    "B-METRIC", "I-METRIC",
+]
+
+# Çok kelimeli (Multi-word) BIO varlık desenleri (normalize edilmiş kök dizileri)
+MULTI_WORD_PATTERNS = [
+    # ABILITY
+    (("sonic", "scream"), "ABILITY"),
+    (("ses", "dalgası"), "ABILITY"),
+    (("ses", "dalgaları"), "ABILITY"),
+    (("kalp", "atışı"), "ABILITY"),
+    # ITEM
+    (("sahte", "ses"), "ITEM"),
+    (("sis", "bombası"), "ITEM"),
+    (("flaş", "bombası"), "ITEM"),
+    # OBJECTIVE
+    (("vinç", "kapısı"), "OBJECTIVE"),
+    (("crane", "gate"), "OBJECTIVE"),
+    (("çıkış", "kapısı"), "OBJECTIVE"),
+    (("ritüel", "sunak"), "OBJECTIVE"),
+    # METRIC
+    (("kazanma", "oranı"), "METRIC"),
+    (("kazanma", "oranları"), "METRIC"),
+    (("kazanma", "oranlarını"), "METRIC"),
+    (("kazanma", "yüzdesi"), "METRIC"),
+    (("kazanma", "yüzdeleri"), "METRIC"),
+    (("galibiyet", "oranı"), "METRIC"),
+    (("galibiyet", "oranları"), "METRIC"),
+    (("galibiyet", "yüzdesi"), "METRIC"),
+    (("win", "rate"), "METRIC"),
+    (("maç", "süre"), "METRIC"),
+    (("oyun", "süre"), "METRIC"),
+    (("ısı", "harita"), "METRIC"),
+    (("ölüm", "bölgesi"), "METRIC"),
+    (("ölüm", "bölgeleri"), "METRIC"),
+    (("ölüm", "noktaları"), "METRIC"),
+]
+
+# Tek kelimeli varlık sözlükleri (normalize edilmiş kök -> kategori)
+SINGLE_WORD_ENTITIES = {
+    # ROLE
+    "avcı": "ROLE", "hunter": "ROLE", "canavar": "ROLE", "katil": "ROLE", "yaratık": "ROLE",
+    "kaçan": "ROLE", "runner": "ROLE", "survivor": "ROLE", "kurban": "ROLE",
+    # MAP
+    "construction": "MAP", "şantiye": "MAP",
+    # ABILITY
+    "pounce": "ABILITY", "atılma": "ABILITY", "çığlık": "ABILITY", "ekolokasyon": "ABILITY",
+    "heartbeat": "ABILITY", "stamina": "ABILITY",
+    # ITEM
+    "decoy": "ITEM", "batarya": "ITEM", "tuzak": "ITEM", "kalkan": "ITEM",
+    # OBJECTIVE
+    "sunak": "OBJECTIVE", "altar": "OBJECTIVE", "ritüel": "OBJECTIVE", "minigame": "OBJECTIVE",
+    "asansör": "OBJECTIVE",
+    # METRIC
+    "winrate": "METRIC", "downed": "METRIC", "düşürülme": "METRIC", "nakavt": "METRIC",
+    "kurtarma": "METRIC", "revive": "METRIC", "hotspot": "METRIC", "denge": "METRIC",
+    "süre": "METRIC", "vault": "METRIC",
+}
+
+
+def assign_bio_slots(words):
+    """
+    Ham kelime listesi üzerinde çok kelimeli ve tek kelimeli BIO slot etiketleri üretir.
+    Örn: ['avcının', 'sonic', 'scream', 'yeteneği'] -> ['B-ROLE', 'B-ABILITY', 'I-ABILITY', 'O']
+    """
+    stems = [normalize_token(w) for w in words]
+    n = len(words)
+    tags = ["O"] * n
+    i = 0
+    while i < n:
+        matched = False
+        # Önce 2 kelimelik desenleri kontrol et
+        if i + 1 < n:
+            pair = (stems[i], stems[i + 1])
+            pair_raw = (words[i], words[i + 1])
+            for pat, ent_type in MULTI_WORD_PATTERNS:
+                if pair == pat or pair_raw == pat or (stems[i] == pat[0] and words[i + 1].startswith(pat[1][:4])):
+                    tags[i] = f"B-{ent_type}"
+                    tags[i + 1] = f"I-{ent_type}"
+                    i += 2
+                    matched = True
+                    break
+        if matched:
+            continue
+
+        # Tek kelimeli varlık kontrolü
+        st = stems[i]
+        if st in SINGLE_WORD_ENTITIES:
+            tags[i] = f"B-{SINGLE_WORD_ENTITIES[st]}"
+        elif words[i] in ("taş", "taşı"):
+            tags[i] = "B-ITEM"
+        i += 1
+    return tags
+
+
 RAW_DATA = [
-    # 1. GREETING
+    # ==========================================================
+    # 1. GREETING (Selamlama)
+    # ==========================================================
     ("merhaba", "greeting"),
     ("merhaba asistan", "greeting"),
     ("selam", "greeting"),
@@ -38,13 +174,13 @@ RAW_DATA = [
     ("bakabilir misin", "greeting"),
     ("asistan merhaba", "greeting"),
     ("selam bir bakar mısın", "greeting"),
-    ("asistan", "greeting"),
     ("bot burada mısın", "greeting"),
     ("merhaba iyi çalışmalar", "greeting"),
-    ("selam sana", "greeting"),
     ("hoş geldin asistan", "greeting"),
 
-    # 2. FAREWELL
+    # ==========================================================
+    # 2. FAREWELL (Vedalaşma)
+    # ==========================================================
     ("görüşürüz", "farewell"),
     ("hoşça kal", "farewell"),
     ("bay bay", "farewell"),
@@ -70,15 +206,15 @@ RAW_DATA = [
     ("baybay", "farewell"),
     ("kendine iyi bak", "farewell"),
     ("çıkabilirsin", "farewell"),
-    ("görüşürüz canım", "farewell"),
     ("kapat asistan", "farewell"),
     ("teşekkürler asistan", "farewell"),
     ("sağol asistan", "farewell"),
     ("şimdilik eyvallah", "farewell"),
     ("tamam teşekkür ederim", "farewell"),
 
-    # 3. QUERY_WINRATE
-    # Genel
+    # ==========================================================
+    # 3. QUERY_WINRATE (Kazanma Oranları)
+    # ==========================================================
     ("en çok hangi rol kazanmış", "query_winrate"),
     ("en çok kim kazanıyor", "query_winrate"),
     ("kim daha çok kazanmış", "query_winrate"),
@@ -100,7 +236,6 @@ RAW_DATA = [
     ("skor durumu nedir", "query_winrate"),
     ("zafer yüzdeleri nasıl", "query_winrate"),
     ("genel kazanma durumu", "query_winrate"),
-    ("kim eziyor kim eziliyor", "query_winrate"),
     ("maç sonuçları ne durumda", "query_winrate"),
     ("galibiyet dağılımı nasıl", "query_winrate"),
     ("kazanan taraf genelde kim", "query_winrate"),
@@ -109,12 +244,7 @@ RAW_DATA = [
     ("oyunun hakimi kim", "query_winrate"),
     ("maçlar kime gidiyor", "query_winrate"),
     ("galibiyet yüzdeleri nedir", "query_winrate"),
-    ("hangi taraf daha çok kazanmış", "query_winrate"),
-    ("kim kazanıyor", "query_winrate"),
-    ("winrate oranları", "query_winrate"),
-    ("galibiyetler kime gidiyor", "query_winrate"),
-    
-    # Hunter / Avcı
+    ("winrate oranları nedir", "query_winrate"),
     ("hunter kazanma oranı nasıl", "query_winrate"),
     ("hunter kazanma oranı nedir", "query_winrate"),
     ("hunter galibiyet oranı kaç", "query_winrate"),
@@ -123,7 +253,6 @@ RAW_DATA = [
     ("hunter kazanma yüzdesi ne", "query_winrate"),
     ("hunter ne kadar kazanıyor", "query_winrate"),
     ("hunter tarafı kaç maç aldı", "query_winrate"),
-    ("hunter kazanma durumu nedir", "query_winrate"),
     ("avcı kazanma oranı kaç", "query_winrate"),
     ("avcı ne kadar kazanıyor", "query_winrate"),
     ("avcının galibiyet yüzdesi ne", "query_winrate"),
@@ -132,21 +261,15 @@ RAW_DATA = [
     ("avcı kaç maç aldı", "query_winrate"),
     ("avcılar kazanabiliyor mu", "query_winrate"),
     ("avcı tarafının kazanma oranı", "query_winrate"),
-    ("avcı çok mu kazanıyor", "query_winrate"),
     ("avcı kazanma oranı nedir", "query_winrate"),
     ("canavar kaç maç kazandı", "query_winrate"),
     ("canavar kazanma oranı kaç", "query_winrate"),
     ("katil tarafı kaç maç aldı", "query_winrate"),
-    ("avcı kazanıyor mu", "query_winrate"),
     ("avcının zafer sayısı kaç", "query_winrate"),
     ("hunter galibiyet sayısı", "query_winrate"),
     ("avcılar kaç maç götürdü", "query_winrate"),
     ("hunterlar ne kadar kazanmış", "query_winrate"),
     ("avcı kaç oyun kazandı", "query_winrate"),
-    ("hunter kazanma yüzdesi kaç", "query_winrate"),
-    ("avcıların galibiyet durumu", "query_winrate"),
-
-    # Runner / Kaçan
     ("runner kazanma oranı nedir", "query_winrate"),
     ("runnerların kazanma oranı nasıl", "query_winrate"),
     ("runner kaç maç kazanmış", "query_winrate"),
@@ -160,30 +283,24 @@ RAW_DATA = [
     ("survivor kazanma oranı nedir", "query_winrate"),
     ("kaçan taraf hiç kazanabilmiş mi", "query_winrate"),
     ("kaçanlar hiç kazanabiliyor mu ya", "query_winrate"),
-    ("kaçanların yüzü gülüyor mu", "query_winrate"),
     ("kaçanlar kaç maç aldı", "query_winrate"),
     ("kaçan taraf kazanıyor mu", "query_winrate"),
     ("runnerların kazanma şansı ne", "query_winrate"),
-    ("runner tarafı galip geliyor mu", "query_winrate"),
     ("survivorlar kazanabiliyor mu", "query_winrate"),
     ("kaçanlar hiç galip gelmiş mi", "query_winrate"),
     ("runner kazanma oranı kaç", "query_winrate"),
     ("kaçanlar çok mu kaybediyor", "query_winrate"),
     ("runnerlar hiç maç aldı mı", "query_winrate"),
-    ("kaçanların kazanma yüzdesi ne kadar", "query_winrate"),
     ("survivor galibiyet oranı", "query_winrate"),
-    ("kaçanlar ne kadar maç kazanmış", "query_winrate"),
-    
-    # Karşılaştırma
     ("avcı mı çok kazanıyor runner mı", "query_winrate"),
     ("runner mı önde hunter mı", "query_winrate"),
     ("kaçanlar mı üstün avcı mı", "query_winrate"),
     ("avcı ile runner kazanma oranları", "query_winrate"),
-    ("taraflar arasında kim kazanıyor", "query_winrate"),
     ("hunter mı daha çok kazanıyor kaçanlar mı", "query_winrate"),
-    ("avcı mı önde kaçanlar mı", "query_winrate"),
 
-    # 4. QUERY_DURATION
+    # ==========================================================
+    # 4. QUERY_DURATION (Maç Süresi)
+    # ==========================================================
     ("maçlar ortalama kaç dakika sürüyor", "query_duration"),
     ("ortalama maç süresi nedir", "query_duration"),
     ("ortalama karşılaşma süresi kaç dakika", "query_duration"),
@@ -218,10 +335,11 @@ RAW_DATA = [
     ("bir oyun ortalama kaç dk", "query_duration"),
     ("ortalama oyun zamanı kaç dakika", "query_duration"),
     ("kaç dakika sürüyor bir karşılaşma", "query_duration"),
-    ("oyun süresi ortalamaları", "query_duration"),
     ("karşılaşma süresi nedir", "query_duration"),
 
-    # 5. QUERY_DOWNED
+    # ==========================================================
+    # 5. QUERY_DOWNED (Düşürülme / Downed İstatistikleri)
+    # ==========================================================
     ("toplam kaç kişi yere düştü", "query_downed"),
     ("kaç runner düşürüldü", "query_downed"),
     ("kaç kaçan yere serildi", "query_downed"),
@@ -251,15 +369,14 @@ RAW_DATA = [
     ("kaç kişi öldü", "query_downed"),
     ("avlanan sayısı kaç", "query_downed"),
     ("down olan oyuncu sayısı", "query_downed"),
-    ("yere düşmeler ne alemde", "query_downed"),
     ("kaç runner nakavt edildi", "query_downed"),
     ("avcının düşürdüğü oyuncu sayısı", "query_downed"),
     ("hunter milleti yere serdi mi", "query_downed"),
-    ("avlanan kaçan sayısı", "query_downed"),
-    ("kaç defa yere düşmüşler", "query_downed"),
     ("toplam nakavt sayısı kaç", "query_downed"),
 
-    # 6. QUERY_RESCUE
+    # ==========================================================
+    # 6. QUERY_RESCUE (Kurtarma / Revive İstatistikleri)
+    # ==========================================================
     ("kaç kurtarma yapıldı", "query_rescue"),
     ("toplam kurtarma sayısı nedir", "query_rescue"),
     ("arkadaşlarını kurtarıyorlar mı", "query_rescue"),
@@ -290,11 +407,11 @@ RAW_DATA = [
     ("revive istatistiklerini ver", "query_rescue"),
     ("kaçanlar yardımlaşıyor mu", "query_rescue"),
     ("kurtarılan kaçan sayısı kaç", "query_rescue"),
-    ("kaç defa kurtarma yapıldı", "query_rescue"),
     ("runnerlar birbirini kaldırıyor mu", "query_rescue"),
-    ("yerden kaç kişi kalktı", "query_rescue"),
 
-    # 7. BALANCE_ADVICE
+    # ==========================================================
+    # 7. BALANCE_ADVICE (Dengeleme Tavsiyesi)
+    # ==========================================================
     ("oyun dengeli mi", "balance_advice"),
     ("dengeleme tavsiyesi ver", "balance_advice"),
     ("dengeleme önerisi nedir", "balance_advice"),
@@ -325,7 +442,9 @@ RAW_DATA = [
     ("canavar tek atıyor ne yapalım", "balance_advice"),
     ("avcıyı zayıflatmak gerekir mi", "balance_advice"),
     ("runnerlara buff atmalı mıyız", "balance_advice"),
-    ("avcının bekleme süresini artıralım mı", "balance_advice"),
+    ("avcının pounce bekleme süresini artıralım mı", "balance_advice"),
+    ("sonic scream çok mu güçlü nerf lazım mı", "balance_advice"),
+    ("runner stamina dengesi nasıl", "balance_advice"),
     ("oyunda adalet var mı sence", "balance_advice"),
     ("avcı çok op nerf lazım", "balance_advice"),
     ("bu oyun dengeli mi sence", "balance_advice"),
@@ -338,15 +457,15 @@ RAW_DATA = [
     ("tasarım tavsiyesi ver", "balance_advice"),
     ("kimi güçlendirelim kimi zayıflatalım", "balance_advice"),
     ("avcı çok vuruyor nerfleyelim mi", "balance_advice"),
-    ("kaçanların hızını artıralım mı", "balance_advice"),
     ("meta dengeli mi", "balance_advice"),
     ("avcıyı biraz kısmak lazım mı", "balance_advice"),
-    ("oyun dengesi iyi mi", "balance_advice"),
-    ("dengesizlik hissediyorum sence nasıl", "balance_advice"),
     ("hunter çok güçlü ne yapalım", "balance_advice"),
     ("kaçanlar zayıf kalmış buff verelim mi", "balance_advice"),
+    ("pounce saldırısını zayıflatmalı mıyız", "balance_advice"),
 
-    # 8. QUERY_MAP
+    # ==========================================================
+    # 8. QUERY_MAP (Harita İstatistikleri)
+    # ==========================================================
     ("construction haritasında durum nasıl", "query_map"),
     ("construction harita istatistikleri", "query_map"),
     ("construction map verileri nedir", "query_map"),
@@ -367,8 +486,76 @@ RAW_DATA = [
     ("hangi haritalar var verilerde", "query_map"),
     ("harita bazlı sonuçlar neler", "query_map"),
     ("haritaların durumu nasıl", "query_map"),
+    ("şantiye haritasında kaç maç oynandı", "query_map"),
+    ("şantiye haritası dengeli mi", "query_map"),
+    ("construction haritasında runner kazanma oranı", "query_map"),
+    ("haritalara göre galibiyet dağılımı", "query_map"),
+    ("construction maç sayısı kaç", "query_map"),
+    ("map bazlı istatistikleri dök", "query_map"),
 
-    # 9. GAME_MECHANICS_CHAT (Oyun Mekanikleri & Oynanış Sohbeti)
+    # ==========================================================
+    # 9. QUERY_HOTSPOTS (Ölüm Bölgeleri & Isı Haritası — YENİ)
+    # ==========================================================
+    ("kaçanlar haritada en çok nerede ölüyor", "query_hotspots"),
+    ("en tehlikeli ölüm bölgeleri neresi", "query_hotspots"),
+    ("ısı haritası verilerini göster", "query_hotspots"),
+    ("downed hotspot koordinatları neler", "query_hotspots"),
+    ("avcı oyuncuları en çok hangi bölgede yakalıyor", "query_hotspots"),
+    ("construction haritasında ölüm bölgeleri nereler", "query_hotspots"),
+    ("runnerlar en sık nerede yere düşüyor", "query_hotspots"),
+    ("haritanın en riskli noktaları neresi", "query_hotspots"),
+    ("hotspot analizi yapar mısın", "query_hotspots"),
+    ("ölüm noktaları nerede kümelenmiş", "query_hotspots"),
+    ("düşürülme koordinatları hangi alanda yoğun", "query_hotspots"),
+    ("haritada darboğaz veya ölüm bölgesi var mı", "query_hotspots"),
+    ("ısı haritasında dikkat çeken bir bölge var mı", "query_hotspots"),
+    ("avcı en çok hangi konumda avlanıyor", "query_hotspots"),
+    ("kaçanların en çok yakalandığı yerler neresi", "query_hotspots"),
+    ("şantiye haritasında ölüm bölgeleri neler", "query_hotspots"),
+    ("kurtarmalar haritanın neresinde yoğunlaşıyor", "query_hotspots"),
+    ("hangi koordinatlarda daha çok downed olmuş", "query_hotspots"),
+    ("harita ısı haritası özeti ver", "query_hotspots"),
+    ("ölüm bölgesi istatistiklerini getir", "query_hotspots"),
+    ("runner ölüm noktaları nerede toplanıyor", "query_hotspots"),
+    ("avcının en çok kill aldığı bölgeler", "query_hotspots"),
+    ("haritada tehlikeli noktalar neresi", "query_hotspots"),
+    ("mekansal hotspot dağılımı nasıl", "query_hotspots"),
+    ("oyuncular en çok nerede yakalanıyor", "query_hotspots"),
+    ("en çok düşürülme hangi bölgede yaşanmış", "query_hotspots"),
+
+    # ==========================================================
+    # 10. QUERY_ITEMS_OBJECTIVES (Eşya & Görev Telemetrisi — YENİ)
+    # ==========================================================
+    ("decoy ne kadar kullanılıyor", "query_items_objectives"),
+    ("oyuncular kaç kere decoy fırlatmış", "query_items_objectives"),
+    ("sahte ses tuzağı kullanım istatistiği nedir", "query_items_objectives"),
+    ("toplam kaç batarya toplanmış", "query_items_objectives"),
+    ("kaçanlar bataryaları sunaklara taşıyabiliyor mu", "query_items_objectives"),
+    ("batarya toplama istatistiklerini getir", "query_items_objectives"),
+    ("kaç kere vault yani engelden atlama yapılmış", "query_items_objectives"),
+    ("vault kullanım sayısı kaç", "query_items_objectives"),
+    ("decoy eşyası maçlarda işe yarıyor mu", "query_items_objectives"),
+    ("sunak etkileşim sayıları nasıl", "query_items_objectives"),
+    ("vinç kapısı kaç maçta açılmış", "query_items_objectives"),
+    ("crane gate açılma istatistikleri nedir", "query_items_objectives"),
+    ("çıkış kapısı kaç kez açıldı", "query_items_objectives"),
+    ("eşya kullanım istatistiklerini göster", "query_items_objectives"),
+    ("runnerlar decoy atıyor mu", "query_items_objectives"),
+    ("kaç tane batarya alınmış maçlarda", "query_items_objectives"),
+    ("decoy fırlatma sayısı nedir", "query_items_objectives"),
+    ("görev ve eşya verilerini özetle", "query_items_objectives"),
+    ("asansör ve çıkış kapısı istatistikleri", "query_items_objectives"),
+    ("oyuncular eşyaları ne sıklıkla topluyor", "query_items_objectives"),
+    ("sahte ses kullanım oranı kaç", "query_items_objectives"),
+    ("sunak ve batarya verileri ne durumda", "query_items_objectives"),
+    ("kaç defa item pickup yapılmış", "query_items_objectives"),
+    ("decoy ve batarya istatistikleri", "query_items_objectives"),
+    ("runnerlar engellerden çok mu atlıyor vault sayısı kaç", "query_items_objectives"),
+    ("ritüel sunak istatistikleri nasıl", "query_items_objectives"),
+
+    # ==========================================================
+    # 11. GAME_MECHANICS_CHAT (Oyun Mekanikleri & Oynanış Sohbeti)
+    # ==========================================================
     ("sunak mekaniği sence nasıl çalışıyor", "game_mechanics_chat"),
     ("sunaklar sence kolay mı zor mu", "game_mechanics_chat"),
     ("avcının pounce yeteneği sence nasıl", "game_mechanics_chat"),
@@ -388,8 +575,17 @@ RAW_DATA = [
     ("pounce ile avlamak sence çok mu kolay", "game_mechanics_chat"),
     ("sunak minigamesi eğlenceli mi sence", "game_mechanics_chat"),
     ("ses mekaniği korku hissini artırmış mı", "game_mechanics_chat"),
+    ("sonic scream yeteneği sence nasıl olmuş", "game_mechanics_chat"),
+    ("kalp atışı mekaniği gerilimi artırıyor mu", "game_mechanics_chat"),
+    ("heartbeat sistemi oyuna yakışmış mı", "game_mechanics_chat"),
+    ("vinç kapısı açılma mekaniği nasıl sence", "game_mechanics_chat"),
+    ("decoy mekaniği sence avcıyı kandırabiliyor mu", "game_mechanics_chat"),
+    ("stamina sistemi kaçanları çok mu kısıtlıyor", "game_mechanics_chat"),
+    ("mikrofon sesiyle avcının yer bulması nasıl fikir", "game_mechanics_chat"),
 
-    # 10. DESIGN_IDEAS_CHAT (Tasarım Fikirleri & Beyin Fırtınası)
+    # ==========================================================
+    # 12. DESIGN_IDEAS_CHAT (Tasarım Fikirleri & Beyin Fırtınası)
+    # ==========================================================
     ("kaçanlara sis bombası versek nasıl olur", "design_ideas_chat"),
     ("avcının hızını düşürsem nasıl olur", "design_ideas_chat"),
     ("kaçanlara taş atma mekaniği eklesek mi", "design_ideas_chat"),
@@ -408,8 +604,16 @@ RAW_DATA = [
     ("haritaya kestirme tüneller koysak mı sence", "design_ideas_chat"),
     ("yeni bir yetenek fikri var aklımda ne dersin", "design_ideas_chat"),
     ("kaçanlara iz kaybetme eşyası verelim mi", "design_ideas_chat"),
+    ("kaçanlar maça bir decoy ile başlasa nasıl olur", "design_ideas_chat"),
+    ("batarya sayısını azaltıp süreyi kısaltsak mı", "design_ideas_chat"),
+    ("sonic scream bekleme süresini uzatsam nasıl olur", "design_ideas_chat"),
+    ("pounce ıskalayınca avcı sersemlese nasıl olur", "design_ideas_chat"),
+    ("vinç kapısı yanına ikinci bir çıkış kapısı eklesek mi", "design_ideas_chat"),
+    ("asansör kaçışını daha hızlı yapsak ne dersin", "design_ideas_chat"),
 
-    # 11. GAME_DEV_CHITCHAT (Geliştirici Sohbeti, Proje & Genel His)
+    # ==========================================================
+    # 13. GAME_DEV_CHITCHAT (Geliştirici Sohbeti & Proje)
+    # ==========================================================
     ("sence bu oyun tutar mı", "game_dev_chitchat"),
     ("oyun sence korkutucu mu", "game_dev_chitchat"),
     ("oyun çok mu zor oldu ya", "game_dev_chitchat"),
@@ -428,8 +632,14 @@ RAW_DATA = [
     ("projenin gidişatı sence nasıl", "game_dev_chitchat"),
     ("bu oyun sence başarılı olur mu", "game_dev_chitchat"),
     ("sence doğru yolda mıyız", "game_dev_chitchat"),
+    ("sunumda hocaya neleri öne çıkaralım", "game_dev_chitchat"),
+    ("bağımsız geliştirici olarak güzel iş çıkardık mı", "game_dev_chitchat"),
+    ("echophobia genel olarak nasıl bir oyun oldu", "game_dev_chitchat"),
+    ("sence oyuncular oyunu beğenir mi", "game_dev_chitchat"),
 
-    # 12. PLAYER_BEHAVIOR_CHAT (Oyuncu Tavırları & Deneyimi)
+    # ==========================================================
+    # 14. PLAYER_BEHAVIOR_CHAT (Oyuncu Tavırları & Psikolojisi)
+    # ==========================================================
     ("bence kaçanlar çok panik yapıyor", "player_behavior_chat"),
     ("avcı oynayanlar çok acımasız", "player_behavior_chat"),
     ("oyuncular birbirine hiç yardım etmiyor sence neden", "player_behavior_chat"),
@@ -442,78 +652,104 @@ RAW_DATA = [
     ("oyuncular taktik yapabiliyor mu sence", "player_behavior_chat"),
     ("millet oyunu anlamış mı sence", "player_behavior_chat"),
     ("kaçanlar neden hemen yere seriliyor", "player_behavior_chat"),
-    ("avcıdan kaçmak imkansız gibi oynuyorlar", "player_behavior_chat")
+    ("avcıdan kaçmak imkansız gibi oynuyorlar", "player_behavior_chat"),
+    ("kalp atışı duyunca oyuncular panikleyip hata yapıyor", "player_behavior_chat"),
+    ("kaçanlar decoy atmak yerine düz koşuyor neden", "player_behavior_chat"),
+    ("avcılar genelde sunak başlarında mı bekliyor", "player_behavior_chat"),
+    ("oyuncular mikrofondan bağırınca hemen yakalanıyor", "player_behavior_chat"),
+    ("takım oyunu neden zayıf kalıyor sence", "player_behavior_chat"),
+    ("runner oynayanlar çabuk pes ediyor gibi", "player_behavior_chat"),
+    ("insanlar korkudan saklanmak yerine koşuyor", "player_behavior_chat"),
 ]
 
-ROLE_TOKENS = {"avcı", "hunter", "kaçan", "runner"}
-MAP_TOKENS = {"construction"}
+# Eğitimde HİÇ GÖRÜLMEYEN doğal/günlük/farklı çekimli genelleme stres testi (Unseen Stress Test)
+UNSEEN_STRESS_TEST = [
+    ("selamlar hocam kolay gelsin", "greeting"),
+    ("hadi kaçtım ben görüşmek üzere", "farewell"),
+    ("bizim avcılar son oyunlarda yüzde kaç galip gelmiş", "query_winrate"),
+    ("kaçan tayfa hiç yüz güldürebilmiş mi kazanma oranı ne", "query_winrate"),
+    ("bir el ortalama kaç dakika sürüyor oyunda", "query_duration"),
+    ("oyuncular genelde ne kadar hayatta kalabiliyor", "query_duration"),
+    ("hunter toplamda kaç tane kaçanı yere indirmiş", "query_downed"),
+    ("maçlarda kaç kere nakavt yaşanmış", "query_downed"),
+    ("yerdeki arkadaşını ayağa kaldıran kaç kişi olmuş", "query_rescue"),
+    ("takım arkadaşları birbirini reviveliyor mu", "query_rescue"),
+    ("canavar çok aşırı op olmuş sence nasıl dengeleriz", "balance_advice"),
+    ("avcının pounce yeteneğine nerf atmak şart mı", "balance_advice"),
+    ("construction haritasındaki genel tablo nasıl", "query_map"),
+    ("şantiye haritasında hangi taraf baskın", "query_map"),
+    ("kaçanlar en çok hangi ölüm bölgesinde yakalanıyor", "query_hotspots"),
+    ("haritanın ısı haritasında yoğunlaşılan noktalar neresi", "query_hotspots"),
+    ("oyuncular maç içinde decoy ve batarya kullanıyor mu", "query_items_objectives"),
+    ("vinç kapısı şimdiye kadar kaç kere açılabilmiş", "query_items_objectives"),
+    ("avcının sonic scream ve ekolokasyon mekaniği sence oturmuş mu", "game_mechanics_chat"),
+    ("ritüel sunak minigamesi oyuncuları fazla mı zorluyor", "game_mechanics_chat"),
+    ("kaçanlara sis bombası ya da ek kalkan eklesek nasıl olur", "design_ideas_chat"),
+    ("haritaya ekstra bir asansör veya çıkış kapısı koysak mı", "design_ideas_chat"),
+    ("sence echophobia steamde yayınlansa tutar mı", "game_dev_chitchat"),
+    ("bence kaçanlar kalp atışı sesini duyunca aşırı panikliyor", "player_behavior_chat"),
+]
 
-def assign_slots(tokens):
-    slots = []
-    for t in tokens:
-        if t in ROLE_TOKENS:
-            slots.append("B-ROLE")
-        elif t in MAP_TOKENS:
-            slots.append("B-MAP")
-        else:
-            slots.append("O")
-    return slots
 
-def build_and_save():
-    intents = [
-        "query_winrate",
-        "query_duration",
-        "query_downed",
-        "query_rescue",
-        "balance_advice",
-        "query_map",
-        "greeting",
-        "farewell",
-        "game_mechanics_chat",
-        "design_ideas_chat",
-        "game_dev_chitchat",
-        "player_behavior_chat"
-    ]
-    slots = ["O", "B-ROLE", "I-ROLE", "B-MAP", "I-MAP"]
-    
+def build_entries(raw_pairs):
     examples = []
     seen = set()
-    
-    for text, intent in RAW_DATA:
-        tokens = preprocess_text(text)
-        if not tokens:
+    for text, intent in raw_pairs:
+        words = clean_words(text)
+        if not words:
             continue
-        token_str = " ".join(tokens)
-        key = (token_str, intent)
+        key = (" ".join(words), intent)
         if key in seen:
             continue
         seen.add(key)
-        
-        assigned_slots = assign_slots(tokens)
-        assert len(tokens) == len(assigned_slots), f"Mismatch in {text}"
-        
+
+        slots = assign_bio_slots(words)
+        stems = [normalize_token(w) for w in words]
+        assert len(words) == len(slots) == len(stems), f"Hizalama hatası: {text}"
+
         examples.append({
             "text": text,
+            "words": words,
+            "stems": stems,
             "intent": intent,
-            "slots": assigned_slots
+            "slots": slots,
         })
-        
+    return examples
+
+
+def build_and_save():
+    base_dir = os.path.dirname(__file__)
+    examples = build_entries(RAW_DATA)
+    unseen = build_entries(UNSEEN_STRESS_TEST)
+
     dataset = {
-        "intents": intents,
-        "slots": slots,
-        "examples": examples
+        "version": "2.0",
+        "intents": INTENTS,
+        "slots": SLOTS,
+        "examples": examples,
     }
-    
-    out_path = os.path.join(os.path.dirname(__file__), "dataset.json")
+
+    out_path = os.path.join(base_dir, "dataset.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(dataset, f, ensure_ascii=False, indent=2)
-        
-    print(f"[Tamamlandı] {len(examples)} benzersiz doğal Türkçe örnek başarıyla 'dataset.json' dosyasına yazıldı!")
-    print(f"[Niyet Dağılımı]")
-    from collections import Counter
-    counts = Counter(ex["intent"] for ex in examples)
-    for it, c in counts.items():
-        print(f"  • {it}: {c} örnek")
+
+    unseen_path = os.path.join(base_dir, "unseen_test.json")
+    with open(unseen_path, "w", encoding="utf-8") as f:
+        json.dump({"intents": INTENTS, "slots": SLOTS, "examples": unseen}, f, ensure_ascii=False, indent=2)
+
+    print(f"[Tamamlandı] {len(examples)} eğitim/CV örneği -> dataset.json")
+    print(f"[Tamamlandı] {len(unseen)} görülmemiş stres testi örneği -> unseen_test.json")
+
+    intent_counts = Counter(ex["intent"] for ex in examples)
+    print("\n[Niyet Dağılımı (14 Niyet)]")
+    for it in INTENTS:
+        print(f"  - {it:24s}: {intent_counts[it]} örnek")
+
+    slot_counts = Counter(s for ex in examples for s in ex["slots"] if s != "O")
+    print("\n[Varlık / BIO Slot Dağılımı (6 Kategori)]")
+    for sl, cnt in sorted(slot_counts.items()):
+        print(f"  - {sl:14s}: {cnt} etiket")
+
 
 if __name__ == "__main__":
     build_and_save()

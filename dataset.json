@@ -1,4 +1,5 @@
 {
+  "version": "2.0",
   "intents": [
     "query_winrate",
     "query_duration",
@@ -6,23 +7,39 @@
     "query_rescue",
     "balance_advice",
     "query_map",
-    "greeting",
-    "farewell",
+    "query_hotspots",
+    "query_items_objectives",
     "game_mechanics_chat",
     "design_ideas_chat",
     "game_dev_chitchat",
-    "player_behavior_chat"
+    "player_behavior_chat",
+    "greeting",
+    "farewell"
   ],
   "slots": [
     "O",
     "B-ROLE",
     "I-ROLE",
     "B-MAP",
-    "I-MAP"
+    "I-MAP",
+    "B-ABILITY",
+    "I-ABILITY",
+    "B-ITEM",
+    "I-ITEM",
+    "B-OBJECTIVE",
+    "I-OBJECTIVE",
+    "B-METRIC",
+    "I-METRIC"
   ],
   "examples": [
     {
       "text": "merhaba",
+      "words": [
+        "merhaba"
+      ],
+      "stems": [
+        "merhaba"
+      ],
       "intent": "greeting",
       "slots": [
         "O"
@@ -30,6 +47,14 @@
     },
     {
       "text": "merhaba asistan",
+      "words": [
+        "merhaba",
+        "asistan"
+      ],
+      "stems": [
+        "merhaba",
+        "asistan"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -38,6 +63,12 @@
     },
     {
       "text": "selam",
+      "words": [
+        "selam"
+      ],
+      "stems": [
+        "selam"
+      ],
       "intent": "greeting",
       "slots": [
         "O"
@@ -45,6 +76,12 @@
     },
     {
       "text": "selamlar",
+      "words": [
+        "selamlar"
+      ],
+      "stems": [
+        "selamlar"
+      ],
       "intent": "greeting",
       "slots": [
         "O"
@@ -52,6 +89,14 @@
     },
     {
       "text": "selam asistan",
+      "words": [
+        "selam",
+        "asistan"
+      ],
+      "stems": [
+        "selam",
+        "asistan"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -60,6 +105,14 @@
     },
     {
       "text": "selam canım",
+      "words": [
+        "selam",
+        "canım"
+      ],
+      "stems": [
+        "selam",
+        "canım"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -68,6 +121,12 @@
     },
     {
       "text": "hey",
+      "words": [
+        "hey"
+      ],
+      "stems": [
+        "hey"
+      ],
       "intent": "greeting",
       "slots": [
         "O"
@@ -75,6 +134,14 @@
     },
     {
       "text": "hey selam",
+      "words": [
+        "hey",
+        "selam"
+      ],
+      "stems": [
+        "hey",
+        "selam"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -83,6 +150,12 @@
     },
     {
       "text": "nasılsın",
+      "words": [
+        "nasılsın"
+      ],
+      "stems": [
+        "nasılsın"
+      ],
       "intent": "greeting",
       "slots": [
         "O"
@@ -90,6 +163,12 @@
     },
     {
       "text": "naber",
+      "words": [
+        "naber"
+      ],
+      "stems": [
+        "naber"
+      ],
       "intent": "greeting",
       "slots": [
         "O"
@@ -97,6 +176,14 @@
     },
     {
       "text": "iyi günler",
+      "words": [
+        "iyi",
+        "günler"
+      ],
+      "stems": [
+        "iyi",
+        "günler"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -105,6 +192,14 @@
     },
     {
       "text": "kolay gelsin",
+      "words": [
+        "kolay",
+        "gelsin"
+      ],
+      "stems": [
+        "kolay",
+        "gelsin"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -113,6 +208,12 @@
     },
     {
       "text": "günaydın",
+      "words": [
+        "günaydın"
+      ],
+      "stems": [
+        "günaydın"
+      ],
       "intent": "greeting",
       "slots": [
         "O"
@@ -120,6 +221,14 @@
     },
     {
       "text": "iyi akşamlar",
+      "words": [
+        "iyi",
+        "akşamlar"
+      ],
+      "stems": [
+        "iyi",
+        "akşamlar"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -128,6 +237,16 @@
     },
     {
       "text": "yardımcı olur musun",
+      "words": [
+        "yardımcı",
+        "olur",
+        "musun"
+      ],
+      "stems": [
+        "yardımcı",
+        "olur",
+        "musun"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -137,6 +256,16 @@
     },
     {
       "text": "bana yardım et",
+      "words": [
+        "bana",
+        "yardım",
+        "et"
+      ],
+      "stems": [
+        "bana",
+        "yardım",
+        "et"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -146,6 +275,14 @@
     },
     {
       "text": "burada mısın",
+      "words": [
+        "burada",
+        "mısın"
+      ],
+      "stems": [
+        "burada",
+        "mısın"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -154,6 +291,14 @@
     },
     {
       "text": "hazır mısın",
+      "words": [
+        "hazır",
+        "mısın"
+      ],
+      "stems": [
+        "hazır",
+        "mısın"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -162,6 +307,16 @@
     },
     {
       "text": "asistan bakar mısın",
+      "words": [
+        "asistan",
+        "bakar",
+        "mısın"
+      ],
+      "stems": [
+        "asistan",
+        "bakar",
+        "mısın"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -171,6 +326,14 @@
     },
     {
       "text": "selam kral",
+      "words": [
+        "selam",
+        "kral"
+      ],
+      "stems": [
+        "selam",
+        "kral"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -179,6 +342,14 @@
     },
     {
       "text": "hey dostum",
+      "words": [
+        "hey",
+        "dostum"
+      ],
+      "stems": [
+        "hey",
+        "dostum"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -187,6 +358,16 @@
     },
     {
       "text": "yardım edebilir misin",
+      "words": [
+        "yardım",
+        "edebilir",
+        "misin"
+      ],
+      "stems": [
+        "yardım",
+        "edebilir",
+        "misin"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -196,6 +377,14 @@
     },
     {
       "text": "merhaba dostum",
+      "words": [
+        "merhaba",
+        "dostum"
+      ],
+      "stems": [
+        "merhaba",
+        "dostum"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -204,6 +393,16 @@
     },
     {
       "text": "oradasın değil mi",
+      "words": [
+        "oradasın",
+        "değil",
+        "mi"
+      ],
+      "stems": [
+        "oradasın",
+        "değil",
+        "mi"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -213,6 +412,16 @@
     },
     {
       "text": "selamlar kolay gelsin",
+      "words": [
+        "selamlar",
+        "kolay",
+        "gelsin"
+      ],
+      "stems": [
+        "selamlar",
+        "kolay",
+        "gelsin"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -222,6 +431,14 @@
     },
     {
       "text": "naber nasılsın",
+      "words": [
+        "naber",
+        "nasılsın"
+      ],
+      "stems": [
+        "naber",
+        "nasılsın"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -230,6 +447,14 @@
     },
     {
       "text": "günaydın asistan",
+      "words": [
+        "günaydın",
+        "asistan"
+      ],
+      "stems": [
+        "günaydın",
+        "asistan"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -238,6 +463,14 @@
     },
     {
       "text": "yardım lazım",
+      "words": [
+        "yardım",
+        "lazım"
+      ],
+      "stems": [
+        "yardım",
+        "lazım"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -246,6 +479,18 @@
     },
     {
       "text": "bir şey sorabilir miyim",
+      "words": [
+        "bir",
+        "şey",
+        "sorabilir",
+        "miyim"
+      ],
+      "stems": [
+        "bir",
+        "şey",
+        "sorabilir",
+        "miyim"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -256,6 +501,14 @@
     },
     {
       "text": "bakabilir misin",
+      "words": [
+        "bakabilir",
+        "misin"
+      ],
+      "stems": [
+        "bakabilir",
+        "misin"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -264,6 +517,14 @@
     },
     {
       "text": "asistan merhaba",
+      "words": [
+        "asistan",
+        "merhaba"
+      ],
+      "stems": [
+        "asistan",
+        "merhaba"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -272,23 +533,38 @@
     },
     {
       "text": "selam bir bakar mısın",
+      "words": [
+        "selam",
+        "bir",
+        "bakar",
+        "mısın"
+      ],
+      "stems": [
+        "selam",
+        "bir",
+        "bakar",
+        "mısın"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
         "O",
         "O",
-        "O"
-      ]
-    },
-    {
-      "text": "asistan",
-      "intent": "greeting",
-      "slots": [
         "O"
       ]
     },
     {
       "text": "bot burada mısın",
+      "words": [
+        "bot",
+        "burada",
+        "mısın"
+      ],
+      "stems": [
+        "bot",
+        "burada",
+        "mısın"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -298,23 +574,35 @@
     },
     {
       "text": "merhaba iyi çalışmalar",
+      "words": [
+        "merhaba",
+        "iyi",
+        "çalışmalar"
+      ],
+      "stems": [
+        "merhaba",
+        "iyi",
+        "çalışmalar"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "selam sana",
-      "intent": "greeting",
-      "slots": [
         "O",
         "O"
       ]
     },
     {
       "text": "hoş geldin asistan",
+      "words": [
+        "hoş",
+        "geldin",
+        "asistan"
+      ],
+      "stems": [
+        "hoş",
+        "geldin",
+        "asistan"
+      ],
       "intent": "greeting",
       "slots": [
         "O",
@@ -324,6 +612,12 @@
     },
     {
       "text": "görüşürüz",
+      "words": [
+        "görüşürüz"
+      ],
+      "stems": [
+        "görüşürüz"
+      ],
       "intent": "farewell",
       "slots": [
         "O"
@@ -331,6 +625,14 @@
     },
     {
       "text": "hoşça kal",
+      "words": [
+        "hoşça",
+        "kal"
+      ],
+      "stems": [
+        "hoşça",
+        "kal"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -339,6 +641,14 @@
     },
     {
       "text": "bay bay",
+      "words": [
+        "bay",
+        "bay"
+      ],
+      "stems": [
+        "bay",
+        "bay"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -347,6 +657,14 @@
     },
     {
       "text": "hadi görüşürüz",
+      "words": [
+        "hadi",
+        "görüşürüz"
+      ],
+      "stems": [
+        "hadi",
+        "görüşürüz"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -355,6 +673,12 @@
     },
     {
       "text": "çıkış",
+      "words": [
+        "çıkış"
+      ],
+      "stems": [
+        "çıkış"
+      ],
       "intent": "farewell",
       "slots": [
         "O"
@@ -362,6 +686,14 @@
     },
     {
       "text": "çıkış yap",
+      "words": [
+        "çıkış",
+        "yap"
+      ],
+      "stems": [
+        "çıkış",
+        "yap"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -370,6 +702,14 @@
     },
     {
       "text": "programı kapat",
+      "words": [
+        "programı",
+        "kapat"
+      ],
+      "stems": [
+        "programı",
+        "kapat"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -378,6 +718,12 @@
     },
     {
       "text": "kapat",
+      "words": [
+        "kapat"
+      ],
+      "stems": [
+        "kapat"
+      ],
       "intent": "farewell",
       "slots": [
         "O"
@@ -385,6 +731,14 @@
     },
     {
       "text": "sağol teşekkürler",
+      "words": [
+        "sağol",
+        "teşekkürler"
+      ],
+      "stems": [
+        "sağol",
+        "teşekkürler"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -393,6 +747,18 @@
     },
     {
       "text": "teşekkür ederim iyi çalışmalar",
+      "words": [
+        "teşekkür",
+        "ederim",
+        "iyi",
+        "çalışmalar"
+      ],
+      "stems": [
+        "teşekkür",
+        "ederim",
+        "iyi",
+        "çalışmalar"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -403,6 +769,16 @@
     },
     {
       "text": "sağol görüşmek üzere",
+      "words": [
+        "sağol",
+        "görüşmek",
+        "üzere"
+      ],
+      "stems": [
+        "sağol",
+        "görüşmek",
+        "üzere"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -412,6 +788,12 @@
     },
     {
       "text": "eyvallah",
+      "words": [
+        "eyvallah"
+      ],
+      "stems": [
+        "eyvallah"
+      ],
       "intent": "farewell",
       "slots": [
         "O"
@@ -419,6 +801,14 @@
     },
     {
       "text": "sağ olasın",
+      "words": [
+        "sağ",
+        "olasın"
+      ],
+      "stems": [
+        "sağ",
+        "olasın"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -427,6 +817,16 @@
     },
     {
       "text": "şimdilik bu kadar",
+      "words": [
+        "şimdilik",
+        "bu",
+        "kadar"
+      ],
+      "stems": [
+        "şimdilik",
+        "bu",
+        "kadar"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -436,6 +836,12 @@
     },
     {
       "text": "kapatıyorum",
+      "words": [
+        "kapatıyorum"
+      ],
+      "stems": [
+        "kapatıyorum"
+      ],
       "intent": "farewell",
       "slots": [
         "O"
@@ -443,6 +849,14 @@
     },
     {
       "text": "tamamdır teşekkürler",
+      "words": [
+        "tamamdır",
+        "teşekkürler"
+      ],
+      "stems": [
+        "tamamdır",
+        "teşekkürler"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -451,6 +865,14 @@
     },
     {
       "text": "eline sağlık",
+      "words": [
+        "eline",
+        "sağlık"
+      ],
+      "stems": [
+        "eline",
+        "sağlık"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -459,6 +881,16 @@
     },
     {
       "text": "iyi günler görüşürüz",
+      "words": [
+        "iyi",
+        "günler",
+        "görüşürüz"
+      ],
+      "stems": [
+        "iyi",
+        "günler",
+        "görüşürüz"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -468,6 +900,14 @@
     },
     {
       "text": "sonra konuşuruz",
+      "words": [
+        "sonra",
+        "konuşuruz"
+      ],
+      "stems": [
+        "sonra",
+        "konuşuruz"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -476,6 +916,14 @@
     },
     {
       "text": "şimdilik kapat",
+      "words": [
+        "şimdilik",
+        "kapat"
+      ],
+      "stems": [
+        "şimdilik",
+        "kapat"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -484,6 +932,14 @@
     },
     {
       "text": "güle güle",
+      "words": [
+        "güle",
+        "güle"
+      ],
+      "stems": [
+        "güle",
+        "güle"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -492,6 +948,14 @@
     },
     {
       "text": "çok teşekkürler",
+      "words": [
+        "çok",
+        "teşekkürler"
+      ],
+      "stems": [
+        "çok",
+        "teşekkürler"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -500,6 +964,12 @@
     },
     {
       "text": "baybay",
+      "words": [
+        "baybay"
+      ],
+      "stems": [
+        "baybay"
+      ],
       "intent": "farewell",
       "slots": [
         "O"
@@ -507,6 +977,16 @@
     },
     {
       "text": "kendine iyi bak",
+      "words": [
+        "kendine",
+        "iyi",
+        "bak"
+      ],
+      "stems": [
+        "kendine",
+        "iyi",
+        "bak"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -516,21 +996,27 @@
     },
     {
       "text": "çıkabilirsin",
+      "words": [
+        "çıkabilirsin"
+      ],
+      "stems": [
+        "çıkabilirsin"
+      ],
       "intent": "farewell",
       "slots": [
-        "O"
-      ]
-    },
-    {
-      "text": "görüşürüz canım",
-      "intent": "farewell",
-      "slots": [
-        "O",
         "O"
       ]
     },
     {
       "text": "kapat asistan",
+      "words": [
+        "kapat",
+        "asistan"
+      ],
+      "stems": [
+        "kapat",
+        "asistan"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -539,6 +1025,14 @@
     },
     {
       "text": "teşekkürler asistan",
+      "words": [
+        "teşekkürler",
+        "asistan"
+      ],
+      "stems": [
+        "teşekkürler",
+        "asistan"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -547,6 +1041,14 @@
     },
     {
       "text": "sağol asistan",
+      "words": [
+        "sağol",
+        "asistan"
+      ],
+      "stems": [
+        "sağol",
+        "asistan"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -555,6 +1057,14 @@
     },
     {
       "text": "şimdilik eyvallah",
+      "words": [
+        "şimdilik",
+        "eyvallah"
+      ],
+      "stems": [
+        "şimdilik",
+        "eyvallah"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -563,6 +1073,16 @@
     },
     {
       "text": "tamam teşekkür ederim",
+      "words": [
+        "tamam",
+        "teşekkür",
+        "ederim"
+      ],
+      "stems": [
+        "tamam",
+        "teşekkür",
+        "ederim"
+      ],
       "intent": "farewell",
       "slots": [
         "O",
@@ -572,6 +1092,20 @@
     },
     {
       "text": "en çok hangi rol kazanmış",
+      "words": [
+        "en",
+        "çok",
+        "hangi",
+        "rol",
+        "kazanmış"
+      ],
+      "stems": [
+        "en",
+        "çok",
+        "hangi",
+        "rol",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -583,6 +1117,18 @@
     },
     {
       "text": "en çok kim kazanıyor",
+      "words": [
+        "en",
+        "çok",
+        "kim",
+        "kazanıyor"
+      ],
+      "stems": [
+        "en",
+        "çok",
+        "kim",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -593,6 +1139,18 @@
     },
     {
       "text": "kim daha çok kazanmış",
+      "words": [
+        "kim",
+        "daha",
+        "çok",
+        "kazanmış"
+      ],
+      "stems": [
+        "kim",
+        "daha",
+        "çok",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -603,6 +1161,14 @@
     },
     {
       "text": "kim önde",
+      "words": [
+        "kim",
+        "önde"
+      ],
+      "stems": [
+        "kim",
+        "önde"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -611,6 +1177,18 @@
     },
     {
       "text": "hangi taraf daha üstün",
+      "words": [
+        "hangi",
+        "taraf",
+        "daha",
+        "üstün"
+      ],
+      "stems": [
+        "hangi",
+        "taraf",
+        "daha",
+        "üstün"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -621,25 +1199,61 @@
     },
     {
       "text": "kazanma oranlarını göster",
+      "words": [
+        "kazanma",
+        "oranlarını",
+        "göster"
+      ],
+      "stems": [
+        "kazanma",
+        "oranlarını",
+        "göster"
+      ],
       "intent": "query_winrate",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "galibiyet oranları ne durumda",
+      "words": [
+        "galibiyet",
+        "oranları",
+        "ne",
+        "durumda"
+      ],
+      "stems": [
+        "galibiyet",
+        "oranları",
+        "ne",
+        "durumda"
+      ],
       "intent": "query_winrate",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "son maçlarda kim galip geldi",
+      "words": [
+        "son",
+        "maçlarda",
+        "kim",
+        "galip",
+        "geldi"
+      ],
+      "stems": [
+        "son",
+        "maçlarda",
+        "kim",
+        "galibiyet",
+        "geldi"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -651,6 +1265,16 @@
     },
     {
       "text": "kazanma istatistiklerini getir",
+      "words": [
+        "kazanma",
+        "istatistiklerini",
+        "getir"
+      ],
+      "stems": [
+        "kazanma",
+        "istatistiklerini",
+        "getir"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -660,25 +1284,59 @@
     },
     {
       "text": "rollerin kazanma oranları",
+      "words": [
+        "rollerin",
+        "kazanma",
+        "oranları"
+      ],
+      "stems": [
+        "rollerin",
+        "kazanma",
+        "oranları"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
-        "O",
-        "O"
+        "B-METRIC",
+        "I-METRIC"
       ]
     },
     {
       "text": "win rate verilerini göster",
+      "words": [
+        "win",
+        "rate",
+        "verilerini",
+        "göster"
+      ],
+      "stems": [
+        "winrate",
+        "rate",
+        "verilerini",
+        "göster"
+      ],
       "intent": "query_winrate",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "genel galibiyet durumları nedir",
+      "words": [
+        "genel",
+        "galibiyet",
+        "durumları",
+        "nedir"
+      ],
+      "stems": [
+        "genel",
+        "galibiyet",
+        "durumları",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -689,6 +1347,16 @@
     },
     {
       "text": "kim kazanıyor genelde",
+      "words": [
+        "kim",
+        "kazanıyor",
+        "genelde"
+      ],
+      "stems": [
+        "kim",
+        "kazanma",
+        "genelde"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -698,15 +1366,39 @@
     },
     {
       "text": "tarafların kazanma yüzdeleri",
+      "words": [
+        "tarafların",
+        "kazanma",
+        "yüzdeleri"
+      ],
+      "stems": [
+        "tarafların",
+        "kazanma",
+        "yüzdeleri"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
-        "O",
-        "O"
+        "B-METRIC",
+        "I-METRIC"
       ]
     },
     {
       "text": "skor tablosu nasıl kim önde",
+      "words": [
+        "skor",
+        "tablosu",
+        "nasıl",
+        "kim",
+        "önde"
+      ],
+      "stems": [
+        "skor",
+        "tablosu",
+        "nasıl",
+        "kim",
+        "önde"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -718,6 +1410,16 @@
     },
     {
       "text": "oyunları kim alıyor",
+      "words": [
+        "oyunları",
+        "kim",
+        "alıyor"
+      ],
+      "stems": [
+        "oyunları",
+        "kim",
+        "alıyor"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -727,6 +1429,18 @@
     },
     {
       "text": "en çok zafer kimde",
+      "words": [
+        "en",
+        "çok",
+        "zafer",
+        "kimde"
+      ],
+      "stems": [
+        "en",
+        "çok",
+        "zafer",
+        "kimde"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -737,6 +1451,16 @@
     },
     {
       "text": "kim galip geliyor",
+      "words": [
+        "kim",
+        "galip",
+        "geliyor"
+      ],
+      "stems": [
+        "kim",
+        "galibiyet",
+        "geliyor"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -746,6 +1470,16 @@
     },
     {
       "text": "skor durumu nedir",
+      "words": [
+        "skor",
+        "durumu",
+        "nedir"
+      ],
+      "stems": [
+        "skor",
+        "durumu",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -755,6 +1489,16 @@
     },
     {
       "text": "zafer yüzdeleri nasıl",
+      "words": [
+        "zafer",
+        "yüzdeleri",
+        "nasıl"
+      ],
+      "stems": [
+        "zafer",
+        "yüzdeleri",
+        "nasıl"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -764,18 +1508,18 @@
     },
     {
       "text": "genel kazanma durumu",
+      "words": [
+        "genel",
+        "kazanma",
+        "durumu"
+      ],
+      "stems": [
+        "genel",
+        "kazanma",
+        "durumu"
+      ],
       "intent": "query_winrate",
       "slots": [
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "kim eziyor kim eziliyor",
-      "intent": "query_winrate",
-      "slots": [
-        "O",
         "O",
         "O",
         "O"
@@ -783,6 +1527,18 @@
     },
     {
       "text": "maç sonuçları ne durumda",
+      "words": [
+        "maç",
+        "sonuçları",
+        "ne",
+        "durumda"
+      ],
+      "stems": [
+        "maç",
+        "sonuçları",
+        "ne",
+        "durumda"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -793,6 +1549,16 @@
     },
     {
       "text": "galibiyet dağılımı nasıl",
+      "words": [
+        "galibiyet",
+        "dağılımı",
+        "nasıl"
+      ],
+      "stems": [
+        "galibiyet",
+        "dağılımı",
+        "nasıl"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -802,6 +1568,18 @@
     },
     {
       "text": "kazanan taraf genelde kim",
+      "words": [
+        "kazanan",
+        "taraf",
+        "genelde",
+        "kim"
+      ],
+      "stems": [
+        "kazanma",
+        "taraf",
+        "genelde",
+        "kim"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -812,6 +1590,18 @@
     },
     {
       "text": "maçları kim alıyor genelde",
+      "words": [
+        "maçları",
+        "kim",
+        "alıyor",
+        "genelde"
+      ],
+      "stems": [
+        "maçları",
+        "kim",
+        "alıyor",
+        "genelde"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -822,6 +1612,16 @@
     },
     {
       "text": "istatistiklerde kim önde",
+      "words": [
+        "istatistiklerde",
+        "kim",
+        "önde"
+      ],
+      "stems": [
+        "istatistiklerde",
+        "kim",
+        "önde"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -831,6 +1631,16 @@
     },
     {
       "text": "oyunun hakimi kim",
+      "words": [
+        "oyunun",
+        "hakimi",
+        "kim"
+      ],
+      "stems": [
+        "oyunun",
+        "hakimi",
+        "kim"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -840,6 +1650,16 @@
     },
     {
       "text": "maçlar kime gidiyor",
+      "words": [
+        "maçlar",
+        "kime",
+        "gidiyor"
+      ],
+      "stems": [
+        "maçlar",
+        "kime",
+        "gidiyor"
+      ],
       "intent": "query_winrate",
       "slots": [
         "O",
@@ -849,81 +1669,122 @@
     },
     {
       "text": "galibiyet yüzdeleri nedir",
+      "words": [
+        "galibiyet",
+        "yüzdeleri",
+        "nedir"
+      ],
+      "stems": [
+        "galibiyet",
+        "yüzdeleri",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
-      "text": "hangi taraf daha çok kazanmış",
+      "text": "winrate oranları nedir",
+      "words": [
+        "winrate",
+        "oranları",
+        "nedir"
+      ],
+      "stems": [
+        "winrate",
+        "oranları",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
-        "O",
-        "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "kim kazanıyor",
-      "intent": "query_winrate",
-      "slots": [
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "winrate oranları",
-      "intent": "query_winrate",
-      "slots": [
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "galibiyetler kime gidiyor",
-      "intent": "query_winrate",
-      "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "hunter kazanma oranı nasıl",
+      "words": [
+        "hunter",
+        "kazanma",
+        "oranı",
+        "nasıl"
+      ],
+      "stems": [
+        "hunter",
+        "kazanma",
+        "oranı",
+        "nasıl"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "hunter kazanma oranı nedir",
+      "words": [
+        "hunter",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
+      "stems": [
+        "hunter",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "hunter galibiyet oranı kaç",
+      "words": [
+        "hunter",
+        "galibiyet",
+        "oranı",
+        "kaç"
+      ],
+      "stems": [
+        "hunter",
+        "galibiyet",
+        "oranı",
+        "kaç"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "hunter kaç maç kazanmış",
+      "words": [
+        "hunter",
+        "kaç",
+        "maç",
+        "kazanmış"
+      ],
+      "stems": [
+        "hunter",
+        "kaç",
+        "maç",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -934,6 +1795,18 @@
     },
     {
       "text": "hunter kaç maç aldı",
+      "words": [
+        "hunter",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
+      "stems": [
+        "hunter",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -944,16 +1817,40 @@
     },
     {
       "text": "hunter kazanma yüzdesi ne",
+      "words": [
+        "hunter",
+        "kazanma",
+        "yüzdesi",
+        "ne"
+      ],
+      "stems": [
+        "hunter",
+        "kazanma",
+        "yüzdesi",
+        "ne"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "hunter ne kadar kazanıyor",
+      "words": [
+        "hunter",
+        "ne",
+        "kadar",
+        "kazanıyor"
+      ],
+      "stems": [
+        "hunter",
+        "ne",
+        "kadar",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -964,20 +1861,24 @@
     },
     {
       "text": "hunter tarafı kaç maç aldı",
+      "words": [
+        "hunter",
+        "tarafı",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
+      "stems": [
+        "hunter",
+        "tarafı",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "hunter kazanma durumu nedir",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
         "O",
         "O",
         "O"
@@ -985,16 +1886,40 @@
     },
     {
       "text": "avcı kazanma oranı kaç",
+      "words": [
+        "avcı",
+        "kazanma",
+        "oranı",
+        "kaç"
+      ],
+      "stems": [
+        "avcı",
+        "kazanma",
+        "oranı",
+        "kaç"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "avcı ne kadar kazanıyor",
+      "words": [
+        "avcı",
+        "ne",
+        "kadar",
+        "kazanıyor"
+      ],
+      "stems": [
+        "avcı",
+        "ne",
+        "kadar",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1005,16 +1930,42 @@
     },
     {
       "text": "avcının galibiyet yüzdesi ne",
+      "words": [
+        "avcının",
+        "galibiyet",
+        "yüzdesi",
+        "ne"
+      ],
+      "stems": [
+        "avcı",
+        "galibiyet",
+        "yüzdesi",
+        "ne"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "avcı kaç kere galip geldi",
+      "words": [
+        "avcı",
+        "kaç",
+        "kere",
+        "galip",
+        "geldi"
+      ],
+      "stems": [
+        "avcı",
+        "kaç",
+        "kere",
+        "galibiyet",
+        "geldi"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1026,6 +1977,20 @@
     },
     {
       "text": "avcının kazanma şansı yüzde kaç",
+      "words": [
+        "avcının",
+        "kazanma",
+        "şansı",
+        "yüzde",
+        "kaç"
+      ],
+      "stems": [
+        "avcı",
+        "kazanma",
+        "şansı",
+        "yüzde",
+        "kaç"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1037,6 +2002,18 @@
     },
     {
       "text": "avcı kaç maç aldı",
+      "words": [
+        "avcı",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
+      "stems": [
+        "avcı",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1047,6 +2024,16 @@
     },
     {
       "text": "avcılar kazanabiliyor mu",
+      "words": [
+        "avcılar",
+        "kazanabiliyor",
+        "mu"
+      ],
+      "stems": [
+        "avcı",
+        "kazanma",
+        "mu"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1056,36 +2043,62 @@
     },
     {
       "text": "avcı tarafının kazanma oranı",
+      "words": [
+        "avcı",
+        "tarafının",
+        "kazanma",
+        "oranı"
+      ],
+      "stems": [
+        "avcı",
+        "tarafının",
+        "kazanma",
+        "oranı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "avcı çok mu kazanıyor",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
-        "O",
-        "O",
-        "O"
+        "B-METRIC",
+        "I-METRIC"
       ]
     },
     {
       "text": "avcı kazanma oranı nedir",
+      "words": [
+        "avcı",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
+      "stems": [
+        "avcı",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "canavar kaç maç kazandı",
+      "words": [
+        "canavar",
+        "kaç",
+        "maç",
+        "kazandı"
+      ],
+      "stems": [
+        "canavar",
+        "kaç",
+        "maç",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1095,7 +2108,43 @@
       ]
     },
     {
+      "text": "canavar kazanma oranı kaç",
+      "words": [
+        "canavar",
+        "kazanma",
+        "oranı",
+        "kaç"
+      ],
+      "stems": [
+        "canavar",
+        "kazanma",
+        "oranı",
+        "kaç"
+      ],
+      "intent": "query_winrate",
+      "slots": [
+        "B-ROLE",
+        "B-METRIC",
+        "I-METRIC",
+        "O"
+      ]
+    },
+    {
       "text": "katil tarafı kaç maç aldı",
+      "words": [
+        "katil",
+        "tarafı",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
+      "stems": [
+        "katil",
+        "tarafı",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1107,6 +2156,18 @@
     },
     {
       "text": "avcının zafer sayısı kaç",
+      "words": [
+        "avcının",
+        "zafer",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "avcı",
+        "zafer",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1117,6 +2178,16 @@
     },
     {
       "text": "hunter galibiyet sayısı",
+      "words": [
+        "hunter",
+        "galibiyet",
+        "sayısı"
+      ],
+      "stems": [
+        "hunter",
+        "galibiyet",
+        "sayısı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1126,6 +2197,40 @@
     },
     {
       "text": "avcılar kaç maç götürdü",
+      "words": [
+        "avcılar",
+        "kaç",
+        "maç",
+        "götürdü"
+      ],
+      "stems": [
+        "avcı",
+        "kaç",
+        "maç",
+        "götürdü"
+      ],
+      "intent": "query_winrate",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "hunterlar ne kadar kazanmış",
+      "words": [
+        "hunterlar",
+        "ne",
+        "kadar",
+        "kazanmış"
+      ],
+      "stems": [
+        "hunter",
+        "ne",
+        "kadar",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1136,55 +2241,84 @@
     },
     {
       "text": "avcı kaç oyun kazandı",
+      "words": [
+        "avcı",
+        "kaç",
+        "oyun",
+        "kazandı"
+      ],
+      "stems": [
+        "avcı",
+        "kaç",
+        "oyun",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "hunter kazanma yüzdesi kaç",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "avcıların galibiyet durumu",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
         "O",
         "O"
       ]
     },
     {
       "text": "runner kazanma oranı nedir",
+      "words": [
+        "runner",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
+      "stems": [
+        "runner",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "runnerların kazanma oranı nasıl",
+      "words": [
+        "runnerların",
+        "kazanma",
+        "oranı",
+        "nasıl"
+      ],
+      "stems": [
+        "runner",
+        "kazanma",
+        "oranı",
+        "nasıl"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "runner kaç maç kazanmış",
+      "words": [
+        "runner",
+        "kaç",
+        "maç",
+        "kazanmış"
+      ],
+      "stems": [
+        "runner",
+        "kaç",
+        "maç",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1195,6 +2329,18 @@
     },
     {
       "text": "runnerlar kaç maç aldı",
+      "words": [
+        "runnerlar",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
+      "stems": [
+        "runner",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1205,16 +2351,40 @@
     },
     {
       "text": "runner kazanma yüzdesi kaç",
+      "words": [
+        "runner",
+        "kazanma",
+        "yüzdesi",
+        "kaç"
+      ],
+      "stems": [
+        "runner",
+        "kazanma",
+        "yüzdesi",
+        "kaç"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "runner ne kadar kazanıyor",
+      "words": [
+        "runner",
+        "ne",
+        "kadar",
+        "kazanıyor"
+      ],
+      "stems": [
+        "runner",
+        "ne",
+        "kadar",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1225,6 +2395,16 @@
     },
     {
       "text": "runner kazanabiliyor mu",
+      "words": [
+        "runner",
+        "kazanabiliyor",
+        "mu"
+      ],
+      "stems": [
+        "runner",
+        "kazanma",
+        "mu"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1234,16 +2414,38 @@
     },
     {
       "text": "kaçanların galibiyet yüzdesi kaç",
+      "words": [
+        "kaçanların",
+        "galibiyet",
+        "yüzdesi",
+        "kaç"
+      ],
+      "stems": [
+        "kaçan",
+        "galibiyet",
+        "yüzdesi",
+        "kaç"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "kaçanlar kazanabiliyor mu",
+      "words": [
+        "kaçanlar",
+        "kazanabiliyor",
+        "mu"
+      ],
+      "stems": [
+        "kaçan",
+        "kazanma",
+        "mu"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1253,6 +2455,18 @@
     },
     {
       "text": "kaçanlar kaç maç kazandı",
+      "words": [
+        "kaçanlar",
+        "kaç",
+        "maç",
+        "kazandı"
+      ],
+      "stems": [
+        "kaçan",
+        "kaç",
+        "maç",
+        "kazanma"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1263,16 +2477,42 @@
     },
     {
       "text": "survivor kazanma oranı nedir",
+      "words": [
+        "survivor",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
+      "stems": [
+        "survivor",
+        "kazanma",
+        "oranı",
+        "nedir"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "kaçan taraf hiç kazanabilmiş mi",
+      "words": [
+        "kaçan",
+        "taraf",
+        "hiç",
+        "kazanabilmiş",
+        "mi"
+      ],
+      "stems": [
+        "kaçan",
+        "taraf",
+        "hiç",
+        "kazanma",
+        "mi"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1284,20 +2524,24 @@
     },
     {
       "text": "kaçanlar hiç kazanabiliyor mu ya",
+      "words": [
+        "kaçanlar",
+        "hiç",
+        "kazanabiliyor",
+        "mu",
+        "ya"
+      ],
+      "stems": [
+        "kaçan",
+        "hiç",
+        "kazanma",
+        "mu",
+        "ya"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "kaçanların yüzü gülüyor mu",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
         "O",
         "O",
         "O"
@@ -1305,6 +2549,18 @@
     },
     {
       "text": "kaçanlar kaç maç aldı",
+      "words": [
+        "kaçanlar",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
+      "stems": [
+        "kaçan",
+        "kaç",
+        "maç",
+        "aldı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1315,6 +2571,18 @@
     },
     {
       "text": "kaçan taraf kazanıyor mu",
+      "words": [
+        "kaçan",
+        "taraf",
+        "kazanıyor",
+        "mu"
+      ],
+      "stems": [
+        "kaçan",
+        "taraf",
+        "kazanma",
+        "mu"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1325,6 +2593,18 @@
     },
     {
       "text": "runnerların kazanma şansı ne",
+      "words": [
+        "runnerların",
+        "kazanma",
+        "şansı",
+        "ne"
+      ],
+      "stems": [
+        "runner",
+        "kazanma",
+        "şansı",
+        "ne"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1334,18 +2614,40 @@
       ]
     },
     {
-      "text": "runner tarafı galip geliyor mu",
+      "text": "survivorlar kazanabiliyor mu",
+      "words": [
+        "survivorlar",
+        "kazanabiliyor",
+        "mu"
+      ],
+      "stems": [
+        "survivor",
+        "kazanma",
+        "mu"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
         "O",
         "O"
       ]
     },
     {
       "text": "kaçanlar hiç galip gelmiş mi",
+      "words": [
+        "kaçanlar",
+        "hiç",
+        "galip",
+        "gelmiş",
+        "mi"
+      ],
+      "stems": [
+        "kaçan",
+        "hiç",
+        "galibiyet",
+        "gelmiş",
+        "mi"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1357,16 +2659,40 @@
     },
     {
       "text": "runner kazanma oranı kaç",
+      "words": [
+        "runner",
+        "kazanma",
+        "oranı",
+        "kaç"
+      ],
+      "stems": [
+        "runner",
+        "kazanma",
+        "oranı",
+        "kaç"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "kaçanlar çok mu kaybediyor",
+      "words": [
+        "kaçanlar",
+        "çok",
+        "mu",
+        "kaybediyor"
+      ],
+      "stems": [
+        "kaçan",
+        "çok",
+        "mu",
+        "kaybediyor"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1377,17 +2703,20 @@
     },
     {
       "text": "runnerlar hiç maç aldı mı",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
-        "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "kaçanların kazanma yüzdesi ne kadar",
+      "words": [
+        "runnerlar",
+        "hiç",
+        "maç",
+        "aldı",
+        "mı"
+      ],
+      "stems": [
+        "runner",
+        "hiç",
+        "maç",
+        "aldı",
+        "mı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1399,26 +2728,41 @@
     },
     {
       "text": "survivor galibiyet oranı",
+      "words": [
+        "survivor",
+        "galibiyet",
+        "oranı"
+      ],
+      "stems": [
+        "survivor",
+        "galibiyet",
+        "oranı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "kaçanlar ne kadar maç kazanmış",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
-        "O",
-        "O",
-        "O",
-        "O"
+        "B-METRIC",
+        "I-METRIC"
       ]
     },
     {
       "text": "avcı mı çok kazanıyor runner mı",
+      "words": [
+        "avcı",
+        "mı",
+        "çok",
+        "kazanıyor",
+        "runner",
+        "mı"
+      ],
+      "stems": [
+        "avcı",
+        "mı",
+        "çok",
+        "kazanma",
+        "runner",
+        "mı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1431,6 +2775,20 @@
     },
     {
       "text": "runner mı önde hunter mı",
+      "words": [
+        "runner",
+        "mı",
+        "önde",
+        "hunter",
+        "mı"
+      ],
+      "stems": [
+        "runner",
+        "mı",
+        "önde",
+        "hunter",
+        "mı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1442,6 +2800,20 @@
     },
     {
       "text": "kaçanlar mı üstün avcı mı",
+      "words": [
+        "kaçanlar",
+        "mı",
+        "üstün",
+        "avcı",
+        "mı"
+      ],
+      "stems": [
+        "kaçan",
+        "mı",
+        "üstün",
+        "avcı",
+        "mı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
@@ -1453,43 +2825,54 @@
     },
     {
       "text": "avcı ile runner kazanma oranları",
+      "words": [
+        "avcı",
+        "ile",
+        "runner",
+        "kazanma",
+        "oranları"
+      ],
+      "stems": [
+        "avcı",
+        "ile",
+        "runner",
+        "kazanma",
+        "oranları"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
         "O",
         "B-ROLE",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "taraflar arasında kim kazanıyor",
-      "intent": "query_winrate",
-      "slots": [
-        "O",
-        "O",
-        "O",
-        "O"
+        "B-METRIC",
+        "I-METRIC"
       ]
     },
     {
       "text": "hunter mı daha çok kazanıyor kaçanlar mı",
+      "words": [
+        "hunter",
+        "mı",
+        "daha",
+        "çok",
+        "kazanıyor",
+        "kaçanlar",
+        "mı"
+      ],
+      "stems": [
+        "hunter",
+        "mı",
+        "daha",
+        "çok",
+        "kazanma",
+        "kaçan",
+        "mı"
+      ],
       "intent": "query_winrate",
       "slots": [
         "B-ROLE",
         "O",
         "O",
-        "O",
-        "O",
-        "B-ROLE",
-        "O"
-      ]
-    },
-    {
-      "text": "avcı mı önde kaçanlar mı",
-      "intent": "query_winrate",
-      "slots": [
-        "B-ROLE",
         "O",
         "O",
         "B-ROLE",
@@ -1498,58 +2881,134 @@
     },
     {
       "text": "maçlar ortalama kaç dakika sürüyor",
+      "words": [
+        "maçlar",
+        "ortalama",
+        "kaç",
+        "dakika",
+        "sürüyor"
+      ],
+      "stems": [
+        "maçlar",
+        "ortalama",
+        "kaç",
+        "dakika",
+        "süre"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "ortalama maç süresi nedir",
+      "words": [
+        "ortalama",
+        "maç",
+        "süresi",
+        "nedir"
+      ],
+      "stems": [
+        "ortalama",
+        "maç",
+        "süre",
+        "nedir"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "ortalama karşılaşma süresi kaç dakika",
+      "words": [
+        "ortalama",
+        "karşılaşma",
+        "süresi",
+        "kaç",
+        "dakika"
+      ],
+      "stems": [
+        "ortalama",
+        "karşılaşma",
+        "süre",
+        "kaç",
+        "dakika"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "oyunlar ne kadar sürüyor",
+      "words": [
+        "oyunlar",
+        "ne",
+        "kadar",
+        "sürüyor"
+      ],
+      "stems": [
+        "oyunlar",
+        "ne",
+        "kadar",
+        "süre"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "maç süresi ortalaması kaç",
+      "words": [
+        "maç",
+        "süresi",
+        "ortalaması",
+        "kaç"
+      ],
+      "stems": [
+        "maç",
+        "süre",
+        "ortalaması",
+        "kaç"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "oyunlar hızlı mı bitiyor",
+      "words": [
+        "oyunlar",
+        "hızlı",
+        "mı",
+        "bitiyor"
+      ],
+      "stems": [
+        "oyunlar",
+        "hızlı",
+        "mı",
+        "bitiyor"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1560,6 +3019,20 @@
     },
     {
       "text": "bir maç ortalama kaç dakika",
+      "words": [
+        "bir",
+        "maç",
+        "ortalama",
+        "kaç",
+        "dakika"
+      ],
+      "stems": [
+        "bir",
+        "maç",
+        "ortalama",
+        "kaç",
+        "dakika"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1571,16 +3044,40 @@
     },
     {
       "text": "maç süreleri dengeli mi",
+      "words": [
+        "maç",
+        "süreleri",
+        "dengeli",
+        "mi"
+      ],
+      "stems": [
+        "maç",
+        "süre",
+        "denge",
+        "mi"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "karşılaşmalar çok mu uzun",
+      "words": [
+        "karşılaşmalar",
+        "çok",
+        "mu",
+        "uzun"
+      ],
+      "stems": [
+        "karşılaşmalar",
+        "çok",
+        "mu",
+        "uzun"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1591,16 +3088,42 @@
     },
     {
       "text": "oyun süresi ortalaması nedir",
+      "words": [
+        "oyun",
+        "süresi",
+        "ortalaması",
+        "nedir"
+      ],
+      "stems": [
+        "oyun",
+        "süre",
+        "ortalaması",
+        "nedir"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "millet kaç dakikada pes ediyor",
+      "words": [
+        "millet",
+        "kaç",
+        "dakikada",
+        "pes",
+        "ediyor"
+      ],
+      "stems": [
+        "millet",
+        "kaç",
+        "dakika",
+        "pes",
+        "ediyor"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1612,6 +3135,18 @@
     },
     {
       "text": "oyunlar çabuk mu bitiyor",
+      "words": [
+        "oyunlar",
+        "çabuk",
+        "mu",
+        "bitiyor"
+      ],
+      "stems": [
+        "oyunlar",
+        "çabuk",
+        "mu",
+        "bitiyor"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1622,6 +3157,18 @@
     },
     {
       "text": "maçlar çok mu kısa",
+      "words": [
+        "maçlar",
+        "çok",
+        "mu",
+        "kısa"
+      ],
+      "stems": [
+        "maçlar",
+        "çok",
+        "mu",
+        "kısa"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1632,20 +3179,46 @@
     },
     {
       "text": "ortalama süre kaç",
+      "words": [
+        "ortalama",
+        "süre",
+        "kaç"
+      ],
+      "stems": [
+        "ortalama",
+        "süre",
+        "kaç"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "ne kadar sürüyor genelde bir oyun",
+      "words": [
+        "ne",
+        "kadar",
+        "sürüyor",
+        "genelde",
+        "bir",
+        "oyun"
+      ],
+      "stems": [
+        "ne",
+        "kadar",
+        "süre",
+        "genelde",
+        "bir",
+        "oyun"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -1653,6 +3226,20 @@
     },
     {
       "text": "kaç dakikada bitiyor bu oyunlar",
+      "words": [
+        "kaç",
+        "dakikada",
+        "bitiyor",
+        "bu",
+        "oyunlar"
+      ],
+      "stems": [
+        "kaç",
+        "dakika",
+        "bitiyor",
+        "bu",
+        "oyunlar"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1664,25 +3251,61 @@
     },
     {
       "text": "süre ortalaması nasıl",
+      "words": [
+        "süre",
+        "ortalaması",
+        "nasıl"
+      ],
+      "stems": [
+        "süre",
+        "ortalaması",
+        "nasıl"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "ortalama oynanış süresi nedir",
+      "words": [
+        "ortalama",
+        "oynanış",
+        "süresi",
+        "nedir"
+      ],
+      "stems": [
+        "ortalama",
+        "oynanış",
+        "süre",
+        "nedir"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "millet oyunda kaç dakika dayanıyor",
+      "words": [
+        "millet",
+        "oyunda",
+        "kaç",
+        "dakika",
+        "dayanıyor"
+      ],
+      "stems": [
+        "millet",
+        "oyunda",
+        "kaç",
+        "dakika",
+        "dayanıyor"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1694,16 +3317,40 @@
     },
     {
       "text": "maçlar uzun mu sürüyor",
+      "words": [
+        "maçlar",
+        "uzun",
+        "mu",
+        "sürüyor"
+      ],
+      "stems": [
+        "maçlar",
+        "uzun",
+        "mu",
+        "süre"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "bir tur kaç dakika",
+      "words": [
+        "bir",
+        "tur",
+        "kaç",
+        "dakika"
+      ],
+      "stems": [
+        "bir",
+        "tur",
+        "kaç",
+        "dakika"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1714,74 +3361,168 @@
     },
     {
       "text": "oyun süresi ne kadar",
+      "words": [
+        "oyun",
+        "süresi",
+        "ne",
+        "kadar"
+      ],
+      "stems": [
+        "oyun",
+        "süre",
+        "ne",
+        "kadar"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "karşılaşmalar kaç dakika sürüyor",
+      "words": [
+        "karşılaşmalar",
+        "kaç",
+        "dakika",
+        "sürüyor"
+      ],
+      "stems": [
+        "karşılaşmalar",
+        "kaç",
+        "dakika",
+        "süre"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "maç süresi bilgisi ver",
+      "words": [
+        "maç",
+        "süresi",
+        "bilgisi",
+        "ver"
+      ],
+      "stems": [
+        "maç",
+        "süre",
+        "bilgisi",
+        "ver"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "oyunlar kaç dk sürüyor",
+      "words": [
+        "oyunlar",
+        "kaç",
+        "dk",
+        "sürüyor"
+      ],
+      "stems": [
+        "oyunlar",
+        "kaç",
+        "dakika",
+        "süre"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "kaç dakika sürüyor oyunlar",
+      "words": [
+        "kaç",
+        "dakika",
+        "sürüyor",
+        "oyunlar"
+      ],
+      "stems": [
+        "kaç",
+        "dakika",
+        "süre",
+        "oyunlar"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "oyun süresi nasıl",
+      "words": [
+        "oyun",
+        "süresi",
+        "nasıl"
+      ],
+      "stems": [
+        "oyun",
+        "süre",
+        "nasıl"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
-        "O",
+        "B-METRIC",
+        "I-METRIC",
         "O"
       ]
     },
     {
       "text": "süreler ne alemde",
+      "words": [
+        "süreler",
+        "ne",
+        "alemde"
+      ],
+      "stems": [
+        "süre",
+        "ne",
+        "alemde"
+      ],
       "intent": "query_duration",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "oyunlar çok mu çabuk bitiyor",
+      "words": [
+        "oyunlar",
+        "çok",
+        "mu",
+        "çabuk",
+        "bitiyor"
+      ],
+      "stems": [
+        "oyunlar",
+        "çok",
+        "mu",
+        "çabuk",
+        "bitiyor"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1793,29 +3534,73 @@
     },
     {
       "text": "maçların bitiş süresi kaç dakika",
+      "words": [
+        "maçların",
+        "bitiş",
+        "süresi",
+        "kaç",
+        "dakika"
+      ],
+      "stems": [
+        "maçların",
+        "bitiş",
+        "süre",
+        "kaç",
+        "dakika"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "oyuncular ne kadar süre hayatta kalıyor",
+      "words": [
+        "oyuncular",
+        "ne",
+        "kadar",
+        "süre",
+        "hayatta",
+        "kalıyor"
+      ],
+      "stems": [
+        "oyuncular",
+        "ne",
+        "kadar",
+        "süre",
+        "hayatta",
+        "kalıyor"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "bir oyun ortalama kaç dk",
+      "words": [
+        "bir",
+        "oyun",
+        "ortalama",
+        "kaç",
+        "dk"
+      ],
+      "stems": [
+        "bir",
+        "oyun",
+        "ortalama",
+        "kaç",
+        "dakika"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1827,6 +3612,20 @@
     },
     {
       "text": "ortalama oyun zamanı kaç dakika",
+      "words": [
+        "ortalama",
+        "oyun",
+        "zamanı",
+        "kaç",
+        "dakika"
+      ],
+      "stems": [
+        "ortalama",
+        "oyun",
+        "zamanı",
+        "kaç",
+        "dakika"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
@@ -1838,55 +3637,106 @@
     },
     {
       "text": "kaç dakika sürüyor bir karşılaşma",
+      "words": [
+        "kaç",
+        "dakika",
+        "sürüyor",
+        "bir",
+        "karşılaşma"
+      ],
+      "stems": [
+        "kaç",
+        "dakika",
+        "süre",
+        "bir",
+        "karşılaşma"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
         "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "oyun süresi ortalamaları",
-      "intent": "query_duration",
-      "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "karşılaşma süresi nedir",
+      "words": [
+        "karşılaşma",
+        "süresi",
+        "nedir"
+      ],
+      "stems": [
+        "karşılaşma",
+        "süre",
+        "nedir"
+      ],
       "intent": "query_duration",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "toplam kaç kişi yere düştü",
+      "words": [
+        "toplam",
+        "kaç",
+        "kişi",
+        "yere",
+        "düştü"
+      ],
+      "stems": [
+        "toplam",
+        "kaç",
+        "kişi",
+        "yere",
+        "düşürülme"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
         "O",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "kaç runner düşürüldü",
+      "words": [
+        "kaç",
+        "runner",
+        "düşürüldü"
+      ],
+      "stems": [
+        "kaç",
+        "runner",
+        "düşürülme"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
         "B-ROLE",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "kaç kaçan yere serildi",
+      "words": [
+        "kaç",
+        "kaçan",
+        "yere",
+        "serildi"
+      ],
+      "stems": [
+        "kaç",
+        "kaçan",
+        "yere",
+        "serildi"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
@@ -1897,19 +3747,43 @@
     },
     {
       "text": "toplam downed sayısı kaç",
+      "words": [
+        "toplam",
+        "downed",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "toplam",
+        "downed",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "downed sayısı ne kadar",
+      "words": [
+        "downed",
+        "sayısı",
+        "ne",
+        "kadar"
+      ],
+      "stems": [
+        "downed",
+        "sayısı",
+        "ne",
+        "kadar"
+      ],
       "intent": "query_downed",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -1917,6 +3791,18 @@
     },
     {
       "text": "avcı kaç kişiyi avladı",
+      "words": [
+        "avcı",
+        "kaç",
+        "kişiyi",
+        "avladı"
+      ],
+      "stems": [
+        "avcı",
+        "kaç",
+        "kişiyi",
+        "avladı"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
@@ -1927,6 +3813,20 @@
     },
     {
       "text": "kaçanlar kaç kere yere serildi",
+      "words": [
+        "kaçanlar",
+        "kaç",
+        "kere",
+        "yere",
+        "serildi"
+      ],
+      "stems": [
+        "kaçan",
+        "kaç",
+        "kere",
+        "yere",
+        "serildi"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
@@ -1938,28 +3838,62 @@
     },
     {
       "text": "downed istatistiklerini söyle",
+      "words": [
+        "downed",
+        "istatistiklerini",
+        "söyle"
+      ],
+      "stems": [
+        "downed",
+        "istatistiklerini",
+        "söyle"
+      ],
       "intent": "query_downed",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "hunter kaç oyuncu düşürmüş",
+      "words": [
+        "hunter",
+        "kaç",
+        "oyuncu",
+        "düşürmüş"
+      ],
+      "stems": [
+        "hunter",
+        "kaç",
+        "oyuncu",
+        "düşürülme"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "düşürülme sayıları ne kadar",
+      "words": [
+        "düşürülme",
+        "sayıları",
+        "ne",
+        "kadar"
+      ],
+      "stems": [
+        "düşürülme",
+        "sayıları",
+        "ne",
+        "kadar"
+      ],
       "intent": "query_downed",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -1967,6 +3901,18 @@
     },
     {
       "text": "avlanan oyuncu sayısı nedir",
+      "words": [
+        "avlanan",
+        "oyuncu",
+        "sayısı",
+        "nedir"
+      ],
+      "stems": [
+        "avlanan",
+        "oyuncu",
+        "sayısı",
+        "nedir"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
@@ -1977,16 +3923,38 @@
     },
     {
       "text": "maç başına düşürme sayısı",
+      "words": [
+        "maç",
+        "başına",
+        "düşürme",
+        "sayısı"
+      ],
+      "stems": [
+        "maç",
+        "başına",
+        "düşürülme",
+        "sayısı"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "kaç kere düşmüşler",
+      "words": [
+        "kaç",
+        "kere",
+        "düşmüşler"
+      ],
+      "stems": [
+        "kaç",
+        "kere",
+        "düşmüşler"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
@@ -1996,27 +3964,87 @@
     },
     {
       "text": "yere düşen sayısı kaç",
+      "words": [
+        "yere",
+        "düşen",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "yere",
+        "düşürülme",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "avcı milleti çok mu düşürüyor",
+      "words": [
+        "avcı",
+        "milleti",
+        "çok",
+        "mu",
+        "düşürüyor"
+      ],
+      "stems": [
+        "avcı",
+        "milleti",
+        "çok",
+        "mu",
+        "düşürülme"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
         "O",
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "kaç defa downed oldu",
+      "words": [
+        "kaç",
+        "defa",
+        "downed",
+        "oldu"
+      ],
+      "stems": [
+        "kaç",
+        "defa",
+        "downed",
+        "oldu"
+      ],
+      "intent": "query_downed",
+      "slots": [
+        "O",
+        "O",
+        "B-METRIC",
+        "O"
+      ]
+    },
+    {
+      "text": "yere serilme sayısı kaç",
+      "words": [
+        "yere",
+        "serilme",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "yere",
+        "serilme",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
@@ -2027,6 +4055,18 @@
     },
     {
       "text": "kaçanlar çok mu düşüyor",
+      "words": [
+        "kaçanlar",
+        "çok",
+        "mu",
+        "düşüyor"
+      ],
+      "stems": [
+        "kaçan",
+        "çok",
+        "mu",
+        "düşüyor"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
@@ -2037,6 +4077,18 @@
     },
     {
       "text": "avcı milleti biçmiş mi",
+      "words": [
+        "avcı",
+        "milleti",
+        "biçmiş",
+        "mi"
+      ],
+      "stems": [
+        "avcı",
+        "milleti",
+        "biçmiş",
+        "mi"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
@@ -2047,6 +4099,18 @@
     },
     {
       "text": "kaç runner yere serildi",
+      "words": [
+        "kaç",
+        "runner",
+        "yere",
+        "serildi"
+      ],
+      "stems": [
+        "kaç",
+        "runner",
+        "yere",
+        "serildi"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
@@ -2057,9 +4121,43 @@
     },
     {
       "text": "toplam düşürme sayısı nedir",
+      "words": [
+        "toplam",
+        "düşürme",
+        "sayısı",
+        "nedir"
+      ],
+      "stems": [
+        "toplam",
+        "düşürülme",
+        "sayısı",
+        "nedir"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
+        "B-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcı kaç kişiyi indirdi",
+      "words": [
+        "avcı",
+        "kaç",
+        "kişiyi",
+        "indirdi"
+      ],
+      "stems": [
+        "avcı",
+        "kaç",
+        "kişiyi",
+        "indirdi"
+      ],
+      "intent": "query_downed",
+      "slots": [
+        "B-ROLE",
         "O",
         "O",
         "O"
@@ -2067,10 +4165,24 @@
     },
     {
       "text": "yere düşen kaçan sayısı kaç",
+      "words": [
+        "yere",
+        "düşen",
+        "kaçan",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "yere",
+        "düşürülme",
+        "kaçan",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "B-ROLE",
         "O",
         "O"
@@ -2078,6 +4190,18 @@
     },
     {
       "text": "runnerlar çok mu düşüyor",
+      "words": [
+        "runnerlar",
+        "çok",
+        "mu",
+        "düşüyor"
+      ],
+      "stems": [
+        "runner",
+        "çok",
+        "mu",
+        "düşüyor"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
@@ -2088,26 +4212,60 @@
     },
     {
       "text": "avcı herkesi düşürmüş mü",
+      "words": [
+        "avcı",
+        "herkesi",
+        "düşürmüş",
+        "mü"
+      ],
+      "stems": [
+        "avcı",
+        "herkesi",
+        "düşürülme",
+        "mü"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "kaç kere nakavt oldular",
+      "words": [
+        "kaç",
+        "kere",
+        "nakavt",
+        "oldular"
+      ],
+      "stems": [
+        "kaç",
+        "kere",
+        "nakavt",
+        "oldular"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "kaç kişi öldü",
+      "words": [
+        "kaç",
+        "kişi",
+        "öldü"
+      ],
+      "stems": [
+        "kaç",
+        "kişi",
+        "öldü"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
@@ -2117,6 +4275,16 @@
     },
     {
       "text": "avlanan sayısı kaç",
+      "words": [
+        "avlanan",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "avlanan",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
@@ -2126,19 +4294,21 @@
     },
     {
       "text": "down olan oyuncu sayısı",
+      "words": [
+        "down",
+        "olan",
+        "oyuncu",
+        "sayısı"
+      ],
+      "stems": [
+        "downed",
+        "olan",
+        "oyuncu",
+        "sayısı"
+      ],
       "intent": "query_downed",
       "slots": [
-        "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "yere düşmeler ne alemde",
-      "intent": "query_downed",
-      "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -2146,26 +4316,64 @@
     },
     {
       "text": "kaç runner nakavt edildi",
+      "words": [
+        "kaç",
+        "runner",
+        "nakavt",
+        "edildi"
+      ],
+      "stems": [
+        "kaç",
+        "runner",
+        "nakavt",
+        "edildi"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
         "B-ROLE",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "avcının düşürdüğü oyuncu sayısı",
+      "words": [
+        "avcının",
+        "düşürdüğü",
+        "oyuncu",
+        "sayısı"
+      ],
+      "stems": [
+        "avcı",
+        "düşürülme",
+        "oyuncu",
+        "sayısı"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "hunter milleti yere serdi mi",
+      "words": [
+        "hunter",
+        "milleti",
+        "yere",
+        "serdi",
+        "mi"
+      ],
+      "stems": [
+        "hunter",
+        "milleti",
+        "yere",
+        "serdi",
+        "mi"
+      ],
       "intent": "query_downed",
       "slots": [
         "B-ROLE",
@@ -2176,54 +4384,99 @@
       ]
     },
     {
-      "text": "avlanan kaçan sayısı",
+      "text": "toplam nakavt sayısı kaç",
+      "words": [
+        "toplam",
+        "nakavt",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "toplam",
+        "nakavt",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_downed",
       "slots": [
         "O",
-        "B-ROLE",
-        "O"
-      ]
-    },
-    {
-      "text": "kaç defa yere düşmüşler",
-      "intent": "query_downed",
-      "slots": [
-        "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "kaç kurtarma yapıldı",
+      "words": [
+        "kaç",
+        "kurtarma",
+        "yapıldı"
+      ],
+      "stems": [
+        "kaç",
+        "kurtarma",
+        "yapıldı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "toplam kurtarma sayısı nedir",
+      "words": [
+        "toplam",
+        "kurtarma",
+        "sayısı",
+        "nedir"
+      ],
+      "stems": [
+        "toplam",
+        "kurtarma",
+        "sayısı",
+        "nedir"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "arkadaşlarını kurtarıyorlar mı",
+      "words": [
+        "arkadaşlarını",
+        "kurtarıyorlar",
+        "mı"
+      ],
+      "stems": [
+        "arkadaşlarını",
+        "kurtarma",
+        "mı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "rescue sayısı kaç",
+      "words": [
+        "rescue",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "rescue",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
@@ -2233,35 +4486,81 @@
     },
     {
       "text": "runnerlar birbirini kurtarmış mı",
+      "words": [
+        "runnerlar",
+        "birbirini",
+        "kurtarmış",
+        "mı"
+      ],
+      "stems": [
+        "runner",
+        "birbirini",
+        "kurtarma",
+        "mı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "kurtarma istatistikleri nasıl",
+      "words": [
+        "kurtarma",
+        "istatistikleri",
+        "nasıl"
+      ],
+      "stems": [
+        "kurtarma",
+        "istatistikleri",
+        "nasıl"
+      ],
       "intent": "query_rescue",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "kaç kere kurtarma yapılmış",
+      "words": [
+        "kaç",
+        "kere",
+        "kurtarma",
+        "yapılmış"
+      ],
+      "stems": [
+        "kaç",
+        "kere",
+        "kurtarma",
+        "yapılmış"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "yerden kaldırılan oyuncu sayısı",
+      "words": [
+        "yerden",
+        "kaldırılan",
+        "oyuncu",
+        "sayısı"
+      ],
+      "stems": [
+        "yerden",
+        "kaldırılan",
+        "oyuncu",
+        "sayısı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
@@ -2272,33 +4571,94 @@
     },
     {
       "text": "kaç kişi kurtarıldı",
+      "words": [
+        "kaç",
+        "kişi",
+        "kurtarıldı"
+      ],
+      "stems": [
+        "kaç",
+        "kişi",
+        "kurtarma"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
         "O",
-        "O"
+        "B-METRIC"
       ]
     },
     {
       "text": "birbirlerini kurtarabiliyorlar mı",
+      "words": [
+        "birbirlerini",
+        "kurtarabiliyorlar",
+        "mı"
+      ],
+      "stems": [
+        "birbirlerini",
+        "kurtarma",
+        "mı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "revive sayısı kaç",
+      "words": [
+        "revive",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "revive",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_rescue",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
+      "text": "kaç kişi revivelanmış",
+      "words": [
+        "kaç",
+        "kişi",
+        "revivelanmış"
+      ],
+      "stems": [
+        "kaç",
+        "kişi",
+        "revive"
+      ],
+      "intent": "query_rescue",
+      "slots": [
+        "O",
+        "O",
+        "B-METRIC"
+      ]
+    },
+    {
       "text": "arkadaşını kaldıran oldu mu",
+      "words": [
+        "arkadaşını",
+        "kaldıran",
+        "oldu",
+        "mu"
+      ],
+      "stems": [
+        "arkadaşını",
+        "kaldıran",
+        "oldu",
+        "mu"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
@@ -2309,15 +4669,37 @@
     },
     {
       "text": "kurtarma oranları nasıl",
+      "words": [
+        "kurtarma",
+        "oranları",
+        "nasıl"
+      ],
+      "stems": [
+        "kurtarma",
+        "oranları",
+        "nasıl"
+      ],
       "intent": "query_rescue",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "takım yardımlaşması ne durumda",
+      "words": [
+        "takım",
+        "yardımlaşması",
+        "ne",
+        "durumda"
+      ],
+      "stems": [
+        "takım",
+        "yardımlaşması",
+        "ne",
+        "durumda"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
@@ -2328,6 +4710,18 @@
     },
     {
       "text": "kaç kere yardım edildi",
+      "words": [
+        "kaç",
+        "kere",
+        "yardım",
+        "edildi"
+      ],
+      "stems": [
+        "kaç",
+        "kere",
+        "yardım",
+        "edildi"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
@@ -2338,6 +4732,20 @@
     },
     {
       "text": "runnerlar birbirine yardım ediyor mu",
+      "words": [
+        "runnerlar",
+        "birbirine",
+        "yardım",
+        "ediyor",
+        "mu"
+      ],
+      "stems": [
+        "runner",
+        "birbirine",
+        "yardım",
+        "ediyor",
+        "mu"
+      ],
       "intent": "query_rescue",
       "slots": [
         "B-ROLE",
@@ -2349,29 +4757,65 @@
     },
     {
       "text": "toplam revive kaç tane",
+      "words": [
+        "toplam",
+        "revive",
+        "kaç",
+        "tane"
+      ],
+      "stems": [
+        "toplam",
+        "revive",
+        "kaç",
+        "tane"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "kaçanlar arkadaşlarını kurtardı mı",
+      "words": [
+        "kaçanlar",
+        "arkadaşlarını",
+        "kurtardı",
+        "mı"
+      ],
+      "stems": [
+        "kaçan",
+        "arkadaşlarını",
+        "kurtarma",
+        "mı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "kurtarma operasyonları ne alemde",
+      "words": [
+        "kurtarma",
+        "operasyonları",
+        "ne",
+        "alemde"
+      ],
+      "stems": [
+        "kurtarma",
+        "operasyonları",
+        "ne",
+        "alemde"
+      ],
       "intent": "query_rescue",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -2379,16 +4823,40 @@
     },
     {
       "text": "kaç defa revive atıldı",
+      "words": [
+        "kaç",
+        "defa",
+        "revive",
+        "atıldı"
+      ],
+      "stems": [
+        "kaç",
+        "defa",
+        "revive",
+        "atıldı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "kaldırılan oyuncu sayısı kaç",
+      "words": [
+        "kaldırılan",
+        "oyuncu",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "kaldırılan",
+        "oyuncu",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
@@ -2399,37 +4867,87 @@
     },
     {
       "text": "yerden kalkan oldu mu",
+      "words": [
+        "yerden",
+        "kalkan",
+        "oldu",
+        "mu"
+      ],
+      "stems": [
+        "yerden",
+        "kalkan",
+        "oldu",
+        "mu"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
-        "O",
+        "B-ITEM",
         "O",
         "O"
       ]
     },
     {
       "text": "birbirini rezleyen var mı",
+      "words": [
+        "birbirini",
+        "rezleyen",
+        "var",
+        "mı"
+      ],
+      "stems": [
+        "birbirini",
+        "revive",
+        "var",
+        "mı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "yardımlaşma nasıl kurtarma yapılıyor mu",
+      "words": [
+        "yardımlaşma",
+        "nasıl",
+        "kurtarma",
+        "yapılıyor",
+        "mu"
+      ],
+      "stems": [
+        "yardımlaşma",
+        "nasıl",
+        "kurtarma",
+        "yapılıyor",
+        "mu"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "kaç kişi ayağa kaldırıldı",
+      "words": [
+        "kaç",
+        "kişi",
+        "ayağa",
+        "kaldırıldı"
+      ],
+      "stems": [
+        "kaç",
+        "kişi",
+        "ayağa",
+        "kaldırıldı"
+      ],
       "intent": "query_rescue",
       "slots": [
         "O",
@@ -2440,9 +4958,21 @@
     },
     {
       "text": "kurtarma sayısı kaç oldu",
+      "words": [
+        "kurtarma",
+        "sayısı",
+        "kaç",
+        "oldu"
+      ],
+      "stems": [
+        "kurtarma",
+        "sayısı",
+        "kaç",
+        "oldu"
+      ],
       "intent": "query_rescue",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -2450,15 +4980,35 @@
     },
     {
       "text": "revive istatistiklerini ver",
+      "words": [
+        "revive",
+        "istatistiklerini",
+        "ver"
+      ],
+      "stems": [
+        "revive",
+        "istatistiklerini",
+        "ver"
+      ],
       "intent": "query_rescue",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "kaçanlar yardımlaşıyor mu",
+      "words": [
+        "kaçanlar",
+        "yardımlaşıyor",
+        "mu"
+      ],
+      "stems": [
+        "kaçan",
+        "yardımlaşıyor",
+        "mu"
+      ],
       "intent": "query_rescue",
       "slots": [
         "B-ROLE",
@@ -2468,39 +5018,43 @@
     },
     {
       "text": "kurtarılan kaçan sayısı kaç",
+      "words": [
+        "kurtarılan",
+        "kaçan",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "kurtarma",
+        "kaçan",
+        "sayısı",
+        "kaç"
+      ],
       "intent": "query_rescue",
       "slots": [
-        "O",
+        "B-METRIC",
         "B-ROLE",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "kaç defa kurtarma yapıldı",
-      "intent": "query_rescue",
-      "slots": [
-        "O",
-        "O",
         "O",
         "O"
       ]
     },
     {
       "text": "runnerlar birbirini kaldırıyor mu",
+      "words": [
+        "runnerlar",
+        "birbirini",
+        "kaldırıyor",
+        "mu"
+      ],
+      "stems": [
+        "runner",
+        "birbirini",
+        "kaldırıyor",
+        "mu"
+      ],
       "intent": "query_rescue",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "yerden kaç kişi kalktı",
-      "intent": "query_rescue",
-      "slots": [
-        "O",
         "O",
         "O",
         "O"
@@ -2508,36 +5062,78 @@
     },
     {
       "text": "oyun dengeli mi",
+      "words": [
+        "oyun",
+        "dengeli",
+        "mi"
+      ],
+      "stems": [
+        "oyun",
+        "denge",
+        "mi"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "dengeleme tavsiyesi ver",
+      "words": [
+        "dengeleme",
+        "tavsiyesi",
+        "ver"
+      ],
+      "stems": [
+        "denge",
+        "tavsiyesi",
+        "ver"
+      ],
       "intent": "balance_advice",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "dengeleme önerisi nedir",
+      "words": [
+        "dengeleme",
+        "önerisi",
+        "nedir"
+      ],
+      "stems": [
+        "denge",
+        "önerisi",
+        "nedir"
+      ],
       "intent": "balance_advice",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "denge açısından ne önerirsin",
+      "words": [
+        "denge",
+        "açısından",
+        "ne",
+        "önerirsin"
+      ],
+      "stems": [
+        "denge",
+        "açısından",
+        "ne",
+        "önerirsin"
+      ],
       "intent": "balance_advice",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -2545,16 +5141,44 @@
     },
     {
       "text": "oyunda dengesizlik var mı",
+      "words": [
+        "oyunda",
+        "dengesizlik",
+        "var",
+        "mı"
+      ],
+      "stems": [
+        "oyunda",
+        "denge",
+        "var",
+        "mı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "durum vahim mi bi rapor dök",
+      "words": [
+        "durum",
+        "vahim",
+        "mi",
+        "bi",
+        "rapor",
+        "dök"
+      ],
+      "stems": [
+        "durum",
+        "vahim",
+        "mi",
+        "bi",
+        "rapor",
+        "dök"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2567,6 +5191,18 @@
     },
     {
       "text": "kimi zayıflatmalıyız kimi güçlendirmeliyiz",
+      "words": [
+        "kimi",
+        "zayıflatmalıyız",
+        "kimi",
+        "güçlendirmeliyiz"
+      ],
+      "stems": [
+        "kimi",
+        "zayıflatmalıyız",
+        "kimi",
+        "güçlendirmeliyiz"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2577,16 +5213,40 @@
     },
     {
       "text": "oyun dengesini nasıl iyileştirebilirim",
+      "words": [
+        "oyun",
+        "dengesini",
+        "nasıl",
+        "iyileştirebilirim"
+      ],
+      "stems": [
+        "oyun",
+        "denge",
+        "nasıl",
+        "iyileştirebilirim"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "karakterlerde düzenleme yapmalı mıyım",
+      "words": [
+        "karakterlerde",
+        "düzenleme",
+        "yapmalı",
+        "mıyım"
+      ],
+      "stems": [
+        "karakterlerde",
+        "düzenleme",
+        "yapmalı",
+        "mıyım"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2597,6 +5257,18 @@
     },
     {
       "text": "avcı çok mu güçlü",
+      "words": [
+        "avcı",
+        "çok",
+        "mu",
+        "güçlü"
+      ],
+      "stems": [
+        "avcı",
+        "çok",
+        "mu",
+        "güçlü"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2607,6 +5279,24 @@
     },
     {
       "text": "avcı çok mu güçlü nerf lazım mı",
+      "words": [
+        "avcı",
+        "çok",
+        "mu",
+        "güçlü",
+        "nerf",
+        "lazım",
+        "mı"
+      ],
+      "stems": [
+        "avcı",
+        "çok",
+        "mu",
+        "güçlü",
+        "nerf",
+        "lazım",
+        "mı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2620,6 +5310,22 @@
     },
     {
       "text": "hunter çok mu güçlü nerflemeli miyiz",
+      "words": [
+        "hunter",
+        "çok",
+        "mu",
+        "güçlü",
+        "nerflemeli",
+        "miyiz"
+      ],
+      "stems": [
+        "hunter",
+        "çok",
+        "mu",
+        "güçlü",
+        "nerf",
+        "miyiz"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2632,6 +5338,18 @@
     },
     {
       "text": "avcıyı nerflememiz lazım mı",
+      "words": [
+        "avcıyı",
+        "nerflememiz",
+        "lazım",
+        "mı"
+      ],
+      "stems": [
+        "avcı",
+        "nerf",
+        "lazım",
+        "mı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2642,6 +5360,22 @@
     },
     {
       "text": "avcının hasarını kısmak lazım mı sence",
+      "words": [
+        "avcının",
+        "hasarını",
+        "kısmak",
+        "lazım",
+        "mı",
+        "sence"
+      ],
+      "stems": [
+        "avcı",
+        "hasarını",
+        "kısmak",
+        "lazım",
+        "mı",
+        "sence"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2654,6 +5388,20 @@
     },
     {
       "text": "avcı aşırı güçlü ne yapmalıyım",
+      "words": [
+        "avcı",
+        "aşırı",
+        "güçlü",
+        "ne",
+        "yapmalıyım"
+      ],
+      "stems": [
+        "avcı",
+        "aşırı",
+        "güçlü",
+        "ne",
+        "yapmalıyım"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2665,6 +5413,16 @@
     },
     {
       "text": "runnerları güçlendirmeli miyiz",
+      "words": [
+        "runnerları",
+        "güçlendirmeli",
+        "miyiz"
+      ],
+      "stems": [
+        "runner",
+        "güçlendirmeli",
+        "miyiz"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2674,6 +5432,18 @@
     },
     {
       "text": "kaçanları bufflamamız lazım mı",
+      "words": [
+        "kaçanları",
+        "bufflamamız",
+        "lazım",
+        "mı"
+      ],
+      "stems": [
+        "kaçan",
+        "buff",
+        "lazım",
+        "mı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2684,6 +5454,18 @@
     },
     {
       "text": "kaçanlar çok mu güçsüz",
+      "words": [
+        "kaçanlar",
+        "çok",
+        "mu",
+        "güçsüz"
+      ],
+      "stems": [
+        "kaçan",
+        "çok",
+        "mu",
+        "güçsüz"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2694,6 +5476,24 @@
     },
     {
       "text": "bizim elemanlar çok mu eziliyor ne diyosun",
+      "words": [
+        "bizim",
+        "elemanlar",
+        "çok",
+        "mu",
+        "eziliyor",
+        "ne",
+        "diyosun"
+      ],
+      "stems": [
+        "bizim",
+        "elemanlar",
+        "çok",
+        "mu",
+        "eziliyor",
+        "ne",
+        "diyosun"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2707,6 +5507,20 @@
     },
     {
       "text": "kaçanların hiç şansı yok mu",
+      "words": [
+        "kaçanların",
+        "hiç",
+        "şansı",
+        "yok",
+        "mu"
+      ],
+      "stems": [
+        "kaçan",
+        "hiç",
+        "şansı",
+        "yok",
+        "mu"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2718,6 +5532,18 @@
     },
     {
       "text": "runner tarafını nasıl güçlendiririz",
+      "words": [
+        "runner",
+        "tarafını",
+        "nasıl",
+        "güçlendiririz"
+      ],
+      "stems": [
+        "runner",
+        "tarafını",
+        "nasıl",
+        "güçlendiririz"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2728,6 +5554,20 @@
     },
     {
       "text": "oyun çok mu tek taraflı",
+      "words": [
+        "oyun",
+        "çok",
+        "mu",
+        "tek",
+        "taraflı"
+      ],
+      "stems": [
+        "oyun",
+        "çok",
+        "mu",
+        "tek",
+        "taraflı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2739,15 +5579,39 @@
     },
     {
       "text": "dengeyi nasıl sağlarım",
+      "words": [
+        "dengeyi",
+        "nasıl",
+        "sağlarım"
+      ],
+      "stems": [
+        "denge",
+        "nasıl",
+        "sağlarım"
+      ],
       "intent": "balance_advice",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "nerf veya buff tavsiyesi ver",
+      "words": [
+        "nerf",
+        "veya",
+        "buff",
+        "tavsiyesi",
+        "ver"
+      ],
+      "stems": [
+        "nerf",
+        "veya",
+        "buff",
+        "tavsiyesi",
+        "ver"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2759,6 +5623,18 @@
     },
     {
       "text": "avcıya nerf şart mı",
+      "words": [
+        "avcıya",
+        "nerf",
+        "şart",
+        "mı"
+      ],
+      "stems": [
+        "avcı",
+        "nerf",
+        "şart",
+        "mı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2769,6 +5645,18 @@
     },
     {
       "text": "kaçanlara buff gerekiyor mu",
+      "words": [
+        "kaçanlara",
+        "buff",
+        "gerekiyor",
+        "mu"
+      ],
+      "stems": [
+        "kaçan",
+        "buff",
+        "gerekiyor",
+        "mu"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2778,7 +5666,40 @@
       ]
     },
     {
+      "text": "oyun adaletsiz mi",
+      "words": [
+        "oyun",
+        "adaletsiz",
+        "mi"
+      ],
+      "stems": [
+        "oyun",
+        "adaletsiz",
+        "mi"
+      ],
+      "intent": "balance_advice",
+      "slots": [
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
       "text": "canavar tek atıyor ne yapalım",
+      "words": [
+        "canavar",
+        "tek",
+        "atıyor",
+        "ne",
+        "yapalım"
+      ],
+      "stems": [
+        "canavar",
+        "tek",
+        "atıyor",
+        "ne",
+        "yapalım"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2790,6 +5711,18 @@
     },
     {
       "text": "avcıyı zayıflatmak gerekir mi",
+      "words": [
+        "avcıyı",
+        "zayıflatmak",
+        "gerekir",
+        "mi"
+      ],
+      "stems": [
+        "avcı",
+        "zayıflatmak",
+        "gerekir",
+        "mi"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2800,6 +5733,18 @@
     },
     {
       "text": "runnerlara buff atmalı mıyız",
+      "words": [
+        "runnerlara",
+        "buff",
+        "atmalı",
+        "mıyız"
+      ],
+      "stems": [
+        "runner",
+        "buff",
+        "atmalı",
+        "mıyız"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2809,18 +5754,105 @@
       ]
     },
     {
-      "text": "avcının bekleme süresini artıralım mı",
+      "text": "avcının pounce bekleme süresini artıralım mı",
+      "words": [
+        "avcının",
+        "pounce",
+        "bekleme",
+        "süresini",
+        "artıralım",
+        "mı"
+      ],
+      "stems": [
+        "avcı",
+        "pounce",
+        "bekleme",
+        "süre",
+        "artıralım",
+        "mı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
+        "B-ABILITY",
+        "O",
+        "B-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sonic scream çok mu güçlü nerf lazım mı",
+      "words": [
+        "sonic",
+        "scream",
+        "çok",
+        "mu",
+        "güçlü",
+        "nerf",
+        "lazım",
+        "mı"
+      ],
+      "stems": [
+        "sonic",
+        "scream",
+        "çok",
+        "mu",
+        "güçlü",
+        "nerf",
+        "lazım",
+        "mı"
+      ],
+      "intent": "balance_advice",
+      "slots": [
+        "B-ABILITY",
+        "I-ABILITY",
         "O",
         "O",
         "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "runner stamina dengesi nasıl",
+      "words": [
+        "runner",
+        "stamina",
+        "dengesi",
+        "nasıl"
+      ],
+      "stems": [
+        "runner",
+        "stamina",
+        "denge",
+        "nasıl"
+      ],
+      "intent": "balance_advice",
+      "slots": [
+        "B-ROLE",
+        "B-ABILITY",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "oyunda adalet var mı sence",
+      "words": [
+        "oyunda",
+        "adalet",
+        "var",
+        "mı",
+        "sence"
+      ],
+      "stems": [
+        "oyunda",
+        "adalet",
+        "var",
+        "mı",
+        "sence"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2832,6 +5864,20 @@
     },
     {
       "text": "avcı çok op nerf lazım",
+      "words": [
+        "avcı",
+        "çok",
+        "op",
+        "nerf",
+        "lazım"
+      ],
+      "stems": [
+        "avcı",
+        "çok",
+        "op",
+        "nerf",
+        "lazım"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2843,17 +5889,45 @@
     },
     {
       "text": "bu oyun dengeli mi sence",
+      "words": [
+        "bu",
+        "oyun",
+        "dengeli",
+        "mi",
+        "sence"
+      ],
+      "stems": [
+        "bu",
+        "oyun",
+        "denge",
+        "mi",
+        "sence"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "avcı çok üstün ne önerirsin",
+      "words": [
+        "avcı",
+        "çok",
+        "üstün",
+        "ne",
+        "önerirsin"
+      ],
+      "stems": [
+        "avcı",
+        "çok",
+        "üstün",
+        "ne",
+        "önerirsin"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2865,6 +5939,20 @@
     },
     {
       "text": "runner tarafı eziliyor nasıl düzeltiriz",
+      "words": [
+        "runner",
+        "tarafı",
+        "eziliyor",
+        "nasıl",
+        "düzeltiriz"
+      ],
+      "stems": [
+        "runner",
+        "tarafı",
+        "eziliyor",
+        "nasıl",
+        "düzeltiriz"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -2876,10 +5964,24 @@
     },
     {
       "text": "oyun dengesi hakkında ne düşünüyorsun",
+      "words": [
+        "oyun",
+        "dengesi",
+        "hakkında",
+        "ne",
+        "düşünüyorsun"
+      ],
+      "stems": [
+        "oyun",
+        "denge",
+        "hakkında",
+        "ne",
+        "düşünüyorsun"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -2887,18 +5989,40 @@
     },
     {
       "text": "karakter dengesi nasıl",
+      "words": [
+        "karakter",
+        "dengesi",
+        "nasıl"
+      ],
+      "stems": [
+        "karakter",
+        "denge",
+        "nasıl"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "dengesizlik var mı düzeltelim",
+      "words": [
+        "dengesizlik",
+        "var",
+        "mı",
+        "düzeltelim"
+      ],
+      "stems": [
+        "denge",
+        "var",
+        "mı",
+        "düzeltelim"
+      ],
       "intent": "balance_advice",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O",
         "O"
@@ -2906,15 +6030,35 @@
     },
     {
       "text": "denge raporu ver",
+      "words": [
+        "denge",
+        "raporu",
+        "ver"
+      ],
+      "stems": [
+        "denge",
+        "raporu",
+        "ver"
+      ],
       "intent": "balance_advice",
       "slots": [
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "tasarım tavsiyesi ver",
+      "words": [
+        "tasarım",
+        "tavsiyesi",
+        "ver"
+      ],
+      "stems": [
+        "tasarım",
+        "tavsiyesi",
+        "ver"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2924,6 +6068,18 @@
     },
     {
       "text": "kimi güçlendirelim kimi zayıflatalım",
+      "words": [
+        "kimi",
+        "güçlendirelim",
+        "kimi",
+        "zayıflatalım"
+      ],
+      "stems": [
+        "kimi",
+        "güçlendirelim",
+        "kimi",
+        "zayıflatalım"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
@@ -2934,20 +6090,24 @@
     },
     {
       "text": "avcı çok vuruyor nerfleyelim mi",
+      "words": [
+        "avcı",
+        "çok",
+        "vuruyor",
+        "nerfleyelim",
+        "mi"
+      ],
+      "stems": [
+        "avcı",
+        "çok",
+        "vuruyor",
+        "nerf",
+        "mi"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "kaçanların hızını artıralım mı",
-      "intent": "balance_advice",
-      "slots": [
-        "B-ROLE",
         "O",
         "O",
         "O"
@@ -2955,38 +6115,42 @@
     },
     {
       "text": "meta dengeli mi",
+      "words": [
+        "meta",
+        "dengeli",
+        "mi"
+      ],
+      "stems": [
+        "meta",
+        "denge",
+        "mi"
+      ],
       "intent": "balance_advice",
       "slots": [
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "avcıyı biraz kısmak lazım mı",
+      "words": [
+        "avcıyı",
+        "biraz",
+        "kısmak",
+        "lazım",
+        "mı"
+      ],
+      "stems": [
+        "avcı",
+        "biraz",
+        "kısmak",
+        "lazım",
+        "mı"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "oyun dengesi iyi mi",
-      "intent": "balance_advice",
-      "slots": [
-        "O",
-        "O",
-        "O",
-        "O"
-      ]
-    },
-    {
-      "text": "dengesizlik hissediyorum sence nasıl",
-      "intent": "balance_advice",
-      "slots": [
         "O",
         "O",
         "O",
@@ -2995,6 +6159,20 @@
     },
     {
       "text": "hunter çok güçlü ne yapalım",
+      "words": [
+        "hunter",
+        "çok",
+        "güçlü",
+        "ne",
+        "yapalım"
+      ],
+      "stems": [
+        "hunter",
+        "çok",
+        "güçlü",
+        "ne",
+        "yapalım"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -3006,6 +6184,22 @@
     },
     {
       "text": "kaçanlar zayıf kalmış buff verelim mi",
+      "words": [
+        "kaçanlar",
+        "zayıf",
+        "kalmış",
+        "buff",
+        "verelim",
+        "mi"
+      ],
+      "stems": [
+        "kaçan",
+        "zayıf",
+        "kalmış",
+        "buff",
+        "verelim",
+        "mi"
+      ],
       "intent": "balance_advice",
       "slots": [
         "B-ROLE",
@@ -3017,7 +6211,41 @@
       ]
     },
     {
+      "text": "pounce saldırısını zayıflatmalı mıyız",
+      "words": [
+        "pounce",
+        "saldırısını",
+        "zayıflatmalı",
+        "mıyız"
+      ],
+      "stems": [
+        "pounce",
+        "saldırısını",
+        "zayıflatmalı",
+        "mıyız"
+      ],
+      "intent": "balance_advice",
+      "slots": [
+        "B-ABILITY",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
       "text": "construction haritasında durum nasıl",
+      "words": [
+        "construction",
+        "haritasında",
+        "durum",
+        "nasıl"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "durum",
+        "nasıl"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3028,6 +6256,16 @@
     },
     {
       "text": "construction harita istatistikleri",
+      "words": [
+        "construction",
+        "harita",
+        "istatistikleri"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "istatistikleri"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3037,6 +6275,18 @@
     },
     {
       "text": "construction map verileri nedir",
+      "words": [
+        "construction",
+        "map",
+        "verileri",
+        "nedir"
+      ],
+      "stems": [
+        "construction",
+        "map",
+        "verileri",
+        "nedir"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3047,6 +6297,18 @@
     },
     {
       "text": "construction haritasında kim kazanmış",
+      "words": [
+        "construction",
+        "haritasında",
+        "kim",
+        "kazanmış"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "kim",
+        "kazanma"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3057,6 +6319,16 @@
     },
     {
       "text": "hangi haritalarda oynanmış",
+      "words": [
+        "hangi",
+        "haritalarda",
+        "oynanmış"
+      ],
+      "stems": [
+        "hangi",
+        "harita",
+        "oynanmış"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3066,6 +6338,16 @@
     },
     {
       "text": "harita istatistiklerini getir",
+      "words": [
+        "harita",
+        "istatistiklerini",
+        "getir"
+      ],
+      "stems": [
+        "harita",
+        "istatistiklerini",
+        "getir"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3075,25 +6357,59 @@
     },
     {
       "text": "haritalarda kazanma oranları",
+      "words": [
+        "haritalarda",
+        "kazanma",
+        "oranları"
+      ],
+      "stems": [
+        "harita",
+        "kazanma",
+        "oranları"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
-        "O",
-        "O"
+        "B-METRIC",
+        "I-METRIC"
       ]
     },
     {
       "text": "harita bazlı denge durumu",
+      "words": [
+        "harita",
+        "bazlı",
+        "denge",
+        "durumu"
+      ],
+      "stems": [
+        "harita",
+        "bazlı",
+        "denge",
+        "durumu"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
         "O",
-        "O",
+        "B-METRIC",
         "O"
       ]
     },
     {
       "text": "construction nasıl bir harita",
+      "words": [
+        "construction",
+        "nasıl",
+        "bir",
+        "harita"
+      ],
+      "stems": [
+        "construction",
+        "nasıl",
+        "bir",
+        "harita"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3104,6 +6420,16 @@
     },
     {
       "text": "construction haritası nasıl",
+      "words": [
+        "construction",
+        "haritası",
+        "nasıl"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "nasıl"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3113,6 +6439,18 @@
     },
     {
       "text": "haritalar hakkında bilgi ver",
+      "words": [
+        "haritalar",
+        "hakkında",
+        "bilgi",
+        "ver"
+      ],
+      "stems": [
+        "harita",
+        "hakkında",
+        "bilgi",
+        "ver"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3123,6 +6461,16 @@
     },
     {
       "text": "hangi mapte oynandı",
+      "words": [
+        "hangi",
+        "mapte",
+        "oynandı"
+      ],
+      "stems": [
+        "hangi",
+        "mapte",
+        "oynandı"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3132,6 +6480,16 @@
     },
     {
       "text": "harita verilerini göster",
+      "words": [
+        "harita",
+        "verilerini",
+        "göster"
+      ],
+      "stems": [
+        "harita",
+        "verilerini",
+        "göster"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3141,6 +6499,18 @@
     },
     {
       "text": "construction haritası istatistikleri nedir",
+      "words": [
+        "construction",
+        "haritası",
+        "istatistikleri",
+        "nedir"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "istatistikleri",
+        "nedir"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3151,6 +6521,16 @@
     },
     {
       "text": "harita dağılımı nasıl",
+      "words": [
+        "harita",
+        "dağılımı",
+        "nasıl"
+      ],
+      "stems": [
+        "harita",
+        "dağılımı",
+        "nasıl"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3160,6 +6540,20 @@
     },
     {
       "text": "construction haritasında avcı mı kazanmış",
+      "words": [
+        "construction",
+        "haritasında",
+        "avcı",
+        "mı",
+        "kazanmış"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "avcı",
+        "mı",
+        "kazanma"
+      ],
       "intent": "query_map",
       "slots": [
         "B-MAP",
@@ -3171,6 +6565,16 @@
     },
     {
       "text": "harita istatistiği göster",
+      "words": [
+        "harita",
+        "istatistiği",
+        "göster"
+      ],
+      "stems": [
+        "harita",
+        "istatistiği",
+        "göster"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3180,6 +6584,18 @@
     },
     {
       "text": "hangi haritalar var verilerde",
+      "words": [
+        "hangi",
+        "haritalar",
+        "var",
+        "verilerde"
+      ],
+      "stems": [
+        "hangi",
+        "harita",
+        "var",
+        "verilerde"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3190,6 +6606,18 @@
     },
     {
       "text": "harita bazlı sonuçlar neler",
+      "words": [
+        "harita",
+        "bazlı",
+        "sonuçlar",
+        "neler"
+      ],
+      "stems": [
+        "harita",
+        "bazlı",
+        "sonuçlar",
+        "neler"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3200,6 +6628,16 @@
     },
     {
       "text": "haritaların durumu nasıl",
+      "words": [
+        "haritaların",
+        "durumu",
+        "nasıl"
+      ],
+      "stems": [
+        "harita",
+        "durumu",
+        "nasıl"
+      ],
       "intent": "query_map",
       "slots": [
         "O",
@@ -3208,8 +6646,341 @@
       ]
     },
     {
-      "text": "sunak mekaniği sence nasıl çalışıyor",
-      "intent": "game_mechanics_chat",
+      "text": "şantiye haritasında kaç maç oynandı",
+      "words": [
+        "şantiye",
+        "haritasında",
+        "kaç",
+        "maç",
+        "oynandı"
+      ],
+      "stems": [
+        "şantiye",
+        "harita",
+        "kaç",
+        "maç",
+        "oynandı"
+      ],
+      "intent": "query_map",
+      "slots": [
+        "B-MAP",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "şantiye haritası dengeli mi",
+      "words": [
+        "şantiye",
+        "haritası",
+        "dengeli",
+        "mi"
+      ],
+      "stems": [
+        "şantiye",
+        "harita",
+        "denge",
+        "mi"
+      ],
+      "intent": "query_map",
+      "slots": [
+        "B-MAP",
+        "O",
+        "B-METRIC",
+        "O"
+      ]
+    },
+    {
+      "text": "construction haritasında runner kazanma oranı",
+      "words": [
+        "construction",
+        "haritasında",
+        "runner",
+        "kazanma",
+        "oranı"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "runner",
+        "kazanma",
+        "oranı"
+      ],
+      "intent": "query_map",
+      "slots": [
+        "B-MAP",
+        "O",
+        "B-ROLE",
+        "B-METRIC",
+        "I-METRIC"
+      ]
+    },
+    {
+      "text": "haritalara göre galibiyet dağılımı",
+      "words": [
+        "haritalara",
+        "göre",
+        "galibiyet",
+        "dağılımı"
+      ],
+      "stems": [
+        "harita",
+        "göre",
+        "galibiyet",
+        "dağılımı"
+      ],
+      "intent": "query_map",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "construction maç sayısı kaç",
+      "words": [
+        "construction",
+        "maç",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "construction",
+        "maç",
+        "sayısı",
+        "kaç"
+      ],
+      "intent": "query_map",
+      "slots": [
+        "B-MAP",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "map bazlı istatistikleri dök",
+      "words": [
+        "map",
+        "bazlı",
+        "istatistikleri",
+        "dök"
+      ],
+      "stems": [
+        "map",
+        "bazlı",
+        "istatistikleri",
+        "dök"
+      ],
+      "intent": "query_map",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlar haritada en çok nerede ölüyor",
+      "words": [
+        "kaçanlar",
+        "haritada",
+        "en",
+        "çok",
+        "nerede",
+        "ölüyor"
+      ],
+      "stems": [
+        "kaçan",
+        "harita",
+        "en",
+        "çok",
+        "nerede",
+        "ölüyor"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "en tehlikeli ölüm bölgeleri neresi",
+      "words": [
+        "en",
+        "tehlikeli",
+        "ölüm",
+        "bölgeleri",
+        "neresi"
+      ],
+      "stems": [
+        "en",
+        "tehlikeli",
+        "ölüm",
+        "bölgeleri",
+        "neresi"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "O",
+        "O",
+        "B-METRIC",
+        "I-METRIC",
+        "O"
+      ]
+    },
+    {
+      "text": "ısı haritası verilerini göster",
+      "words": [
+        "ısı",
+        "haritası",
+        "verilerini",
+        "göster"
+      ],
+      "stems": [
+        "ısı",
+        "harita",
+        "verilerini",
+        "göster"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "I-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "downed hotspot koordinatları neler",
+      "words": [
+        "downed",
+        "hotspot",
+        "koordinatları",
+        "neler"
+      ],
+      "stems": [
+        "downed",
+        "hotspot",
+        "koordinatları",
+        "neler"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "B-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcı oyuncuları en çok hangi bölgede yakalıyor",
+      "words": [
+        "avcı",
+        "oyuncuları",
+        "en",
+        "çok",
+        "hangi",
+        "bölgede",
+        "yakalıyor"
+      ],
+      "stems": [
+        "avcı",
+        "oyuncuları",
+        "en",
+        "çok",
+        "hangi",
+        "bölgede",
+        "yakalıyor"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "construction haritasında ölüm bölgeleri nereler",
+      "words": [
+        "construction",
+        "haritasında",
+        "ölüm",
+        "bölgeleri",
+        "nereler"
+      ],
+      "stems": [
+        "construction",
+        "harita",
+        "ölüm",
+        "bölgeleri",
+        "nereler"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-MAP",
+        "O",
+        "B-METRIC",
+        "I-METRIC",
+        "O"
+      ]
+    },
+    {
+      "text": "runnerlar en sık nerede yere düşüyor",
+      "words": [
+        "runnerlar",
+        "en",
+        "sık",
+        "nerede",
+        "yere",
+        "düşüyor"
+      ],
+      "stems": [
+        "runner",
+        "en",
+        "sık",
+        "nerede",
+        "yere",
+        "düşüyor"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "haritanın en riskli noktaları neresi",
+      "words": [
+        "haritanın",
+        "en",
+        "riskli",
+        "noktaları",
+        "neresi"
+      ],
+      "stems": [
+        "harita",
+        "en",
+        "riskli",
+        "noktaları",
+        "neresi"
+      ],
+      "intent": "query_hotspots",
       "slots": [
         "O",
         "O",
@@ -3219,10 +6990,1157 @@
       ]
     },
     {
-      "text": "sunaklar sence kolay mı zor mu",
-      "intent": "game_mechanics_chat",
+      "text": "hotspot analizi yapar mısın",
+      "words": [
+        "hotspot",
+        "analizi",
+        "yapar",
+        "mısın"
+      ],
+      "stems": [
+        "hotspot",
+        "analizi",
+        "yapar",
+        "mısın"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ölüm noktaları nerede kümelenmiş",
+      "words": [
+        "ölüm",
+        "noktaları",
+        "nerede",
+        "kümelenmiş"
+      ],
+      "stems": [
+        "ölüm",
+        "noktaları",
+        "nerede",
+        "kümelenmiş"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "I-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "düşürülme koordinatları hangi alanda yoğun",
+      "words": [
+        "düşürülme",
+        "koordinatları",
+        "hangi",
+        "alanda",
+        "yoğun"
+      ],
+      "stems": [
+        "düşürülme",
+        "koordinatları",
+        "hangi",
+        "alanda",
+        "yoğun"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "haritada darboğaz veya ölüm bölgesi var mı",
+      "words": [
+        "haritada",
+        "darboğaz",
+        "veya",
+        "ölüm",
+        "bölgesi",
+        "var",
+        "mı"
+      ],
+      "stems": [
+        "harita",
+        "darboğaz",
+        "veya",
+        "ölüm",
+        "bölgesi",
+        "var",
+        "mı"
+      ],
+      "intent": "query_hotspots",
       "slots": [
         "O",
+        "O",
+        "O",
+        "B-METRIC",
+        "I-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ısı haritasında dikkat çeken bir bölge var mı",
+      "words": [
+        "ısı",
+        "haritasında",
+        "dikkat",
+        "çeken",
+        "bir",
+        "bölge",
+        "var",
+        "mı"
+      ],
+      "stems": [
+        "ısı",
+        "harita",
+        "dikkat",
+        "çeken",
+        "bir",
+        "bölge",
+        "var",
+        "mı"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "I-METRIC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcı en çok hangi konumda avlanıyor",
+      "words": [
+        "avcı",
+        "en",
+        "çok",
+        "hangi",
+        "konumda",
+        "avlanıyor"
+      ],
+      "stems": [
+        "avcı",
+        "en",
+        "çok",
+        "hangi",
+        "konumda",
+        "avlanıyor"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanların en çok yakalandığı yerler neresi",
+      "words": [
+        "kaçanların",
+        "en",
+        "çok",
+        "yakalandığı",
+        "yerler",
+        "neresi"
+      ],
+      "stems": [
+        "kaçan",
+        "en",
+        "çok",
+        "yakalandığı",
+        "yerler",
+        "neresi"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "şantiye haritasında ölüm bölgeleri neler",
+      "words": [
+        "şantiye",
+        "haritasında",
+        "ölüm",
+        "bölgeleri",
+        "neler"
+      ],
+      "stems": [
+        "şantiye",
+        "harita",
+        "ölüm",
+        "bölgeleri",
+        "neler"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-MAP",
+        "O",
+        "B-METRIC",
+        "I-METRIC",
+        "O"
+      ]
+    },
+    {
+      "text": "kurtarmalar haritanın neresinde yoğunlaşıyor",
+      "words": [
+        "kurtarmalar",
+        "haritanın",
+        "neresinde",
+        "yoğunlaşıyor"
+      ],
+      "stems": [
+        "kurtarma",
+        "harita",
+        "neresinde",
+        "yoğunlaşıyor"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "hangi koordinatlarda daha çok downed olmuş",
+      "words": [
+        "hangi",
+        "koordinatlarda",
+        "daha",
+        "çok",
+        "downed",
+        "olmuş"
+      ],
+      "stems": [
+        "hangi",
+        "koordinatlarda",
+        "daha",
+        "çok",
+        "downed",
+        "olmuş"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-METRIC",
+        "O"
+      ]
+    },
+    {
+      "text": "harita ısı haritası özeti ver",
+      "words": [
+        "harita",
+        "ısı",
+        "haritası",
+        "özeti",
+        "ver"
+      ],
+      "stems": [
+        "harita",
+        "ısı",
+        "harita",
+        "özeti",
+        "ver"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "O",
+        "B-METRIC",
+        "I-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ölüm bölgesi istatistiklerini getir",
+      "words": [
+        "ölüm",
+        "bölgesi",
+        "istatistiklerini",
+        "getir"
+      ],
+      "stems": [
+        "ölüm",
+        "bölgesi",
+        "istatistiklerini",
+        "getir"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-METRIC",
+        "I-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "runner ölüm noktaları nerede toplanıyor",
+      "words": [
+        "runner",
+        "ölüm",
+        "noktaları",
+        "nerede",
+        "toplanıyor"
+      ],
+      "stems": [
+        "runner",
+        "ölüm",
+        "noktaları",
+        "nerede",
+        "toplanıyor"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-ROLE",
+        "B-METRIC",
+        "I-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcının en çok kill aldığı bölgeler",
+      "words": [
+        "avcının",
+        "en",
+        "çok",
+        "kill",
+        "aldığı",
+        "bölgeler"
+      ],
+      "stems": [
+        "avcı",
+        "en",
+        "çok",
+        "kill",
+        "aldığı",
+        "bölgeler"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "haritada tehlikeli noktalar neresi",
+      "words": [
+        "haritada",
+        "tehlikeli",
+        "noktalar",
+        "neresi"
+      ],
+      "stems": [
+        "harita",
+        "tehlikeli",
+        "noktalar",
+        "neresi"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "mekansal hotspot dağılımı nasıl",
+      "words": [
+        "mekansal",
+        "hotspot",
+        "dağılımı",
+        "nasıl"
+      ],
+      "stems": [
+        "mekansal",
+        "hotspot",
+        "dağılımı",
+        "nasıl"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "O",
+        "B-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular en çok nerede yakalanıyor",
+      "words": [
+        "oyuncular",
+        "en",
+        "çok",
+        "nerede",
+        "yakalanıyor"
+      ],
+      "stems": [
+        "oyuncular",
+        "en",
+        "çok",
+        "nerede",
+        "yakalanıyor"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "en çok düşürülme hangi bölgede yaşanmış",
+      "words": [
+        "en",
+        "çok",
+        "düşürülme",
+        "hangi",
+        "bölgede",
+        "yaşanmış"
+      ],
+      "stems": [
+        "en",
+        "çok",
+        "düşürülme",
+        "hangi",
+        "bölgede",
+        "yaşanmış"
+      ],
+      "intent": "query_hotspots",
+      "slots": [
+        "O",
+        "O",
+        "B-METRIC",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "decoy ne kadar kullanılıyor",
+      "words": [
+        "decoy",
+        "ne",
+        "kadar",
+        "kullanılıyor"
+      ],
+      "stems": [
+        "decoy",
+        "ne",
+        "kadar",
+        "kullanılıyor"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ITEM",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular kaç kere decoy fırlatmış",
+      "words": [
+        "oyuncular",
+        "kaç",
+        "kere",
+        "decoy",
+        "fırlatmış"
+      ],
+      "stems": [
+        "oyuncular",
+        "kaç",
+        "kere",
+        "decoy",
+        "fırlatmış"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "B-ITEM",
+        "O"
+      ]
+    },
+    {
+      "text": "sahte ses tuzağı kullanım istatistiği nedir",
+      "words": [
+        "sahte",
+        "ses",
+        "tuzağı",
+        "kullanım",
+        "istatistiği",
+        "nedir"
+      ],
+      "stems": [
+        "sahte",
+        "ses",
+        "tuzağı",
+        "kullanım",
+        "istatistiği",
+        "nedir"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ITEM",
+        "I-ITEM",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "toplam kaç batarya toplanmış",
+      "words": [
+        "toplam",
+        "kaç",
+        "batarya",
+        "toplanmış"
+      ],
+      "stems": [
+        "toplam",
+        "kaç",
+        "batarya",
+        "toplanmış"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "B-ITEM",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlar bataryaları sunaklara taşıyabiliyor mu",
+      "words": [
+        "kaçanlar",
+        "bataryaları",
+        "sunaklara",
+        "taşıyabiliyor",
+        "mu"
+      ],
+      "stems": [
+        "kaçan",
+        "batarya",
+        "sunak",
+        "taşıyabiliyor",
+        "mu"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ROLE",
+        "B-ITEM",
+        "B-OBJECTIVE",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "batarya toplama istatistiklerini getir",
+      "words": [
+        "batarya",
+        "toplama",
+        "istatistiklerini",
+        "getir"
+      ],
+      "stems": [
+        "batarya",
+        "toplama",
+        "istatistiklerini",
+        "getir"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ITEM",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaç kere vault yani engelden atlama yapılmış",
+      "words": [
+        "kaç",
+        "kere",
+        "vault",
+        "yani",
+        "engelden",
+        "atlama",
+        "yapılmış"
+      ],
+      "stems": [
+        "kaç",
+        "kere",
+        "vault",
+        "yani",
+        "engelden",
+        "vault",
+        "yapılmış"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "B-METRIC",
+        "O",
+        "O",
+        "B-METRIC",
+        "O"
+      ]
+    },
+    {
+      "text": "vault kullanım sayısı kaç",
+      "words": [
+        "vault",
+        "kullanım",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "vault",
+        "kullanım",
+        "sayısı",
+        "kaç"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-METRIC",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "decoy eşyası maçlarda işe yarıyor mu",
+      "words": [
+        "decoy",
+        "eşyası",
+        "maçlarda",
+        "işe",
+        "yarıyor",
+        "mu"
+      ],
+      "stems": [
+        "decoy",
+        "eşyası",
+        "maçlarda",
+        "işe",
+        "yarıyor",
+        "mu"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ITEM",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunak etkileşim sayıları nasıl",
+      "words": [
+        "sunak",
+        "etkileşim",
+        "sayıları",
+        "nasıl"
+      ],
+      "stems": [
+        "sunak",
+        "etkileşim",
+        "sayıları",
+        "nasıl"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-OBJECTIVE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "vinç kapısı kaç maçta açılmış",
+      "words": [
+        "vinç",
+        "kapısı",
+        "kaç",
+        "maçta",
+        "açılmış"
+      ],
+      "stems": [
+        "vinç",
+        "kapısı",
+        "kaç",
+        "maçta",
+        "açılmış"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "crane gate açılma istatistikleri nedir",
+      "words": [
+        "crane",
+        "gate",
+        "açılma",
+        "istatistikleri",
+        "nedir"
+      ],
+      "stems": [
+        "crane",
+        "gate",
+        "açılma",
+        "istatistikleri",
+        "nedir"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "çıkış kapısı kaç kez açıldı",
+      "words": [
+        "çıkış",
+        "kapısı",
+        "kaç",
+        "kez",
+        "açıldı"
+      ],
+      "stems": [
+        "çıkış",
+        "kapısı",
+        "kaç",
+        "kez",
+        "açıldı"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "eşya kullanım istatistiklerini göster",
+      "words": [
+        "eşya",
+        "kullanım",
+        "istatistiklerini",
+        "göster"
+      ],
+      "stems": [
+        "eşya",
+        "kullanım",
+        "istatistiklerini",
+        "göster"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "runnerlar decoy atıyor mu",
+      "words": [
+        "runnerlar",
+        "decoy",
+        "atıyor",
+        "mu"
+      ],
+      "stems": [
+        "runner",
+        "decoy",
+        "atıyor",
+        "mu"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ROLE",
+        "B-ITEM",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaç tane batarya alınmış maçlarda",
+      "words": [
+        "kaç",
+        "tane",
+        "batarya",
+        "alınmış",
+        "maçlarda"
+      ],
+      "stems": [
+        "kaç",
+        "tane",
+        "batarya",
+        "alınmış",
+        "maçlarda"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "B-ITEM",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "decoy fırlatma sayısı nedir",
+      "words": [
+        "decoy",
+        "fırlatma",
+        "sayısı",
+        "nedir"
+      ],
+      "stems": [
+        "decoy",
+        "fırlatma",
+        "sayısı",
+        "nedir"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ITEM",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "görev ve eşya verilerini özetle",
+      "words": [
+        "görev",
+        "ve",
+        "eşya",
+        "verilerini",
+        "özetle"
+      ],
+      "stems": [
+        "görev",
+        "ve",
+        "eşya",
+        "verilerini",
+        "özetle"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "asansör ve çıkış kapısı istatistikleri",
+      "words": [
+        "asansör",
+        "ve",
+        "çıkış",
+        "kapısı",
+        "istatistikleri"
+      ],
+      "stems": [
+        "asansör",
+        "ve",
+        "çıkış",
+        "kapısı",
+        "istatistikleri"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-OBJECTIVE",
+        "O",
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular eşyaları ne sıklıkla topluyor",
+      "words": [
+        "oyuncular",
+        "eşyaları",
+        "ne",
+        "sıklıkla",
+        "topluyor"
+      ],
+      "stems": [
+        "oyuncular",
+        "eşyaları",
+        "ne",
+        "sıklıkla",
+        "topluyor"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sahte ses kullanım oranı kaç",
+      "words": [
+        "sahte",
+        "ses",
+        "kullanım",
+        "oranı",
+        "kaç"
+      ],
+      "stems": [
+        "sahte",
+        "ses",
+        "kullanım",
+        "oranı",
+        "kaç"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ITEM",
+        "I-ITEM",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunak ve batarya verileri ne durumda",
+      "words": [
+        "sunak",
+        "ve",
+        "batarya",
+        "verileri",
+        "ne",
+        "durumda"
+      ],
+      "stems": [
+        "sunak",
+        "ve",
+        "batarya",
+        "verileri",
+        "ne",
+        "durumda"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-OBJECTIVE",
+        "O",
+        "B-ITEM",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaç defa item pickup yapılmış",
+      "words": [
+        "kaç",
+        "defa",
+        "item",
+        "pickup",
+        "yapılmış"
+      ],
+      "stems": [
+        "kaç",
+        "defa",
+        "item",
+        "pickup",
+        "yapılmış"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "decoy ve batarya istatistikleri",
+      "words": [
+        "decoy",
+        "ve",
+        "batarya",
+        "istatistikleri"
+      ],
+      "stems": [
+        "decoy",
+        "ve",
+        "batarya",
+        "istatistikleri"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ITEM",
+        "O",
+        "B-ITEM",
+        "O"
+      ]
+    },
+    {
+      "text": "runnerlar engellerden çok mu atlıyor vault sayısı kaç",
+      "words": [
+        "runnerlar",
+        "engellerden",
+        "çok",
+        "mu",
+        "atlıyor",
+        "vault",
+        "sayısı",
+        "kaç"
+      ],
+      "stems": [
+        "runner",
+        "engellerden",
+        "çok",
+        "mu",
+        "atlıyor",
+        "vault",
+        "sayısı",
+        "kaç"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ritüel sunak istatistikleri nasıl",
+      "words": [
+        "ritüel",
+        "sunak",
+        "istatistikleri",
+        "nasıl"
+      ],
+      "stems": [
+        "ritüel",
+        "sunak",
+        "istatistikleri",
+        "nasıl"
+      ],
+      "intent": "query_items_objectives",
+      "slots": [
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunak mekaniği sence nasıl çalışıyor",
+      "words": [
+        "sunak",
+        "mekaniği",
+        "sence",
+        "nasıl",
+        "çalışıyor"
+      ],
+      "stems": [
+        "sunak",
+        "mekaniği",
+        "sence",
+        "nasıl",
+        "çalışıyor"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-OBJECTIVE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sunaklar sence kolay mı zor mu",
+      "words": [
+        "sunaklar",
+        "sence",
+        "kolay",
+        "mı",
+        "zor",
+        "mu"
+      ],
+      "stems": [
+        "sunak",
+        "sence",
+        "kolay",
+        "mı",
+        "zor",
+        "mu"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-OBJECTIVE",
         "O",
         "O",
         "O",
@@ -3232,10 +8150,24 @@
     },
     {
       "text": "avcının pounce yeteneği sence nasıl",
+      "words": [
+        "avcının",
+        "pounce",
+        "yeteneği",
+        "sence",
+        "nasıl"
+      ],
+      "stems": [
+        "avcı",
+        "pounce",
+        "yeteneği",
+        "sence",
+        "nasıl"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "B-ROLE",
-        "O",
+        "B-ABILITY",
         "O",
         "O",
         "O"
@@ -3243,9 +8175,21 @@
     },
     {
       "text": "pounce mekaniğini beğendin mi",
+      "words": [
+        "pounce",
+        "mekaniğini",
+        "beğendin",
+        "mi"
+      ],
+      "stems": [
+        "pounce",
+        "mekaniğini",
+        "beğendin",
+        "mi"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
-        "O",
+        "B-ABILITY",
         "O",
         "O",
         "O"
@@ -3253,6 +8197,20 @@
     },
     {
       "text": "oyunun ses mekaniğini nasıl buluyorsun",
+      "words": [
+        "oyunun",
+        "ses",
+        "mekaniğini",
+        "nasıl",
+        "buluyorsun"
+      ],
+      "stems": [
+        "oyunun",
+        "ses",
+        "mekaniğini",
+        "nasıl",
+        "buluyorsun"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "O",
@@ -3264,9 +8222,21 @@
     },
     {
       "text": "ekolokasyon mekaniği sence nasıl",
+      "words": [
+        "ekolokasyon",
+        "mekaniği",
+        "sence",
+        "nasıl"
+      ],
+      "stems": [
+        "ekolokasyon",
+        "mekaniği",
+        "sence",
+        "nasıl"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
-        "O",
+        "B-ABILITY",
         "O",
         "O",
         "O"
@@ -3274,6 +8244,22 @@
     },
     {
       "text": "oyunda ses çıkarmak çok mu riskli",
+      "words": [
+        "oyunda",
+        "ses",
+        "çıkarmak",
+        "çok",
+        "mu",
+        "riskli"
+      ],
+      "stems": [
+        "oyunda",
+        "ses",
+        "çıkarmak",
+        "çok",
+        "mu",
+        "riskli"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "O",
@@ -3286,6 +8272,20 @@
     },
     {
       "text": "oyunun temel dinamikleri nasıl sence",
+      "words": [
+        "oyunun",
+        "temel",
+        "dinamikleri",
+        "nasıl",
+        "sence"
+      ],
+      "stems": [
+        "oyunun",
+        "temel",
+        "dinamikleri",
+        "nasıl",
+        "sence"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "O",
@@ -3297,9 +8297,21 @@
     },
     {
       "text": "minigameler hakkında ne düşünüyorsun",
+      "words": [
+        "minigameler",
+        "hakkında",
+        "ne",
+        "düşünüyorsun"
+      ],
+      "stems": [
+        "minigame",
+        "hakkında",
+        "ne",
+        "düşünüyorsun"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
-        "O",
+        "B-OBJECTIVE",
         "O",
         "O",
         "O"
@@ -3307,6 +8319,20 @@
     },
     {
       "text": "avcının yetenekleri sence eğlenceli mi",
+      "words": [
+        "avcının",
+        "yetenekleri",
+        "sence",
+        "eğlenceli",
+        "mi"
+      ],
+      "stems": [
+        "avcı",
+        "yetenekleri",
+        "sence",
+        "eğlenceli",
+        "mi"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "B-ROLE",
@@ -3318,6 +8344,18 @@
     },
     {
       "text": "kaçanların mekanikleri nasıl olmuş",
+      "words": [
+        "kaçanların",
+        "mekanikleri",
+        "nasıl",
+        "olmuş"
+      ],
+      "stems": [
+        "kaçan",
+        "mekanikleri",
+        "nasıl",
+        "olmuş"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "B-ROLE",
@@ -3328,6 +8366,20 @@
     },
     {
       "text": "mekanikler genel olarak oturmuş mu",
+      "words": [
+        "mekanikler",
+        "genel",
+        "olarak",
+        "oturmuş",
+        "mu"
+      ],
+      "stems": [
+        "mekanikler",
+        "genel",
+        "olarak",
+        "oturmuş",
+        "mu"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "O",
@@ -3339,10 +8391,28 @@
     },
     {
       "text": "ses dalgası sistemi sence iyi çalışıyor mu",
+      "words": [
+        "ses",
+        "dalgası",
+        "sistemi",
+        "sence",
+        "iyi",
+        "çalışıyor",
+        "mu"
+      ],
+      "stems": [
+        "ses",
+        "dalgası",
+        "sis",
+        "sence",
+        "iyi",
+        "çalışıyor",
+        "mu"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
-        "O",
-        "O",
+        "B-ABILITY",
+        "I-ABILITY",
         "O",
         "O",
         "O",
@@ -3352,6 +8422,22 @@
     },
     {
       "text": "avcı sesleri iyi takip edebiliyor mu",
+      "words": [
+        "avcı",
+        "sesleri",
+        "iyi",
+        "takip",
+        "edebiliyor",
+        "mu"
+      ],
+      "stems": [
+        "avcı",
+        "sesleri",
+        "iyi",
+        "takip",
+        "edebiliyor",
+        "mu"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "B-ROLE",
@@ -3364,9 +8450,23 @@
     },
     {
       "text": "sunakları tamamlamak çok mu zor",
+      "words": [
+        "sunakları",
+        "tamamlamak",
+        "çok",
+        "mu",
+        "zor"
+      ],
+      "stems": [
+        "sunak",
+        "tamamlamak",
+        "çok",
+        "mu",
+        "zor"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
-        "O",
+        "B-OBJECTIVE",
         "O",
         "O",
         "O",
@@ -3375,6 +8475,20 @@
     },
     {
       "text": "oyunun oynanış mekaniği nasıl sence",
+      "words": [
+        "oyunun",
+        "oynanış",
+        "mekaniği",
+        "nasıl",
+        "sence"
+      ],
+      "stems": [
+        "oyunun",
+        "oynanış",
+        "mekaniği",
+        "nasıl",
+        "sence"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "O",
@@ -3386,9 +8500,27 @@
     },
     {
       "text": "pounce ile avlamak sence çok mu kolay",
+      "words": [
+        "pounce",
+        "ile",
+        "avlamak",
+        "sence",
+        "çok",
+        "mu",
+        "kolay"
+      ],
+      "stems": [
+        "pounce",
+        "ile",
+        "avlamak",
+        "sence",
+        "çok",
+        "mu",
+        "kolay"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
-        "O",
+        "B-ABILITY",
         "O",
         "O",
         "O",
@@ -3399,8 +8531,50 @@
     },
     {
       "text": "sunak minigamesi eğlenceli mi sence",
+      "words": [
+        "sunak",
+        "minigamesi",
+        "eğlenceli",
+        "mi",
+        "sence"
+      ],
+      "stems": [
+        "sunak",
+        "minigame",
+        "eğlenceli",
+        "mi",
+        "sence"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
+        "B-OBJECTIVE",
+        "B-OBJECTIVE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "ses mekaniği korku hissini artırmış mı",
+      "words": [
+        "ses",
+        "mekaniği",
+        "korku",
+        "hissini",
+        "artırmış",
+        "mı"
+      ],
+      "stems": [
+        "ses",
+        "mekaniği",
+        "korku",
+        "hissini",
+        "artırmış",
+        "mı"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "O",
         "O",
         "O",
         "O",
@@ -3409,11 +8583,195 @@
       ]
     },
     {
-      "text": "ses mekaniği korku hissini artırmış mı",
+      "text": "sonic scream yeteneği sence nasıl olmuş",
+      "words": [
+        "sonic",
+        "scream",
+        "yeteneği",
+        "sence",
+        "nasıl",
+        "olmuş"
+      ],
+      "stems": [
+        "sonic",
+        "scream",
+        "yeteneği",
+        "sence",
+        "nasıl",
+        "olmuş"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ABILITY",
+        "I-ABILITY",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kalp atışı mekaniği gerilimi artırıyor mu",
+      "words": [
+        "kalp",
+        "atışı",
+        "mekaniği",
+        "gerilimi",
+        "artırıyor",
+        "mu"
+      ],
+      "stems": [
+        "kalp",
+        "atışı",
+        "mekaniği",
+        "gerilimi",
+        "artırıyor",
+        "mu"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ABILITY",
+        "I-ABILITY",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "heartbeat sistemi oyuna yakışmış mı",
+      "words": [
+        "heartbeat",
+        "sistemi",
+        "oyuna",
+        "yakışmış",
+        "mı"
+      ],
+      "stems": [
+        "heartbeat",
+        "sis",
+        "oyuna",
+        "yakışmış",
+        "mı"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ABILITY",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "vinç kapısı açılma mekaniği nasıl sence",
+      "words": [
+        "vinç",
+        "kapısı",
+        "açılma",
+        "mekaniği",
+        "nasıl",
+        "sence"
+      ],
+      "stems": [
+        "vinç",
+        "kapısı",
+        "açılma",
+        "mekaniği",
+        "nasıl",
+        "sence"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "decoy mekaniği sence avcıyı kandırabiliyor mu",
+      "words": [
+        "decoy",
+        "mekaniği",
+        "sence",
+        "avcıyı",
+        "kandırabiliyor",
+        "mu"
+      ],
+      "stems": [
+        "decoy",
+        "mekaniği",
+        "sence",
+        "avcı",
+        "kandırabiliyor",
+        "mu"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ITEM",
+        "O",
+        "O",
+        "B-ROLE",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "stamina sistemi kaçanları çok mu kısıtlıyor",
+      "words": [
+        "stamina",
+        "sistemi",
+        "kaçanları",
+        "çok",
+        "mu",
+        "kısıtlıyor"
+      ],
+      "stems": [
+        "stamina",
+        "sis",
+        "kaçan",
+        "çok",
+        "mu",
+        "kısıtlıyor"
+      ],
+      "intent": "game_mechanics_chat",
+      "slots": [
+        "B-ABILITY",
+        "O",
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "mikrofon sesiyle avcının yer bulması nasıl fikir",
+      "words": [
+        "mikrofon",
+        "sesiyle",
+        "avcının",
+        "yer",
+        "bulması",
+        "nasıl",
+        "fikir"
+      ],
+      "stems": [
+        "mikrofon",
+        "sesiyle",
+        "avcı",
+        "yer",
+        "bulması",
+        "nasıl",
+        "fikir"
+      ],
       "intent": "game_mechanics_chat",
       "slots": [
         "O",
         "O",
+        "B-ROLE",
         "O",
         "O",
         "O",
@@ -3422,11 +8780,27 @@
     },
     {
       "text": "kaçanlara sis bombası versek nasıl olur",
+      "words": [
+        "kaçanlara",
+        "sis",
+        "bombası",
+        "versek",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "kaçan",
+        "sis",
+        "bombası",
+        "versek",
+        "nasıl",
+        "olur"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-ITEM",
+        "I-ITEM",
         "O",
         "O",
         "O"
@@ -3434,21 +8808,51 @@
     },
     {
       "text": "avcının hızını düşürsem nasıl olur",
+      "words": [
+        "avcının",
+        "hızını",
+        "düşürsem",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "avcı",
+        "hızını",
+        "düşürülme",
+        "nasıl",
+        "olur"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
         "O",
-        "O",
+        "B-METRIC",
         "O",
         "O"
       ]
     },
     {
       "text": "kaçanlara taş atma mekaniği eklesek mi",
+      "words": [
+        "kaçanlara",
+        "taş",
+        "atma",
+        "mekaniği",
+        "eklesek",
+        "mi"
+      ],
+      "stems": [
+        "kaçan",
+        "taş",
+        "atma",
+        "mekaniği",
+        "eklesek",
+        "mi"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
-        "O",
+        "B-ITEM",
         "O",
         "O",
         "O",
@@ -3457,12 +8861,30 @@
     },
     {
       "text": "haritaya yeni bir kaçış yolu eklemeyi düşünüyorum",
+      "words": [
+        "haritaya",
+        "yeni",
+        "bir",
+        "kaçış",
+        "yolu",
+        "eklemeyi",
+        "düşünüyorum"
+      ],
+      "stems": [
+        "harita",
+        "yeni",
+        "bir",
+        "kaçış",
+        "yolu",
+        "eklemeyi",
+        "düşünüyorum"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "O",
         "O",
         "O",
-        "B-ROLE",
+        "O",
         "O",
         "O",
         "O"
@@ -3470,6 +8892,22 @@
     },
     {
       "text": "kaçanların canını artırsak sence nasıl olur",
+      "words": [
+        "kaçanların",
+        "canını",
+        "artırsak",
+        "sence",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "kaçan",
+        "canını",
+        "artırsak",
+        "sence",
+        "nasıl",
+        "olur"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
@@ -3482,6 +8920,24 @@
     },
     {
       "text": "avcıya yeni bir yetenek eklesek ne önerirsin",
+      "words": [
+        "avcıya",
+        "yeni",
+        "bir",
+        "yetenek",
+        "eklesek",
+        "ne",
+        "önerirsin"
+      ],
+      "stems": [
+        "avcı",
+        "yeni",
+        "bir",
+        "yetenek",
+        "eklesek",
+        "ne",
+        "önerirsin"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
@@ -3495,9 +8951,23 @@
     },
     {
       "text": "sunak sayısını azaltsak mı sence",
+      "words": [
+        "sunak",
+        "sayısını",
+        "azaltsak",
+        "mı",
+        "sence"
+      ],
+      "stems": [
+        "sunak",
+        "sayısını",
+        "azaltsak",
+        "mı",
+        "sence"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
-        "O",
+        "B-OBJECTIVE",
         "O",
         "O",
         "O",
@@ -3506,12 +8976,30 @@
     },
     {
       "text": "kaçanlara geçici bir kalkan versek nasıl olur",
+      "words": [
+        "kaçanlara",
+        "geçici",
+        "bir",
+        "kalkan",
+        "versek",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "kaçan",
+        "geçici",
+        "bir",
+        "kalkan",
+        "versek",
+        "nasıl",
+        "olur"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
         "O",
         "O",
-        "O",
+        "B-ITEM",
         "O",
         "O",
         "O"
@@ -3519,6 +9007,22 @@
     },
     {
       "text": "haritayı biraz daha aydınlatsam mı sence",
+      "words": [
+        "haritayı",
+        "biraz",
+        "daha",
+        "aydınlatsam",
+        "mı",
+        "sence"
+      ],
+      "stems": [
+        "harita",
+        "biraz",
+        "daha",
+        "aydınlatsam",
+        "mı",
+        "sence"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "O",
@@ -3531,6 +9035,20 @@
     },
     {
       "text": "kaçanların koşu hızını artırmayı düşünüyorum",
+      "words": [
+        "kaçanların",
+        "koşu",
+        "hızını",
+        "artırmayı",
+        "düşünüyorum"
+      ],
+      "stems": [
+        "kaçan",
+        "koşu",
+        "hızını",
+        "artırmayı",
+        "düşünüyorum"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
@@ -3542,10 +9060,26 @@
     },
     {
       "text": "avcıya tuzak kurma mekaniği eklesek mi",
+      "words": [
+        "avcıya",
+        "tuzak",
+        "kurma",
+        "mekaniği",
+        "eklesek",
+        "mi"
+      ],
+      "stems": [
+        "avcı",
+        "tuzak",
+        "kurma",
+        "mekaniği",
+        "eklesek",
+        "mi"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
-        "O",
+        "B-ITEM",
         "O",
         "O",
         "O",
@@ -3554,6 +9088,26 @@
     },
     {
       "text": "oyuna yeni bir eşya eklemek istiyorum ne dersin",
+      "words": [
+        "oyuna",
+        "yeni",
+        "bir",
+        "eşya",
+        "eklemek",
+        "istiyorum",
+        "ne",
+        "dersin"
+      ],
+      "stems": [
+        "oyuna",
+        "yeni",
+        "bir",
+        "eşya",
+        "eklemek",
+        "istiyorum",
+        "ne",
+        "dersin"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "O",
@@ -3568,11 +9122,27 @@
     },
     {
       "text": "kaçanlara flaş bombası koysak nasıl olur",
+      "words": [
+        "kaçanlara",
+        "flaş",
+        "bombası",
+        "koysak",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "kaçan",
+        "flaş",
+        "bombası",
+        "koysak",
+        "nasıl",
+        "olur"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
-        "O",
-        "O",
+        "B-ITEM",
+        "I-ITEM",
         "O",
         "O",
         "O"
@@ -3580,6 +9150,20 @@
     },
     {
       "text": "avcının görüşünü biraz kısıtlasak mı",
+      "words": [
+        "avcının",
+        "görüşünü",
+        "biraz",
+        "kısıtlasak",
+        "mı"
+      ],
+      "stems": [
+        "avcı",
+        "görüşünü",
+        "biraz",
+        "kısıtlasak",
+        "mı"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
@@ -3591,6 +9175,22 @@
     },
     {
       "text": "oyuna gizlenme dolapları eklesek nasıl olur",
+      "words": [
+        "oyuna",
+        "gizlenme",
+        "dolapları",
+        "eklesek",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "oyuna",
+        "gizlenme",
+        "dolapları",
+        "eklesek",
+        "nasıl",
+        "olur"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "O",
@@ -3603,6 +9203,22 @@
     },
     {
       "text": "haritaya kestirme tüneller koysak mı sence",
+      "words": [
+        "haritaya",
+        "kestirme",
+        "tüneller",
+        "koysak",
+        "mı",
+        "sence"
+      ],
+      "stems": [
+        "harita",
+        "kestirme",
+        "tüneller",
+        "koysak",
+        "mı",
+        "sence"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "O",
@@ -3615,6 +9231,26 @@
     },
     {
       "text": "yeni bir yetenek fikri var aklımda ne dersin",
+      "words": [
+        "yeni",
+        "bir",
+        "yetenek",
+        "fikri",
+        "var",
+        "aklımda",
+        "ne",
+        "dersin"
+      ],
+      "stems": [
+        "yeni",
+        "bir",
+        "yetenek",
+        "fikri",
+        "var",
+        "aklımda",
+        "ne",
+        "dersin"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "O",
@@ -3629,6 +9265,22 @@
     },
     {
       "text": "kaçanlara iz kaybetme eşyası verelim mi",
+      "words": [
+        "kaçanlara",
+        "iz",
+        "kaybetme",
+        "eşyası",
+        "verelim",
+        "mi"
+      ],
+      "stems": [
+        "kaçan",
+        "iz",
+        "kaybetme",
+        "eşyası",
+        "verelim",
+        "mi"
+      ],
       "intent": "design_ideas_chat",
       "slots": [
         "B-ROLE",
@@ -3640,7 +9292,210 @@
       ]
     },
     {
+      "text": "kaçanlar maça bir decoy ile başlasa nasıl olur",
+      "words": [
+        "kaçanlar",
+        "maça",
+        "bir",
+        "decoy",
+        "ile",
+        "başlasa",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "kaçan",
+        "maça",
+        "bir",
+        "decoy",
+        "ile",
+        "başlasa",
+        "nasıl",
+        "olur"
+      ],
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "B-ITEM",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "batarya sayısını azaltıp süreyi kısaltsak mı",
+      "words": [
+        "batarya",
+        "sayısını",
+        "azaltıp",
+        "süreyi",
+        "kısaltsak",
+        "mı"
+      ],
+      "stems": [
+        "batarya",
+        "sayısını",
+        "azaltıp",
+        "süre",
+        "kısaltsak",
+        "mı"
+      ],
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ITEM",
+        "O",
+        "O",
+        "B-METRIC",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sonic scream bekleme süresini uzatsam nasıl olur",
+      "words": [
+        "sonic",
+        "scream",
+        "bekleme",
+        "süresini",
+        "uzatsam",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "sonic",
+        "scream",
+        "bekleme",
+        "süre",
+        "uzatsam",
+        "nasıl",
+        "olur"
+      ],
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ABILITY",
+        "I-ABILITY",
+        "O",
+        "B-METRIC",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "pounce ıskalayınca avcı sersemlese nasıl olur",
+      "words": [
+        "pounce",
+        "ıskalayınca",
+        "avcı",
+        "sersemlese",
+        "nasıl",
+        "olur"
+      ],
+      "stems": [
+        "pounce",
+        "ıskalayınca",
+        "avcı",
+        "sersemlese",
+        "nasıl",
+        "olur"
+      ],
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-ABILITY",
+        "O",
+        "B-ROLE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "vinç kapısı yanına ikinci bir çıkış kapısı eklesek mi",
+      "words": [
+        "vinç",
+        "kapısı",
+        "yanına",
+        "ikinci",
+        "bir",
+        "çıkış",
+        "kapısı",
+        "eklesek",
+        "mi"
+      ],
+      "stems": [
+        "vinç",
+        "kapısı",
+        "yanına",
+        "ikinci",
+        "bir",
+        "çıkış",
+        "kapısı",
+        "eklesek",
+        "mi"
+      ],
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O",
+        "O",
+        "O",
+        "B-OBJECTIVE",
+        "I-OBJECTIVE",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "asansör kaçışını daha hızlı yapsak ne dersin",
+      "words": [
+        "asansör",
+        "kaçışını",
+        "daha",
+        "hızlı",
+        "yapsak",
+        "ne",
+        "dersin"
+      ],
+      "stems": [
+        "asansör",
+        "kaçışını",
+        "daha",
+        "hızlı",
+        "yapsak",
+        "ne",
+        "dersin"
+      ],
+      "intent": "design_ideas_chat",
+      "slots": [
+        "B-OBJECTIVE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
       "text": "sence bu oyun tutar mı",
+      "words": [
+        "sence",
+        "bu",
+        "oyun",
+        "tutar",
+        "mı"
+      ],
+      "stems": [
+        "sence",
+        "bu",
+        "oyun",
+        "tutar",
+        "mı"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3652,6 +9507,18 @@
     },
     {
       "text": "oyun sence korkutucu mu",
+      "words": [
+        "oyun",
+        "sence",
+        "korkutucu",
+        "mu"
+      ],
+      "stems": [
+        "oyun",
+        "sence",
+        "korkutucu",
+        "mu"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3662,6 +9529,22 @@
     },
     {
       "text": "oyun çok mu zor oldu ya",
+      "words": [
+        "oyun",
+        "çok",
+        "mu",
+        "zor",
+        "oldu",
+        "ya"
+      ],
+      "stems": [
+        "oyun",
+        "çok",
+        "mu",
+        "zor",
+        "oldu",
+        "ya"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3674,6 +9557,20 @@
     },
     {
       "text": "sence en zevkli rol hangisi",
+      "words": [
+        "sence",
+        "en",
+        "zevkli",
+        "rol",
+        "hangisi"
+      ],
+      "stems": [
+        "sence",
+        "en",
+        "zevkli",
+        "rol",
+        "hangisi"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3685,6 +9582,22 @@
     },
     {
       "text": "oyunu yaparken çok uğraştım sence nasıl",
+      "words": [
+        "oyunu",
+        "yaparken",
+        "çok",
+        "uğraştım",
+        "sence",
+        "nasıl"
+      ],
+      "stems": [
+        "oyunu",
+        "yaparken",
+        "çok",
+        "uğraştım",
+        "sence",
+        "nasıl"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3697,6 +9610,18 @@
     },
     {
       "text": "oyuncular sence eğleniyor mudur",
+      "words": [
+        "oyuncular",
+        "sence",
+        "eğleniyor",
+        "mudur"
+      ],
+      "stems": [
+        "oyuncular",
+        "sence",
+        "eğleniyor",
+        "mudur"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3707,6 +9632,20 @@
     },
     {
       "text": "bu projeyi hocaya nasıl sunacağız",
+      "words": [
+        "bu",
+        "projeyi",
+        "hocaya",
+        "nasıl",
+        "sunacağız"
+      ],
+      "stems": [
+        "bu",
+        "projeyi",
+        "hocaya",
+        "nasıl",
+        "sunacağız"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3718,6 +9657,18 @@
     },
     {
       "text": "proje sence nasıl gidiyor",
+      "words": [
+        "proje",
+        "sence",
+        "nasıl",
+        "gidiyor"
+      ],
+      "stems": [
+        "proje",
+        "sence",
+        "nasıl",
+        "gidiyor"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3728,6 +9679,20 @@
     },
     {
       "text": "oyunun atmosferi sence nasıl olmuş",
+      "words": [
+        "oyunun",
+        "atmosferi",
+        "sence",
+        "nasıl",
+        "olmuş"
+      ],
+      "stems": [
+        "oyunun",
+        "atmosferi",
+        "sence",
+        "nasıl",
+        "olmuş"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3739,6 +9704,20 @@
     },
     {
       "text": "sence oyun potansiyel taşıyor mu",
+      "words": [
+        "sence",
+        "oyun",
+        "potansiyel",
+        "taşıyor",
+        "mu"
+      ],
+      "stems": [
+        "sence",
+        "oyun",
+        "potansiyel",
+        "taşıyor",
+        "mu"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3750,6 +9729,24 @@
     },
     {
       "text": "bu asimetrik korku oyunu sence sarar mı",
+      "words": [
+        "bu",
+        "asimetrik",
+        "korku",
+        "oyunu",
+        "sence",
+        "sarar",
+        "mı"
+      ],
+      "stems": [
+        "bu",
+        "asimetrik",
+        "korku",
+        "oyunu",
+        "sence",
+        "sarar",
+        "mı"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3763,6 +9760,22 @@
     },
     {
       "text": "oyunu steamde yayınlasak ilgi görür mü",
+      "words": [
+        "oyunu",
+        "steamde",
+        "yayınlasak",
+        "ilgi",
+        "görür",
+        "mü"
+      ],
+      "stems": [
+        "oyunu",
+        "steamde",
+        "yayınlasak",
+        "ilgi",
+        "görür",
+        "mü"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3775,6 +9788,22 @@
     },
     {
       "text": "oyunu geliştirirken çok yoruldum ne diyosun",
+      "words": [
+        "oyunu",
+        "geliştirirken",
+        "çok",
+        "yoruldum",
+        "ne",
+        "diyosun"
+      ],
+      "stems": [
+        "oyunu",
+        "geliştirirken",
+        "çok",
+        "yoruldum",
+        "ne",
+        "diyosun"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3787,6 +9816,24 @@
     },
     {
       "text": "sence ortaya güzel bir iş çıktı mı",
+      "words": [
+        "sence",
+        "ortaya",
+        "güzel",
+        "bir",
+        "iş",
+        "çıktı",
+        "mı"
+      ],
+      "stems": [
+        "sence",
+        "ortaya",
+        "güzel",
+        "bir",
+        "iş",
+        "çıktı",
+        "mı"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3800,6 +9847,22 @@
     },
     {
       "text": "oyun hakkında ne düşünüyorsun genel olarak",
+      "words": [
+        "oyun",
+        "hakkında",
+        "ne",
+        "düşünüyorsun",
+        "genel",
+        "olarak"
+      ],
+      "stems": [
+        "oyun",
+        "hakkında",
+        "ne",
+        "düşünüyorsun",
+        "genel",
+        "olarak"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3812,6 +9875,18 @@
     },
     {
       "text": "projenin gidişatı sence nasıl",
+      "words": [
+        "projenin",
+        "gidişatı",
+        "sence",
+        "nasıl"
+      ],
+      "stems": [
+        "projenin",
+        "gidişatı",
+        "sence",
+        "nasıl"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3822,6 +9897,22 @@
     },
     {
       "text": "bu oyun sence başarılı olur mu",
+      "words": [
+        "bu",
+        "oyun",
+        "sence",
+        "başarılı",
+        "olur",
+        "mu"
+      ],
+      "stems": [
+        "bu",
+        "oyun",
+        "sence",
+        "başarılı",
+        "olur",
+        "mu"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3834,6 +9925,18 @@
     },
     {
       "text": "sence doğru yolda mıyız",
+      "words": [
+        "sence",
+        "doğru",
+        "yolda",
+        "mıyız"
+      ],
+      "stems": [
+        "sence",
+        "doğru",
+        "yolda",
+        "mıyız"
+      ],
       "intent": "game_dev_chitchat",
       "slots": [
         "O",
@@ -3843,7 +9946,133 @@
       ]
     },
     {
+      "text": "sunumda hocaya neleri öne çıkaralım",
+      "words": [
+        "sunumda",
+        "hocaya",
+        "neleri",
+        "öne",
+        "çıkaralım"
+      ],
+      "stems": [
+        "sunumda",
+        "hocaya",
+        "neleri",
+        "öne",
+        "çıkaralım"
+      ],
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "bağımsız geliştirici olarak güzel iş çıkardık mı",
+      "words": [
+        "bağımsız",
+        "geliştirici",
+        "olarak",
+        "güzel",
+        "iş",
+        "çıkardık",
+        "mı"
+      ],
+      "stems": [
+        "bağımsız",
+        "geliştirici",
+        "olarak",
+        "güzel",
+        "iş",
+        "çıkardık",
+        "mı"
+      ],
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "echophobia genel olarak nasıl bir oyun oldu",
+      "words": [
+        "echophobia",
+        "genel",
+        "olarak",
+        "nasıl",
+        "bir",
+        "oyun",
+        "oldu"
+      ],
+      "stems": [
+        "echophobia",
+        "genel",
+        "olarak",
+        "nasıl",
+        "bir",
+        "oyun",
+        "oldu"
+      ],
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "sence oyuncular oyunu beğenir mi",
+      "words": [
+        "sence",
+        "oyuncular",
+        "oyunu",
+        "beğenir",
+        "mi"
+      ],
+      "stems": [
+        "sence",
+        "oyuncular",
+        "oyunu",
+        "beğenir",
+        "mi"
+      ],
+      "intent": "game_dev_chitchat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
       "text": "bence kaçanlar çok panik yapıyor",
+      "words": [
+        "bence",
+        "kaçanlar",
+        "çok",
+        "panik",
+        "yapıyor"
+      ],
+      "stems": [
+        "bence",
+        "kaçan",
+        "çok",
+        "panik",
+        "yapıyor"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "O",
@@ -3855,6 +10084,18 @@
     },
     {
       "text": "avcı oynayanlar çok acımasız",
+      "words": [
+        "avcı",
+        "oynayanlar",
+        "çok",
+        "acımasız"
+      ],
+      "stems": [
+        "avcı",
+        "oynayanlar",
+        "çok",
+        "acımasız"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "B-ROLE",
@@ -3865,6 +10106,24 @@
     },
     {
       "text": "oyuncular birbirine hiç yardım etmiyor sence neden",
+      "words": [
+        "oyuncular",
+        "birbirine",
+        "hiç",
+        "yardım",
+        "etmiyor",
+        "sence",
+        "neden"
+      ],
+      "stems": [
+        "oyuncular",
+        "birbirine",
+        "hiç",
+        "yardım",
+        "etmiyor",
+        "sence",
+        "neden"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "O",
@@ -3878,16 +10137,46 @@
     },
     {
       "text": "kaçanlar sunakları bırakıp kaçıyor",
+      "words": [
+        "kaçanlar",
+        "sunakları",
+        "bırakıp",
+        "kaçıyor"
+      ],
+      "stems": [
+        "kaçan",
+        "sunak",
+        "bırakıp",
+        "kaçıyor"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "B-ROLE",
-        "O",
+        "B-OBJECTIVE",
         "O",
         "O"
       ]
     },
     {
       "text": "bence insanlar avcı oynamayı daha çok seviyor",
+      "words": [
+        "bence",
+        "insanlar",
+        "avcı",
+        "oynamayı",
+        "daha",
+        "çok",
+        "seviyor"
+      ],
+      "stems": [
+        "bence",
+        "insanlar",
+        "avcı",
+        "oynamayı",
+        "daha",
+        "çok",
+        "seviyor"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "O",
@@ -3901,6 +10190,20 @@
     },
     {
       "text": "kaçan tarafında oynamak çok stresli",
+      "words": [
+        "kaçan",
+        "tarafında",
+        "oynamak",
+        "çok",
+        "stresli"
+      ],
+      "stems": [
+        "kaçan",
+        "tarafında",
+        "oynamak",
+        "çok",
+        "stresli"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "B-ROLE",
@@ -3912,6 +10215,20 @@
     },
     {
       "text": "oyuncular oyunu çözebilmiş mi sence",
+      "words": [
+        "oyuncular",
+        "oyunu",
+        "çözebilmiş",
+        "mi",
+        "sence"
+      ],
+      "stems": [
+        "oyuncular",
+        "oyunu",
+        "çözebilmiş",
+        "mi",
+        "sence"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "O",
@@ -3923,6 +10240,22 @@
     },
     {
       "text": "kaçanlar neden bu kadar çabuk ölüyor",
+      "words": [
+        "kaçanlar",
+        "neden",
+        "bu",
+        "kadar",
+        "çabuk",
+        "ölüyor"
+      ],
+      "stems": [
+        "kaçan",
+        "neden",
+        "bu",
+        "kadar",
+        "çabuk",
+        "ölüyor"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "B-ROLE",
@@ -3935,6 +10268,22 @@
     },
     {
       "text": "avcıyı durdurmanın bir yolu yok mu",
+      "words": [
+        "avcıyı",
+        "durdurmanın",
+        "bir",
+        "yolu",
+        "yok",
+        "mu"
+      ],
+      "stems": [
+        "avcı",
+        "durdurmanın",
+        "bir",
+        "yolu",
+        "yok",
+        "mu"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "B-ROLE",
@@ -3947,6 +10296,20 @@
     },
     {
       "text": "oyuncular taktik yapabiliyor mu sence",
+      "words": [
+        "oyuncular",
+        "taktik",
+        "yapabiliyor",
+        "mu",
+        "sence"
+      ],
+      "stems": [
+        "oyuncular",
+        "taktik",
+        "yapabiliyor",
+        "mu",
+        "sence"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "O",
@@ -3958,6 +10321,20 @@
     },
     {
       "text": "millet oyunu anlamış mı sence",
+      "words": [
+        "millet",
+        "oyunu",
+        "anlamış",
+        "mı",
+        "sence"
+      ],
+      "stems": [
+        "millet",
+        "oyunu",
+        "anlamış",
+        "mı",
+        "sence"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "O",
@@ -3969,6 +10346,20 @@
     },
     {
       "text": "kaçanlar neden hemen yere seriliyor",
+      "words": [
+        "kaçanlar",
+        "neden",
+        "hemen",
+        "yere",
+        "seriliyor"
+      ],
+      "stems": [
+        "kaçan",
+        "neden",
+        "hemen",
+        "yere",
+        "seriliyor"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "B-ROLE",
@@ -3980,9 +10371,219 @@
     },
     {
       "text": "avcıdan kaçmak imkansız gibi oynuyorlar",
+      "words": [
+        "avcıdan",
+        "kaçmak",
+        "imkansız",
+        "gibi",
+        "oynuyorlar"
+      ],
+      "stems": [
+        "avcı",
+        "kaçmak",
+        "imkansız",
+        "gibi",
+        "oynuyorlar"
+      ],
       "intent": "player_behavior_chat",
       "slots": [
         "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kalp atışı duyunca oyuncular panikleyip hata yapıyor",
+      "words": [
+        "kalp",
+        "atışı",
+        "duyunca",
+        "oyuncular",
+        "panikleyip",
+        "hata",
+        "yapıyor"
+      ],
+      "stems": [
+        "kalp",
+        "atışı",
+        "duyunca",
+        "oyuncular",
+        "panikleyip",
+        "hata",
+        "yapıyor"
+      ],
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ABILITY",
+        "I-ABILITY",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "kaçanlar decoy atmak yerine düz koşuyor neden",
+      "words": [
+        "kaçanlar",
+        "decoy",
+        "atmak",
+        "yerine",
+        "düz",
+        "koşuyor",
+        "neden"
+      ],
+      "stems": [
+        "kaçan",
+        "decoy",
+        "atmak",
+        "yerine",
+        "düz",
+        "koşuyor",
+        "neden"
+      ],
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "B-ITEM",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "avcılar genelde sunak başlarında mı bekliyor",
+      "words": [
+        "avcılar",
+        "genelde",
+        "sunak",
+        "başlarında",
+        "mı",
+        "bekliyor"
+      ],
+      "stems": [
+        "avcı",
+        "genelde",
+        "sunak",
+        "başlarında",
+        "mı",
+        "bekliyor"
+      ],
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "B-OBJECTIVE",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "oyuncular mikrofondan bağırınca hemen yakalanıyor",
+      "words": [
+        "oyuncular",
+        "mikrofondan",
+        "bağırınca",
+        "hemen",
+        "yakalanıyor"
+      ],
+      "stems": [
+        "oyuncular",
+        "mikrofondan",
+        "bağırınca",
+        "hemen",
+        "yakalanıyor"
+      ],
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "takım oyunu neden zayıf kalıyor sence",
+      "words": [
+        "takım",
+        "oyunu",
+        "neden",
+        "zayıf",
+        "kalıyor",
+        "sence"
+      ],
+      "stems": [
+        "takım",
+        "oyunu",
+        "neden",
+        "zayıf",
+        "kalıyor",
+        "sence"
+      ],
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "runner oynayanlar çabuk pes ediyor gibi",
+      "words": [
+        "runner",
+        "oynayanlar",
+        "çabuk",
+        "pes",
+        "ediyor",
+        "gibi"
+      ],
+      "stems": [
+        "runner",
+        "oynayanlar",
+        "çabuk",
+        "pes",
+        "ediyor",
+        "gibi"
+      ],
+      "intent": "player_behavior_chat",
+      "slots": [
+        "B-ROLE",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    },
+    {
+      "text": "insanlar korkudan saklanmak yerine koşuyor",
+      "words": [
+        "insanlar",
+        "korkudan",
+        "saklanmak",
+        "yerine",
+        "koşuyor"
+      ],
+      "stems": [
+        "insanlar",
+        "korkudan",
+        "saklanmak",
+        "yerine",
+        "koşuyor"
+      ],
+      "intent": "player_behavior_chat",
+      "slots": [
+        "O",
         "O",
         "O",
         "O",
