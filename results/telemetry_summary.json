@@ -1,0 +1,102 @@
+{
+  "total_raw_files": 154,
+  "total_matches": 102,
+  "hunter_wins": 80,
+  "runner_wins": 22,
+  "hunter_win_rate": 78.4,
+  "runner_win_rate": 21.6,
+  "avg_duration_min": 4.12,
+  "median_duration_min": 4.24,
+  "hunter_win_avg_dur_min": 4.0,
+  "runner_win_avg_dur_min": 4.53,
+  "downed_events": 263,
+  "avg_downed_per_match": 2.58,
+  "rescues": 102,
+  "avg_rescues_per_match": 1.0,
+  "rescue_starts": 83,
+  "rescue_completes": 42,
+  "rescue_completion_rate": 50.6,
+  "maps_data": {
+    "Construction": {
+      "total": 102,
+      "hunter_wins": 80,
+      "runner_wins": 22
+    }
+  },
+  "items_objectives": {
+    "decoy_pickups": 95,
+    "decoy_throws": 90,
+    "battery_pickups": 147,
+    "battery_drops": 33,
+    "vault_count": 118,
+    "minigame_starts": 120,
+    "minigame_completes": 97,
+    "minigame_step_success": 296,
+    "minigame_step_fail": 194,
+    "minigame_step_accuracy": 60.4,
+    "minigame_completion_rate": 80.8
+  },
+  "early_game": {
+    "avg_first_downed_sec": 100.2,
+    "early_downed_match_count": 21,
+    "early_downed_hunter_wr": 81.0,
+    "late_or_no_downed_match_count": 81,
+    "late_or_no_downed_hunter_wr": 77.8,
+    "with_altar_match_count": 42,
+    "with_altar_runner_wr": 26.2,
+    "no_altar_runner_wr": 18.3,
+    "rf_cv_accuracy": 84.4,
+    "feature_importances": {
+      "Toplam Düşürülme": 37.1,
+      "Maç Süresi (sn)": 19.9,
+      "İlk Düşürülme Süresi (sn)": 14.4,
+      "Sunak Teslimi": 9.7,
+      "Batarya Toplama": 7.2,
+      "Decoy Fırlatma": 4.5,
+      "Kurtarma Sayısı": 4.0,
+      "Vault (Atlama)": 3.4
+    }
+  },
+  "hotspots_summary": [
+    {
+      "cluster_id": 3,
+      "zone_label": "Güney-Doğu (Zemin Kat)",
+      "center_x": -31.6,
+      "center_y": 0.6,
+      "center_z": 19.9,
+      "count": 81,
+      "share_pct": 30.8,
+      "rank": 1
+    },
+    {
+      "cluster_id": 2,
+      "zone_label": "Kuzey-Batı (Zemin Kat)",
+      "center_x": -73.2,
+      "center_y": 1.4,
+      "center_z": 41.8,
+      "count": 72,
+      "share_pct": 27.4,
+      "rank": 2
+    },
+    {
+      "cluster_id": 1,
+      "zone_label": "Güney-Batı (Zemin Kat)",
+      "center_x": -64.4,
+      "center_y": -0.4,
+      "center_z": 16.3,
+      "count": 67,
+      "share_pct": 25.5,
+      "rank": 3
+    },
+    {
+      "cluster_id": 4,
+      "zone_label": "Kuzey-Doğu (Alt Kat / Bodrum)",
+      "center_x": -39.2,
+      "center_y": -1.1,
+      "center_z": 53.9,
+      "count": 43,
+      "share_pct": 16.3,
+      "rank": 4
+    }
+  ]
+}
