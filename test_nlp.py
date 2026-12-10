@@ -1,59 +1,39 @@
-import os
+"""
+Echophobia AI Copilot v3 — Uçtan Uca Boru Hattı Testi (Hybrid NLU + RAG + Telemetry)
+"""
+
 from chat import EchophobiaChatbot
 
+
 def run_tests():
-    bot = EchophobiaChatbot()
-    
+    bot = EchophobiaChatbot(auto_sync=False)
+
     test_queries = [
-        # Günlük / Doğal Selamlaşma & Vedalaşma
-        "selam naber",
-        "eyvallah görüşürüz",
-        
-        # Günlük / Devrik Kazanma Oranı Soruları
-        "kim kazanıyor genelde",
-        "bizim kaçanlar hiç kazanabilmiş mi ya",
-        "avcı tarafı kaç maç aldı",
-        "avcı mı çok kazanıyor runner mı",
-        "galibiyet dağılımı nasıl",
-        
-        # Günlük / Doğal Süre Soruları
-        "oyunlar ne kadar sürüyor",
-        "millet oyunda kaç dakika dayanıyor",
-        "kaç dakikada bitiyor bu oyunlar",
-        "ortalama maç süresi kaç dk",
-        
-        # Günlük / Argo Düşürme & Kurtarma Soruları
-        "avcı milleti biçmiş mi çok mu düşürmüş",
-        "kaç kişi nakavt oldu",
-        "arkadaşını yerden kaldıran oldu mu hiç",
-        "birbirlerini kurtarabiliyorlar mı",
-        
-        # Oyun Tasarımı & Dengeleme Soruları
-        "bizim çocuklar çok mu eziliyor ne diyosun",
-        "canavar tek atıyor nerf şart mı",
-        "kaçanları güçlendirmeli miyiz sence",
-        "oyun çok mu tek taraflı",
-        "durum vahim mi bi rapor dök",
-        
-        # Harita Soruları
-        "construction haritasında durum nasıl",
-        
-        # Alakasız / Belirsiz Cümle (Fallback testi)
-        "akşama ne yemek yiyelim sence"
+        "bizim avcılar son oyunlarda yüzde kaç galip gelmiş",
+        "kaçanlar haritada en çok nerede ölüyor ölüm bölgesi neresi",
+        "oyuncular decoy ve batarya kullanıyor mu sunak minigamesi nasıl",
+        "construction haritasında avcının pounce ve sonic scream yeteneği çok mu güçlü",
+        "yerdeki arkadaşını kurtarma girişimleri başarılı oluyor mu",
+        "kaçanlara sis bombası ya da kalkan eklesek nasıl olur",
+        "bence kaçanlar kalp atışı sesini duyunca aşırı panikliyor",
+        "akşama ne yemek yiyelim sence",
     ]
-    
-    print("\n" + "="*70)
-    print("      ECHOPHOBIA AI COPILOT - DOĞAL DİL ANLAMA DEĞERLENDİRMESİ")
-    print("="*70)
-    
+
+    print("=" * 78)
+    print("  ECHOPHOBIA AI COPILOT v3 — HİBRİT NLU + RAG + TELEMETRİ TEST RAPORU")
+    print("=" * 78)
+
     for q in test_queries:
-        intent, conf, slots = bot.predict(q)
-        response = bot.respond(q)
-        # Sadece ilk 2 satırını özet olarak gösterelim
-        first_line = response.strip().split("\n")[0]
-        print(f"\n[Soru] : '{q}'")
-        print(f"[Niyet]: {intent} (Güven: %{conf*100:.1f}) | Slotlar: {slots}")
-        print(f"[Yanıt]: {first_line}")
+        ans, trace = bot.respond_with_trace(q)
+        nlu = trace["nlu"]
+        first_line = ans.strip().split("\n")[0]
+        print(f"\n[Soru]      : {q}")
+        print(f"[NLU]       : {nlu['intent']} (Güven: %{nlu['confidence']*100:.1f} | Semantik Sim: {nlu['semantic_sim']})")
+        print(f"[Slotlar]   : {nlu['entities']}")
+        print(f"[RAG Top-2] : {[(c['title'][:36], c['score']) for c in trace['rag_chunks'][:2]]}")
+        print(f"[Motor]     : {trace['engine']}")
+        print(f"[Yanıt]     : {first_line}")
+
 
 if __name__ == "__main__":
     run_tests()

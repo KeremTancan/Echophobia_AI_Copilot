@@ -324,7 +324,19 @@ def get_telemetry_stats(auto_sync=True):
     maps_data = {}
     match_rows = []
 
+    runner_logged_matches = 0
+    hunter_only_matches = 0
+    matches_with_bat_pickup = 0
+    matches_with_altar_deliv = 0
+    matches_5_of_5_logged = 0
+    altar_dist = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+
     for m in unique_matches:
+        has_runner_log = any("runner" in str(p).lower() for p in m.get("players", []))
+        if has_runner_log:
+            runner_logged_matches += 1
+        else:
+            hunter_only_matches += 1
         dur = m["dur"]
         durations.append(dur)
         res = str(m.get("res", "")).lower()
@@ -402,6 +414,16 @@ def get_telemetry_stats(auto_sync=True):
             elif ev_name == "MinigameStepFail":
                 minigame_step_fail += 1
 
+        if has_runner_log:
+            if m_bat_p >= 1:
+                matches_with_bat_pickup += 1
+            if m_altars >= 1:
+                matches_with_altar_deliv += 1
+            capped_alt = min(m_altars, 5)
+            altar_dist[capped_alt] = altar_dist.get(capped_alt, 0) + 1
+        if m_altars >= 5:
+            matches_5_of_5_logged += 1
+
         match_rows.append({
             "dur": dur,
             "hunter_win": h_win_flag,
@@ -450,10 +472,21 @@ def get_telemetry_stats(auto_sync=True):
         "rescue_completion_rate": round(rescue_comp_rate, 1),
         "maps_data": maps_data,
         "items_objectives": {
+            "required_batteries_for_escape": 5,
+            "runner_logged_matches": runner_logged_matches,
+            "hunter_only_matches": hunter_only_matches,
             "decoy_pickups": decoy_pickups,
             "decoy_throws": decoy_throws,
             "battery_pickups": battery_pickups,
             "battery_drops": battery_drops,
+            "battery_to_altar_conversion_pct": round((minigame_completes / battery_pickups) * 100.0, 1) if battery_pickups else 0.0,
+            "matches_with_battery_pickup": matches_with_bat_pickup,
+            "matches_with_battery_pickup_pct": round((matches_with_bat_pickup / runner_logged_matches) * 100.0, 1) if runner_logged_matches else 0.0,
+            "matches_with_altar_delivery": matches_with_altar_deliv,
+            "matches_with_altar_delivery_pct": round((matches_with_altar_deliv / runner_logged_matches) * 100.0, 1) if runner_logged_matches else 0.0,
+            "matches_5_of_5_logged": matches_5_of_5_logged,
+            "matches_5_of_5_logged_pct": round((matches_5_of_5_logged / runner_logged_matches) * 100.0, 1) if runner_logged_matches else 0.0,
+            "altar_delivery_distribution": altar_dist,
             "vault_count": vaults,
             "minigame_starts": minigame_starts,
             "minigame_completes": minigame_completes,
