@@ -1,0 +1,15 @@
+.git/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+venv/
+env/
+Literature Reseach/
+results/
+checkpoint_representation.pkl
+cloud_cache.json
+test_api.py
+test_nlp.py
+benchmark_models.py
+telemetry_analytics.py

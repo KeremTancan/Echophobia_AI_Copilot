@@ -6,3 +6,4 @@ env/
 .idea/
 .vscode/
 cloud_cache.json
+checkpoint_representation.pkl

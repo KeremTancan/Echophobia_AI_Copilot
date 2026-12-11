@@ -170,11 +170,14 @@ def create_server(host="0.0.0.0", port=8000, auto_sync=True, llm_model=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Echophobia AI Copilot Yerel REST API Sunucusu")
+    default_port = int(os.environ.get("PORT", "8000"))
+    default_model = os.environ.get("OLLAMA_MODEL") or None
+
+    parser = argparse.ArgumentParser(description="Echophobia AI Copilot Yerel & Bulut REST API Sunucusu")
     parser.add_argument("--host", default="0.0.0.0", help="Dinlenecek IP (varsayılan: 0.0.0.0)")
-    parser.add_argument("--port", type=int, default=8000, help="Port numarası (varsayılan: 8000)")
+    parser.add_argument("--port", type=int, default=default_port, help="Port numarası (varsayılan: PORT env veya 8000)")
     parser.add_argument("--no-sync", action="store_true", help="Başlangıçta Google Drive senkronizasyonunu atla")
-    parser.add_argument("--model", default=None, help="Belirli Ollama modeli (örn. qwen2.5:7b)")
+    parser.add_argument("--model", default=default_model, help="Belirli Ollama modeli (örn. qwen2.5:7b veya qwen2.5:3b)")
     args = parser.parse_args()
 
     print("=" * 70)
