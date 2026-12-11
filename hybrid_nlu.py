@@ -14,7 +14,6 @@ mimarinin ensemble (birleşik) karar mekanizmasını çalıştırır:
 """
 
 import os
-import json
 import torch
 from model import TransformerJointNLU
 from bpe_tokenizer import SimpleBPETokenizer
@@ -62,23 +61,8 @@ class HybridNLUEngine:
         self.transformer.load_state_dict(ckpt["model_state_dict"])
         self.transformer.eval()
 
-        # 2. Representation Embeddings Modeli Yükle (Platform/sklearn farkı varsa dataset.json'dan 0.3 sn'de yeniden eğit)
-        self.rep_model = None
-        if os.path.exists(representation_ckpt):
-            try:
-                self.rep_model = RepresentationNLUModel.load(representation_ckpt)
-            except Exception as exc:
-                print(f"[Bilgi] Representation önbelleği farklı ortamda oluşturulduğu için yeniden eğitiliyor ({exc})...")
-
-        if self.rep_model is None:
-            ds_path = os.path.join(BASE_DIR, "dataset.json")
-            with open(ds_path, "r", encoding="utf-8") as f:
-                ds_examples = json.load(f)["examples"]
-            self.rep_model = RepresentationNLUModel(embed_dim=128).fit(ds_examples)
-            try:
-                self.rep_model.save(representation_ckpt)
-            except Exception:
-                pass
+        # 2. Representation Embeddings Modeli Yükle
+        self.rep_model = RepresentationNLUModel.load(representation_ckpt)
 
     def _extract_entities_from_bio(self, words, bio_tags):
         """
