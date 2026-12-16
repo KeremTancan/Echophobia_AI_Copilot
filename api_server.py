@@ -27,6 +27,7 @@ from urllib.parse import urlparse, parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from chat import EchophobiaChatbot
+from nlp_summary_bridge import HybridMatchSummarizer
 
 
 def get_local_lan_ip():
@@ -43,6 +44,7 @@ def get_local_lan_ip():
 
 def create_server(host="0.0.0.0", port=8000, auto_sync=True, llm_model=None):
     bot = EchophobiaChatbot(auto_sync=auto_sync, llm_model=llm_model)
+    summarizer = HybridMatchSummarizer()
     bot_lock = threading.Lock()
 
     class CopilotAPIHandler(BaseHTTPRequestHandler):
@@ -83,6 +85,8 @@ def create_server(host="0.0.0.0", port=8000, auto_sync=True, llm_model=None):
                         "llm_model": bot.llm.model_name if bot.llm.available else None,
                         "installed_models": bot.llm.installed_models,
                         "nlu_architecture": "Hybrid (PyTorch Transformer Block + BPE + Representation Embeddings)",
+                        "nlp_summary_available": summarizer.available,
+                        "nlp_summary_model": summarizer.model_name,
                         "total_matches": bot.stats["total_matches"] if bot.stats else 0,
                         "total_raw_files": bot.stats["total_raw_files"] if bot.stats else 0,
                     }
@@ -163,6 +167,24 @@ def create_server(host="0.0.0.0", port=8000, auto_sync=True, llm_model=None):
                 self._send_json(200, {"status": "reset_ok", "message": "Sohbet hafızası sıfırlandı."})
                 return
 
+            if path == "/api/nlp/summarize":
+                high_div = bool(body.get("highDiversity", body.get("high_diversity", True)))
+                regen = bool(body.get("regenerate", False))
+                result = summarizer.summarize(body, high_diversity=high_div, regenerate=regen)
+                self._send_json(200, result)
+                return
+
+            if path == "/api/nlp/summarize_batch":
+                items = body.get("matches", [])
+                if not isinstance(items, list):
+                    self._send_json(400, {"error": "'matches' alanı liste olmalıdır."})
+                    return
+                high_div = bool(body.get("highDiversity", body.get("high_diversity", True)))
+                regen = bool(body.get("regenerate", False))
+                results = summarizer.summarize_batch(items[:100], high_diversity=high_div, regenerate=regen)
+                self._send_json(200, {"results": results, "model": summarizer.model_name})
+                return
+
             self._send_json(404, {"error": f"Bilinmeyen uç nokta: {self.path}"})
 
     server = ThreadingHTTPServer((host, port), CopilotAPIHandler)
@@ -186,7 +208,7 @@ def main():
     print(f"[Sunucu Aktif] Yerel Bilgisayar : http://127.0.0.1:{args.port}")
     print(f"[Sunucu Aktif] Mobil (Aynı WiFi) : http://{lan_ip}:{args.port}")
     print(f"[Aktif LLM]    Ollama Modeli     : {bot.llm.model_name if bot.llm.available else 'Kapalı (Akıllı Araç Modu)'}")
-    print("[Uç Noktalar]  GET /api/health | GET /api/stats | POST /api/chat | POST /api/sync | POST /api/reset")
+    print("[Uç Noktalar]  GET /api/health | GET /api/stats | POST /api/chat | POST /api/nlp/summarize | POST /api/nlp/summarize_batch | POST /api/sync | POST /api/reset")
     print("Durdurmak için CTRL+C tuşlarına basın.\n")
 
     try:
